@@ -673,6 +673,118 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .backup-row{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .backup-row .backup{margin-left:0}
 .backup.restore{border-color:#e0c98f;background:#fff8e6;color:#5a3a12}
+
+/* ══════════ ❓ 사용법 · 소리 안 날 때 버튼 & 안내 모달 ══════════ */
+.guide-row{display:flex}
+.guide-btn{
+  flex:1 1 auto;min-height:48px;padding:6px 14px;border-radius:14px;
+  border:2px solid #e0a92e;background:linear-gradient(180deg,#fff6cf 0%,#ffe8a0 100%);color:#5a3608;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(16px,4.4vw,18px);line-height:1.2;letter-spacing:.01em;
+  box-shadow:0 3px 0 #d59a2a,0 5px 10px rgba(150,100,20,.18);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .1s ease-out,box-shadow .1s ease-out,background .15s;
+}
+.guide-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d59a2a}
+
+.ov.gov{align-items:center;justify-content:center;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.guide-card{
+  width:100%;max-width:600px;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:#fffdf5;border-radius:24px;border:2.5px solid #e3c374;
+  box-shadow:0 16px 44px rgba(30,20,5,.4);animation:sheetUp .22s ease-out;
+}
+.guide-top{
+  flex:none;padding:13px 14px 11px;border-bottom:1.5px dashed #e8d3a0;background:#fff8e1;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.guide-headtxt{min-width:0}
+.guide-top h2{margin:0;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:clamp(21px,5.6vw,25px);line-height:1.25;color:#4a3212}
+.guide-sub{margin:4px 0 0;font-size:14.5px;font-weight:700;line-height:1.45;color:#6c563a;word-break:keep-all}
+.guide-scroll{overflow-y:auto;overscroll-behavior:contain;padding:12px 12px 4px;min-height:0}
+.gd-card{
+  border:2px solid #ecd8a6;background:#fff;border-radius:18px;padding:12px 13px;margin:0 0 10px;
+  box-shadow:0 2px 0 rgba(160,120,40,.08);
+}
+.gd-card h3{
+  display:flex;align-items:center;gap:8px;margin:0 0 6px;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:19px;line-height:1.3;color:#4a3212;word-break:keep-all;
+}
+.gd-num{
+  flex:none;width:28px;height:28px;border-radius:50%;background:#ffe39a;border:1.5px solid #d9a53a;
+  color:#6a4210;font-family:Pretendard,sans-serif;font-size:15px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.gd-card p{margin:0;font-size:17px;line-height:1.68;font-weight:600;color:#3f3020;word-break:keep-all;overflow-wrap:anywhere}
+.gd-key{
+  display:inline;padding:1px 5px;border-radius:6px;background:#fff3c4;border:1px solid #e6c66e;
+  color:#5a3608;font-weight:800;overflow-wrap:anywhere;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.gd-card.wow{border-color:#e8a94a;background:#fffaf0}
+.gd-card.wow h3{color:#8a3a10}
+.gd-card.wow .gd-num{background:#ffd98a;border-color:#d98a1e;color:#7a3208}
+.gd-card .gd-lead{margin:0 0 5px;font-size:15.5px;color:#6a4a2a}
+.gd-method{margin-top:8px;padding:10px 11px;border-radius:14px;border:1.5px dashed #e2bd64;background:#fff8e6}
+.gd-method .gd-mtag{
+  display:inline-flex;align-items:center;min-height:28px;padding:0 11px;margin:0 0 5px;border-radius:999px;
+  background:#c8451f;color:#fff;font-family:Jua,Pretendard,'Noto Sans KR',sans-serif;font-size:15px;font-weight:800;
+}
+.gd-method p{font-size:16.5px;line-height:1.65}
+.gd-method .gd-note{margin-top:3px;font-size:15px;color:#6a4a2a}
+.guide-foot{
+  flex:none;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+  border-top:1.5px dashed #e8d3a0;background:#fff8e1;
+}
+.gd-btn{
+  flex:1 1 0;min-width:0;min-height:48px;padding:6px 8px;border-radius:14px;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(15.5px,4.1vw,17px);line-height:1.2;
+  transition:transform .1s ease-out,box-shadow .1s ease-out;
+}
+.gd-btn:active{transform:translateY(2px)}
+.gd-btn.go{border:2px solid #e0a92e;background:#ffe8a0;color:#5a3608;box-shadow:0 3px 0 #d59a2a}
+.gd-btn.go:active{box-shadow:0 1px 0 #d59a2a}
+.gd-btn.ok{border:0;background:#24745f;color:#fff;box-shadow:0 3px 0 #175446}
+.gd-btn.ok:active{box-shadow:0 1px 0 #175446}
+
+/* 💬 자주 묻는 질문 (FAQ) */
+.gd-sec-title{
+  display:flex;align-items:center;gap:8px;margin:16px 2px 10px;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:21px;line-height:1.3;color:#1f5f4f;word-break:keep-all;
+}
+.gd-faq{
+  border:2px solid #bfe0d4;background:#f6fcf9;border-radius:18px;padding:12px 13px;margin:0 0 10px;
+  box-shadow:0 2px 0 rgba(40,110,90,.08);
+}
+.gd-faq h4{
+  display:flex;align-items:flex-start;gap:7px;margin:0 0 5px;
+  font-size:17.5px;font-weight:800;line-height:1.45;color:#144a3c;word-break:keep-all;overflow-wrap:anywhere;
+}
+.gd-q{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;margin-top:1px;
+  border-radius:8px;background:#24745f;color:#fff;
+  font-family:Jua,Pretendard,sans-serif;font-size:16px;font-weight:800;line-height:1;
+}
+.gd-faq p{margin:0;font-size:17px;line-height:1.68;font-weight:600;color:#3f3020;word-break:keep-all;overflow-wrap:anywhere}
+.gd-a{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:6px;background:#dff3ea;color:#14523f;font-weight:800}
+.gd-kakao{
+  margin-top:10px;min-height:46px;padding:8px 14px;border-radius:14px;
+  border:2px solid #d9bd00;background:#fee500;color:#3b1e1e;text-decoration:none;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:16.5px;line-height:1.25;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 3px 0 #cdb300;
+}
+.gd-kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #cdb300}
+@media (min-width:860px){
+  .guide-top{padding:16px 20px 13px}
+  .guide-scroll{padding:14px 18px 4px}
+  .guide-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
+  .gd-card p{font-size:17.5px}
+}
+@media (prefers-reduced-motion:reduce){ .guide-card{animation:none} }
 </style>
 </head>
 <body>
@@ -887,6 +999,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
       <button class="count-chip" id="countChip" type="button" aria-label="보물 곳간 열기">🧺 곳간 <b id="panelCount">0</b></button>
     </div>
 
+    <div class="guide-row">
+      <button class="guide-btn" id="guideBtn" type="button" aria-haspopup="dialog" aria-controls="guideOv" aria-label="❓ 사용법 · 소리 안 날 때 — 사용법과 자주 묻는 질문 열기">❓ 사용법 · 소리 안 날 때</button>
+    </div>
+
     <div class="chips" id="chips" role="group" aria-label="빠른 문장 칩"></div>
 
     <div class="ask-row">
@@ -939,6 +1055,81 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
     <div class="sheet-scroll" id="granaryScroll">
       <div id="granaryList"></div>
       <p class="empty" id="granaryEmpty" hidden></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ❓ 사용법 · 안 될 때 안내 모달 (+ 💬 자주 묻는 질문) ══════════ -->
+<div class="ov gov" id="guideOv" hidden>
+  <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideSub">
+    <div class="guide-top">
+      <div class="guide-headtxt">
+        <h2 id="guideTitle">❓ 사용법 · 안 될 때</h2>
+        <p class="guide-sub" id="guideSub">막히면 여기만 보세요! 큰 글씨로 하나씩 알려 드려요.</p>
+      </div>
+      <button class="close" id="guideClose" type="button" aria-label="사용법 안내 닫기">✕ 닫기</button>
+    </div>
+    <div class="guide-scroll" id="guideScroll">
+      <section class="gd-card">
+        <h3><span class="gd-num" aria-hidden="true">1</span>나라·캐릭터 바꾸기</h3>
+        <p>아래 관객석 친구(<b>봉봉이·토실이·몽실이·양돌이·탱실이·금소</b>)를 누르면 무대 주인공과 언어가 바로 바뀌어요.</p>
+      </section>
+      <section class="gd-card">
+        <h3><span class="gd-num" aria-hidden="true">2</span>새 문장 직접 번역하기</h3>
+        <p><b class="gd-key">온라인 번역(MyMemory)</b> 체크를 켜고 한국어를 입력하거나 <b class="gd-key">🎤 말하기</b>를 눌러 보세요.</p>
+      </section>
+      <section class="gd-card">
+        <h3><span class="gd-num" aria-hidden="true">3</span>단어 콕 눌러 뜻 보기 &amp; 모으기</h3>
+        <p>말풍선의 단어를 하나씩 누르면 발음과 뜻이 나오고, <b class="gd-key">🧺 단어 곳간에 담기</b>로 단어만 따로 모을 수 있어요.</p>
+      </section>
+      <section class="gd-card wow">
+        <h3><span class="gd-num" aria-hidden="true">4</span>🔊 소리가 안 들릴 때!</h3>
+        <p class="gd-lead">가장 흔한 2가지예요. 위에서부터 차례대로 해 보세요.</p>
+        <div class="gd-method">
+          <span class="gd-mtag">방법 1</span>
+          <p>카톡 안에서 바로 여셨다면 화면 <b class="gd-key">⋮ → 다른 브라우저로 열기</b>(삼성 인터넷·크롬)로 열어 보세요!</p>
+          <p class="gd-note">카톡 안쪽 브라우저가 소리를 막는 경우가 많아요.</p>
+        </div>
+        <div class="gd-method">
+          <span class="gd-mtag">방법 2</span>
+          <p>그래도 중국어·태국어 등 특정 나라 소리가 안 들리면, 폰 <b class="gd-key">설정 → 일반 → 글자 읽어주기 → Google 음성 인식 및 합성 ⚙️ → 음성 데이터 설치</b>에서 해당 나라 음성을 내려받으세요.</p>
+        </div>
+      </section>
+      <section class="gd-card">
+        <h3><span class="gd-num" aria-hidden="true">5</span>🎤 말하기(마이크)가 안 될 때</h3>
+        <p><b class="gd-key">다른 브라우저로 열기</b>로 여시거나, 휴대폰 키보드 위 <b class="gd-key">마이크 아이콘</b>을 눌러 말하셔도 됩니다!</p>
+      </section>
+      <section class="gd-card">
+        <h3><span class="gd-num" aria-hidden="true">6</span>내 단어·문장 보관하기</h3>
+        <p><b class="gd-key">보물 곳간</b> → <b class="gd-key">💾 백업 저장 (.json)</b>을 눌러 두시면 다른 폰이나 새 주소에서도 <b class="gd-key">백업 불러오기</b>로 그대로 옮길 수 있어요.</p>
+      </section>
+
+      <h3 class="gd-sec-title">💬 자주 묻는 질문 (FAQ)</h3>
+      <section class="gd-faq">
+        <h4><span class="gd-q" aria-hidden="true">Q</span>1. 로그인이나 회원가입 해야 하나요?</h4>
+        <p><span class="gd-a">A</span>아니요! 로그인·앱 설치 없이 주소만 누르면 바로 열리고, 기본 6개국 60문장과 체험은 무료예요.</p>
+      </section>
+      <section class="gd-faq">
+        <h4><span class="gd-q" aria-hidden="true">Q</span>2. 인터넷(데이터·와이파이)이 없어도 되나요?</h4>
+        <p><span class="gd-a">A</span>기본 60문장과 원어민 목소리는 인터넷 없이도 바로 들려요! (직접 새 문장을 번역할 때만 인터넷이 필요해요.)</p>
+      </section>
+      <section class="gd-faq">
+        <h4><span class="gd-q" aria-hidden="true">Q</span>3. 직접 입력한 문장은 왜 가끔 발음·뜻이 조금 다를까요?</h4>
+        <p><span class="gd-a">A</span>기본 60문장은 100% 정확하지만, 직접 새로 치신 문장은 무료 실시간 번역기라 가끔 어색할 수 있어요. 100% 정확한 나만의 문장이 필요하시면 1:1 맞춤 제작으로 완벽하게 넣어 드려요!</p>
+      </section>
+      <section class="gd-faq">
+        <h4><span class="gd-q" aria-hidden="true">Q</span>4. 아이폰에서도 되나요? 소리가 안 날 때는요?</h4>
+        <p><span class="gd-a">A</span>아이폰(사파리)에서도 잘 돼요! 소리가 안 들리면 옆면 무음 스위치를 해제하거나, 카톡에서 <b class="gd-key">다른 브라우저로 열기</b>를 눌러 주세요.</p>
+      </section>
+      <section class="gd-faq">
+        <h4><span class="gd-q" aria-hidden="true">Q</span>5. 우리 아이·가게·나만의 전용 학습장도 만들 수 있나요?</h4>
+        <p><span class="gd-a">A</span>네! 원하시는 이름·사진·문장·노래로 1:1 맞춤 제작이 가능해요. 원하시면 아래 <b class="gd-key">💬 맞춤 제작 문의</b> 카톡 오픈채팅으로 편하게 연락해 주세요.</p>
+        <a class="gd-kakao" id="guideKakao" href="https://open.kakao.com/o/sEmIiI2i" target="_blank" rel="noopener">💬 맞춤 제작 문의 · 카톡 오픈채팅</a>
+      </section>
+    </div>
+    <div class="guide-foot">
+      <button class="gd-btn go" id="guideGoGranary" type="button">🧺 보물 곳간 열기</button>
+      <button class="gd-btn ok" id="guideClose2" type="button">알겠어요! 닫기</button>
     </div>
   </div>
 </div>
@@ -1206,8 +1397,10 @@ const fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
 const granaryFilter = $('granaryFilter'), gtabSent = $('gtabSent'), gtabWord = $('gtabWord');
 const tabSentCount = $('tabSentCount'), tabWordCount = $('tabWordCount');
 const bubWordPop = $('bubWordPop');
+const guideOv = $('guideOv'), guideBtn = $('guideBtn'), guideClose = $('guideClose'), guideClose2 = $('guideClose2');
+const guideGoGranary = $('guideGoGranary'), guideScroll = $('guideScroll');
 
-const S = { lang:'en', auto:true, online:false, bubbleResp:null, bubbleSavedId:null, pendingDelete:null, filter:'all', rec:null, listening:false, gtab:'sent', bubbleWord:null };
+const S = { lang:'en', auto:true, online:false, bubbleResp:null, bubbleSavedId:null, pendingDelete:null, filter:'all', rec:null, listening:false, gtab:'sent', bubbleWord:null, guideReturn:null };
 
 /* ── 입력창 도우미 ── */
 function syncAskClear(){ if(askClear) askClear.hidden = !askInput.value; }
@@ -2811,6 +3004,24 @@ function closeGranary(){
   granaryBtn.classList.remove('open');
   S.pendingDelete = null;
 }
+
+/* ── ❓ 사용법 · 안 될 때 안내 모달 ── */
+function openGuide(){
+  S.guideReturn = document.activeElement;
+  if(guideScroll) guideScroll.scrollTop = 0;
+  guideOv.hidden = false;
+  document.body.classList.add('locked');
+  setTimeout(function(){ try{ guideClose.focus({ preventScroll:true }); }catch(e){} }, 40);
+}
+function closeGuide(keepLock){
+  if(guideOv.hidden) return;
+  guideOv.hidden = true;
+  if(!keepLock) document.body.classList.remove('locked');
+  var back = S.guideReturn || guideBtn;
+  S.guideReturn = null;
+  if(!keepLock && (!back || back === document.body)) back = guideBtn;
+  if(!keepLock && back){ try{ back.focus({ preventScroll:true }); }catch(e){} }
+}
 function buildCard(it){
   var f = friendById(it.lang);
   var card = document.createElement('article');
@@ -2986,6 +3197,13 @@ function bindEvents(){
   granaryClose.addEventListener('click', closeGranary);
   granaryOv.addEventListener('click', function(e){ if(e.target === granaryOv) closeGranary(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !granaryOv.hidden) closeGranary(); });
+  /* ❓ 사용법 · 안 될 때 안내 모달 */
+  guideBtn.addEventListener('click', openGuide);
+  guideClose.addEventListener('click', function(){ closeGuide(); });
+  guideClose2.addEventListener('click', function(){ closeGuide(); });
+  guideOv.addEventListener('click', function(e){ if(e.target === guideOv) closeGuide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !guideOv.hidden){ e.preventDefault(); closeGuide(); } });
+  guideGoGranary.addEventListener('click', function(){ closeGuide(true); openGranary('sent'); });
   window.addEventListener('resize', positionBubble);
 
   bubClose.addEventListener('click', function(){
