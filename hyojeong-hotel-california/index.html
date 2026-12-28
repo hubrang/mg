@@ -337,6 +337,63 @@
   }
   .yt-desc b { font-weight: 800; color: var(--accent-ink); }
 
+  /* ── 유튜브랑 같이 보며 부르는 법 (팝업 창 10초) 버튼 · 그림 안내 모달 ── */
+  .yt-guide-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; margin-top: 10px;
+    min-height: 60px; padding: 10px 14px;
+    border: 2px solid var(--key-ink); border-radius: 16px;
+    background: var(--card); color: var(--key-ink);
+    text-align: left; cursor: pointer;
+    box-shadow: 0 2px 0 rgb(0 0 0 / .06);
+    transition: transform .12s ease-out, background .15s ease-out;
+  }
+  .yt-guide-btn:active { transform: scale(.985); background: var(--fill); }
+  .yt-guide-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .yt-guide-btn-ico { flex: none; font-size: 26px; line-height: 1; }
+  .yt-guide-btn-txt {
+    flex: 1 1 auto; min-width: 0;
+    font-size: clamp(16px, 4.5vw, 18.5px); font-weight: 800; line-height: 1.32;
+    word-break: keep-all;
+  }
+  .yt-guide-btn-sub { color: var(--accent-ink); white-space: nowrap; }
+  .yt-guide-btn-arrow { flex: none; font-size: 26px; line-height: 1; font-weight: 800; }
+
+  .yt-guide-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .ws-word.yt-guide-title {
+    font-family: var(--sans);
+    font-size: clamp(18px, 4.9vw, 23px); font-weight: 800; line-height: 1.32;
+    letter-spacing: -0.01em; word-break: keep-all;
+  }
+  .yt-guide-lead {
+    margin: 6px 0 0; font-size: clamp(15px, 4.1vw, 17px); font-weight: 600;
+    line-height: 1.5; color: var(--quiet); word-break: keep-all;
+  }
+  .yt-guide-lead b { color: var(--accent-ink); font-weight: 800; }
+  .yt-guide-sheet .yt-steps { margin-top: 2px; }
+  .yt-guide-sheet .yt-step-fig svg { max-width: 280px; }
+  .yt-guide-sheet .yt-step-txt h3 { margin-bottom: 4px; }
+  .yt-step-fig text.sg-hand { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans KR', sans-serif; }
+  .yt-guide-done {
+    margin-top: 10px; padding: 12px 12px 14px;
+    border-radius: 16px; background: var(--fill); border: 2px solid var(--accent);
+  }
+  .yt-guide-done .yt-step-fig { margin-top: 8px; }
+  .yt-guide-done .yt-desc { margin-top: 8px; }
+  .yt-guide-tip {
+    margin: 10px 0 0; font-size: clamp(16px, 4.4vw, 19px); font-weight: 800;
+    line-height: 1.5; color: var(--accent-ink); word-break: keep-all;
+  }
+  .yt-guide-iphone {
+    margin: 6px 0 0; font-size: clamp(13.5px, 3.7vw, 15px); font-weight: 500;
+    line-height: 1.5; color: var(--quiet); word-break: keep-all;
+  }
+  .yt-guide-foot {
+    margin: 12px 0 0; text-align: center;
+    font-size: clamp(13px, 3.6vw, 14.5px); font-weight: 700; color: var(--faint);
+    word-break: keep-all;
+  }
+
   /* ── 이 노래 · 가수 이야기 (접었다 펼치는 보너스 카드) ── */
   .story {
     margin-top: 12px;
@@ -1531,6 +1588,12 @@
     <p class="yt-copy-fb" id="ytCopyFb" role="status" aria-live="polite"></p>
     <p class="yt-copy-manual">복사가 안 되면, 이 제목을 길게 눌러 직접 복사하세요: <b id="ytCopySel">Hotel California Eagles</b></p>
 
+    <button type="button" class="yt-guide-btn" id="ytGuideBtn" aria-haspopup="dialog" aria-controls="ytGuideOv">
+      <span class="yt-guide-btn-ico" aria-hidden="true">📺</span>
+      <span class="yt-guide-btn-txt">유튜브랑 같이 보며 부르는 법 <span class="yt-guide-btn-sub">(팝업 창 10초)</span></span>
+      <span class="yt-guide-btn-arrow" aria-hidden="true">›</span>
+    </button>
+
     <p class="note" id="songNote"></p>
 
     <details class="story">
@@ -1696,6 +1759,119 @@
   </section>
 </div>
 
+<!-- ── 유튜브랑 같이 보며 부르는 법 (팝업 창 10초) 그림 안내 모달 ── -->
+<div class="sheet-ov" id="ytGuideOv" hidden>
+  <section class="sheet yt-guide-sheet" id="ytGuideSheet" role="dialog" aria-modal="true" aria-labelledby="ytGuideTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="ws-head">
+      <h2 class="ws-word yt-guide-title" id="ytGuideTitle">📺 유튜브 + 노래 연습장 <br>같이 쓰는 10초 꿀팁!</h2>
+      <button type="button" class="ws-close" data-close="ytGuideOv" aria-label="유튜브 팝업 안내 닫기">✕ 닫기</button>
+    </div>
+    <p class="yt-guide-lead">갤럭시 <b>'팝업 화면'</b>으로 노래 들으며 가사 크게 보기 · 3단계면 끝!</p>
+
+    <ol class="yt-steps">
+      <li class="yt-step">
+        <figure class="yt-step-fig">
+          <svg viewBox="0 0 320 170" role="img" aria-label="유튜브 화면 맨 아래 왼쪽의 최근 앱 버튼을 누르는 그림">
+            <rect x="6" y="4" width="308" height="88" rx="20" fill="#141414"/>
+            <rect x="6" y="60" width="308" height="32" fill="#141414"/>
+            <rect x="134" y="24" width="52" height="36" rx="10" fill="#E62117"/>
+            <polygon points="156,34 156,50 170,42" fill="#fff"/>
+            <text x="24" y="82" font-size="13" font-weight="700" fill="#fff">Hotel California · Eagles</text>
+            <rect x="6" y="92" width="308" height="5" fill="#3a3a3a"/>
+            <rect x="6" y="92" width="136" height="5" fill="#FF0000"/>
+            <rect x="6" y="97" width="308" height="69" fill="#1c1c1c"/>
+            <line x1="6" y1="97" x2="314" y2="97" stroke="#313131" stroke-width="1.5"/>
+            <circle cx="72" cy="132" r="29" fill="rgba(255,228,92,.16)"/>
+            <circle cx="72" cy="132" r="22" fill="#FFE45C" stroke="#EE9650" stroke-width="2.5"/>
+            <rect x="65.4" y="121" width="3.5" height="22" rx="1.8" fill="#241830"/>
+            <rect x="71.2" y="121" width="3.5" height="22" rx="1.8" fill="#241830"/>
+            <rect x="77" y="121" width="3.5" height="22" rx="1.8" fill="#241830"/>
+            <rect x="149" y="121" width="22" height="22" rx="7" fill="none" stroke="#fff" stroke-width="3"/>
+            <polyline points="259,121 248,132 259,143" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text class="sg-hand" x="72" y="163" font-size="26" text-anchor="middle">👆</text>
+          </svg>
+        </figure>
+        <div class="yt-step-txt">
+          <span class="yt-step-no">1단계</span>
+          <h3>유튜브에서 노래를 켠 뒤</h3>
+          <p class="yt-desc">폰 맨 아래 왼쪽 <b>||| (최근 앱)</b> 버튼을 눌러요.</p>
+        </div>
+      </li>
+      <li class="yt-step">
+        <figure class="yt-step-fig">
+          <svg viewBox="0 0 320 170" role="img" aria-label="최근 앱 화면 위쪽의 동그란 유튜브 아이콘을 누르는 그림">
+            <rect x="6" y="4" width="308" height="162" rx="20" fill="#232A57"/>
+            <text x="24" y="30" font-size="12.5" font-weight="700" fill="#CBC4E2">최근 앱</text>
+            <circle cx="160" cy="56" r="40" fill="rgba(255,228,92,.20)"/>
+            <circle cx="160" cy="56" r="29" fill="#E62117" stroke="#FFE45C" stroke-width="4"/>
+            <polygon points="152,45 152,67 172,56" fill="#fff"/>
+            <text class="sg-hand" x="204" y="92" font-size="27">👆</text>
+            <rect x="42" y="100" width="236" height="90" rx="14" fill="#FFFCF6"/>
+            <rect x="56" y="112" width="208" height="40" rx="8" fill="#101014"/>
+            <polygon points="154,124 154,140 168,132" fill="#fff"/>
+            <rect x="56" y="146" width="96" height="4" rx="2" fill="#FF0000"/>
+            <rect x="56" y="156" width="120" height="6" rx="3" fill="#E6CBA8"/>
+          </svg>
+        </figure>
+        <div class="yt-step-txt">
+          <span class="yt-step-no">2단계</span>
+          <h3>동그란 유튜브 아이콘을 콕!</h3>
+          <p class="yt-desc">최근 앱 화면 위쪽에 뜬 <b>동그란 유튜브 아이콘</b>을 눌러요.</p>
+        </div>
+      </li>
+      <li class="yt-step">
+        <figure class="yt-step-fig">
+          <svg viewBox="0 0 320 170" role="img" aria-label="팝업 화면으로 열기 메뉴를 누르는 그림">
+            <rect x="6" y="4" width="308" height="162" rx="20" fill="#1D1945"/>
+            <circle cx="34" cy="28" r="13" fill="#E62117" stroke="#FFE45C" stroke-width="2.5"/>
+            <polygon points="30,22 30,34 41,28" fill="#fff"/>
+            <text x="54" y="33" font-size="13" font-weight="700" fill="#FFF5E4">YouTube</text>
+            <rect x="20" y="48" width="280" height="112" rx="18" fill="#FFFCF6"/>
+            <text x="160" y="74" font-size="15" font-weight="700" fill="#5B4B62" text-anchor="middle">분할 화면으로 열기</text>
+            <rect x="32" y="84" width="256" height="38" rx="12" fill="#FFE45C" stroke="#C2410C" stroke-width="2.5"/>
+            <text x="160" y="109" font-size="16.5" font-weight="900" fill="#211600" text-anchor="middle">팝업 화면으로 열기</text>
+            <text x="160" y="146" font-size="15" font-weight="700" fill="#5B4B62" text-anchor="middle">앱 정보</text>
+            <text class="sg-hand" x="268" y="136" font-size="25">👆</text>
+          </svg>
+        </figure>
+        <div class="yt-step-txt">
+          <span class="yt-step-no">3단계</span>
+          <h3>[팝업 화면으로 열기]</h3>
+          <p class="yt-desc"><b>팝업 화면으로 열기</b>를 누른 뒤, 노래 연습장 링크를 열면 끝!</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="yt-guide-done">
+      <span class="yt-step-no">완성 화면</span>
+      <figure class="yt-step-fig">
+        <svg viewBox="0 0 320 170" role="img" aria-label="노래 연습장 화면 위 구석에 작은 유튜브 팝업 창이 떠 있는 그림">
+            <rect x="6" y="4" width="308" height="162" rx="20" style="fill:var(--ground)" stroke="var(--line)" stroke-width="2"/>
+            <text x="24" y="30" font-size="13" font-weight="800" style="fill:var(--accent-ink)">🎸 Hotel California</text>
+            <line x1="24" y1="37" x2="200" y2="37" style="stroke:var(--line)" stroke-width="1.5"/>
+            <rect x="20" y="44" width="196" height="40" rx="9" fill="#FFE45C" stroke="#C99400" stroke-width="1.5"/>
+            <text x="30" y="62" font-size="13.5" font-weight="800" fill="#241830">Welcome to the</text>
+            <text x="30" y="77" font-size="11.5" font-weight="600" fill="#5C3A00">웰컴 투 더</text>
+            <text x="30" y="104" font-size="13.5" font-weight="800" style="fill:var(--text)">Hotel California</text>
+            <text x="30" y="119" font-size="11.5" font-weight="600" style="fill:var(--quiet)">호텔 캘리포니아</text>
+            <text x="30" y="142" font-size="13.5" font-weight="800" style="fill:var(--text)">Such a lovely place</text>
+            <text x="30" y="157" font-size="11.5" font-weight="600" style="fill:var(--quiet)">서치 어 러블리 플레이스</text>
+            <rect x="214" y="12" width="88" height="58" rx="13" fill="#0d0d10" stroke="#FFF6E8" stroke-width="3.5"/>
+            <circle cx="252" cy="23" r="1.8" fill="#fff"/><circle cx="258" cy="23" r="1.8" fill="#fff"/><circle cx="264" cy="23" r="1.8" fill="#fff"/>
+            <polygon points="249,35 249,55 266,45" fill="#fff"/>
+            <rect x="222" y="62" width="44" height="4" rx="2" fill="#FF0000"/>
+            <text class="sg-hand" x="250" y="94" font-size="23">👆</text>
+          </svg>
+      </figure>
+      <p class="yt-desc"><b>노래 연습장은 전체 화면, 유튜브는 작은 팝업 창으로!</b></p>
+      <p class="yt-guide-tip">💡 작은 창은 손가락으로 구석에 쏙 밀어 둘 수 있어요!</p>
+      <p class="yt-guide-iphone">(아이폰은 유튜브 프리미엄 또는 화면 전환으로 들을 수 있어요)</p>
+    </div>
+    <p class="yt-guide-foot">메타지니 터치 노래 연습장 · 케이(K)웰니스</p>
+  </section>
+</div>
+
 <!-- ── 인쇄 전용 A4 노래책 (화면에서는 숨김, @media print에서만 보임) ── -->
 <section id="printBook" aria-hidden="true"></section>
 
@@ -1774,6 +1950,7 @@
   var wordOv = document.getElementById('wordOv');
   var wbOv = document.getElementById('wbOv');
   var printOv = document.getElementById('printOv');
+  var ytGuideOv = document.getElementById('ytGuideOv');
   var repeatBar = document.getElementById('repeatBar');
   var totalN = document.getElementById('totalN');
   var bar = document.getElementById('bar');
@@ -2453,7 +2630,7 @@
   var currentWord = null;
   var wordFromWb = false;
 
-  function anySheetOpen() { return !wordOv.hidden || !wbOv.hidden || (printOv && !printOv.hidden); }
+  function anySheetOpen() { return !wordOv.hidden || !wbOv.hidden || (printOv && !printOv.hidden) || (ytGuideOv && !ytGuideOv.hidden); }
 
   function openOverlay(ov) {
     if (!lastFocus) lastFocus = document.activeElement;
@@ -2746,6 +2923,21 @@
     if (btn) btn.addEventListener('click', copyYtQuery);
   })();
 
+  (function bindYtGuide() {
+    var btn = document.getElementById('ytGuideBtn');
+    var sheet = document.getElementById('ytGuideSheet');
+    if (!btn || !ytGuideOv) return;
+    btn.addEventListener('click', function () {
+      openOverlay(ytGuideOv);
+      if (sheet) { try { sheet.scrollTop = 0; } catch (e) {} }
+      var closeBtn = ytGuideOv.querySelector('.ws-close');
+      if (closeBtn) setTimeout(function () {
+        try { closeBtn.focus({ preventScroll: true }); }
+        catch (e) { try { closeBtn.focus(); } catch (e2) {} }
+      }, 30);
+    });
+  })();
+
   function applySongText(song) {
     document.getElementById('heroTitle').textContent = song.title;
     document.getElementById('heroSub').textContent = song.sub;
@@ -2875,6 +3067,7 @@
     if (!wordOv.hidden) closeOverlay(wordOv);
     else if (!wbOv.hidden) closeOverlay(wbOv);
     else if (printOv && !printOv.hidden) closeOverlay(printOv);
+    else if (ytGuideOv && !ytGuideOv.hidden) closeOverlay(ytGuideOv);
   });
 
   document.addEventListener('click', function (ev) {
