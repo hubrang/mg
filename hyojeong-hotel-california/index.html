@@ -339,25 +339,39 @@
 
   /* ── 유튜브랑 같이 보며 부르는 법 (팝업 창 10초) 버튼 · 그림 안내 모달 ── */
   .yt-guide-btn {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 11px;
     width: 100%; margin-top: 10px;
-    min-height: 60px; padding: 10px 14px;
-    border: 2px solid var(--key-ink); border-radius: 16px;
-    background: var(--card); color: var(--key-ink);
+    min-height: 62px; padding: 10px 14px;
+    border: 2px solid #D99B26; border-radius: 16px;
+    background: linear-gradient(180deg, #FFF9DC 0%, #FFF1BC 48%, #FFE79E 100%);
+    color: #3F2400;
     text-align: left; cursor: pointer;
-    box-shadow: 0 2px 0 rgb(0 0 0 / .06);
-    transition: transform .12s ease-out, background .15s ease-out;
+    box-shadow: 0 2px 0 #C98F1E, inset 0 1px 0 rgb(255 255 255 / .8);
+    transition: transform .12s ease-out, filter .15s ease-out;
   }
-  .yt-guide-btn:active { transform: scale(.985); background: var(--fill); }
+  .yt-guide-btn:active { transform: scale(.985); filter: brightness(.96); }
   .yt-guide-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .yt-guide-btn-ico { flex: none; font-size: 26px; line-height: 1; }
+  .yt-guide-btn-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 26px; }
+  .yt-guide-btn-ico svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 0 rgb(120 60 0 / .18)); }
   .yt-guide-btn-txt {
     flex: 1 1 auto; min-width: 0;
     font-size: clamp(16px, 4.5vw, 18.5px); font-weight: 800; line-height: 1.32;
     word-break: keep-all;
   }
-  .yt-guide-btn-sub { color: var(--accent-ink); white-space: nowrap; }
-  .yt-guide-btn-arrow { flex: none; font-size: 26px; line-height: 1; font-weight: 800; }
+  .yt-guide-btn-sub { color: #8A4A00; white-space: nowrap; }
+  .yt-guide-btn-arrow { flex: none; font-size: 26px; line-height: 1; font-weight: 800; color: #A35A00; }
+  @media (prefers-color-scheme: dark) {
+    .yt-guide-btn {
+      border-color: #D99B26;
+      background: linear-gradient(180deg, #4E3910 0%, #3F2D0A 55%, #342407 100%);
+      color: #FFEAB5;
+      box-shadow: 0 2px 0 #7A5614, inset 0 1px 0 rgb(255 220 140 / .18);
+    }
+    .yt-guide-btn:active { filter: brightness(1.14); }
+    .yt-guide-btn-sub { color: #FFC153; }
+    .yt-guide-btn-arrow { color: #F2B84B; }
+    .yt-guide-btn-ico svg { filter: drop-shadow(0 1px 0 rgb(0 0 0 / .35)); }
+  }
 
   .yt-guide-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
   .ws-word.yt-guide-title {
@@ -1589,7 +1603,12 @@
     <p class="yt-copy-manual">복사가 안 되면, 이 제목을 길게 눌러 직접 복사하세요: <b id="ytCopySel">Hotel California Eagles</b></p>
 
     <button type="button" class="yt-guide-btn" id="ytGuideBtn" aria-haspopup="dialog" aria-controls="ytGuideOv">
-      <span class="yt-guide-btn-ico" aria-hidden="true">📺</span>
+      <span class="yt-guide-btn-ico" aria-hidden="true">
+        <svg viewBox="0 0 36 26" width="36" height="26" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="34" height="24" rx="7" fill="#FF0033"/>
+          <path d="M14 7.8 24.2 13 14 18.2Z" fill="#FFFFFF"/>
+        </svg>
+      </span>
       <span class="yt-guide-btn-txt">유튜브랑 같이 보며 부르는 법 <span class="yt-guide-btn-sub">(팝업 창 10초)</span></span>
       <span class="yt-guide-btn-arrow" aria-hidden="true">›</span>
     </button>
