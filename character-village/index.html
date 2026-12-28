@@ -2442,6 +2442,348 @@ function autoPronEn(text){
   return out.replace(/\s+/g, ' ').replace(/\s+([.,?!])/g, '$1').trim();
 }
 
+/* ── 🇻🇳 베트남어 철자 → 한글 발음 (사전 우선 · 규칙 보조) ── */
+var VI_CHO = {'ㄱ':0,'ㄲ':1,'ㄴ':2,'ㄷ':3,'ㄸ':4,'ㄹ':5,'ㅁ':6,'ㅂ':7,'ㅃ':8,'ㅅ':9,'ㅆ':10,'ㅇ':11,'ㅈ':12,'ㅉ':13,'ㅊ':14,'ㅋ':15,'ㅌ':16,'ㅍ':17,'ㅎ':18};
+var VI_ONSET = {'ngh':'ㅇ','ng':'ㅇ','nh':'ㄴ','ch':'ㅉ','gh':'ㄱ','gi':'ㅈ','ph':'ㅍ','kh':'ㅋ','th':'ㅌ','tr':'ㅉ','qu':'ㄲ',
+  'b':'ㅂ','c':'ㄲ','d':'ㅈ','đ':'ㄷ','g':'ㄱ','h':'ㅎ','k':'ㄲ','l':'ㄹ','m':'ㅁ','n':'ㄴ','p':'ㅃ','r':'ㄹ','s':'ㅅ','t':'ㄸ','v':'ㅂ','x':'ㅅ',
+  'f':'ㅍ','j':'ㅈ','w':'ㅇ','z':'ㅈ'};
+var VI_JONG = {'c':1,'ch':1,'m':16,'n':4,'ng':21,'nh':4,'p':17,'t':19};
+var VI_NUC = {
+  'a':[0],'ă':[0],'â':[4],'e':[5],'ê':[5],'i':[20],'o':[8],'ô':[8],'ơ':[4],'u':[13],'ư':[18],'y':[20],
+  'ai':[0,20],'ao':[0,8],'au':[0,13],'ay':[0,20],'âu':[4,13],'ây':[4,20],'eo':[5,8],'êu':[5,13],
+  'ia':[20,0],'iê':[20,5],'yê':[20,5],'iu':[20,13],'iêu':[20,5,13],'yêu':[20,5,13],
+  'oa':[9],'oă':[9],'oe':[15],'oi':[8,20],'ôi':[8,20],'ơi':[4,20],'oai':[8,0,20],'oay':[8,0,20],
+  'ua':[13,0],'uâ':[13,4],'uê':[15],'ui':[13,20],'uô':[13,8],'uy':[13,20],'uơ':[13,4],'uôi':[13,8,20],'uây':[13,4,20],'uyê':[16,5],
+  'ưa':[18,4],'ưi':[18,20],'ưu':[18,13],'ươ':[18,4],'ươi':[18,4,20],'ươu':[18,4,13]
+};
+var VI_VOW = {'a':0,'ă':0,'â':4,'e':5,'ê':5,'i':20,'o':8,'ô':8,'ơ':4,'u':13,'ư':18,'y':20};
+
+function viLetters(syl){
+  var s = String(syl || '').toLowerCase(), arr = [], i, ch, c;
+  try{ s = s.normalize('NFD'); }catch(e){}
+  for(i = 0; i < s.length; i++){
+    ch = s.charAt(i); c = s.charCodeAt(i);
+    if(c >= 0x0300 && c <= 0x036F){
+      if(!arr.length) continue;
+      if(c === 0x0306) arr[arr.length - 1].m = 'ă';
+      else if(c === 0x0302) arr[arr.length - 1].m = '^';
+      else if(c === 0x031B) arr[arr.length - 1].m = '+';
+      continue;   /* 성조 부호는 한글 표기에서 무시 */
+    }
+    arr.push({ c:ch, m:'' });
+  }
+  var out = '';
+  for(i = 0; i < arr.length; i++){
+    var o = arr[i];
+    if(o.m === 'ă') out += 'ă';
+    else if(o.m === '^') out += (o.c === 'a' ? 'â' : (o.c === 'e' ? 'ê' : (o.c === 'o' ? 'ô' : o.c)));
+    else if(o.m === '+') out += (o.c === 'o' ? 'ơ' : (o.c === 'u' ? 'ư' : o.c));
+    else out += o.c;
+  }
+  return out;
+}
+
+function viSyllableToHangul(syl){
+  var str = viLetters(syl);
+  if(!str) return '';
+  var pos = 0, onsetKey = '', i;
+  for(var L = 3; L >= 1; L--){
+    var sub = str.substr(0, L);
+    if(VI_ONSET.hasOwnProperty(sub)){ onsetKey = sub; pos = L; break; }
+  }
+  var units = null, coda = '', vp = '', tail = '';
+  if(onsetKey === 'qu'){
+    var r0 = str.charAt(pos), r1 = str.slice(pos + 1);
+    if(r0 === 'a' || r0 === 'ă'){ units = [9]; }
+    else if(r0 === 'â'){ units = [14]; }
+    else if(r0 === 'e' || r0 === 'ê'){ units = [15]; }
+    else if(r0 === 'y' || r0 === 'i'){ units = [13, 20]; }
+    else if(r0 === 'o' || r0 === 'ô'){ units = [13, 8]; }
+    else if(r0 === 'ơ'){ units = [13, 4]; }
+    else if(r0 === 'u'){ units = [13]; }
+    else { units = [13]; r1 = str.slice(pos); }
+    vp = r1;
+    var mc = /(ch|nh|ng|[cmnpt])$/.exec(vp);
+    if(mc && vp.length > mc[1].length){ coda = mc[1]; vp = vp.slice(0, -coda.length); }
+    else if(/^[cmnpt]$/.test(vp)){ coda = vp; vp = ''; }
+    if(vp){
+      var extra = VI_NUC[vp];
+      if(!extra){ extra = []; for(i = 0; i < vp.length; i++){ if(VI_VOW.hasOwnProperty(vp.charAt(i))) extra.push(VI_VOW[vp.charAt(i)]); } }
+      if(extra.length) units = units.concat(extra);
+    }
+  } else {
+    var rest = str.slice(pos);
+    var mCoda = /(ch|nh|ng|[cmnpt])$/.exec(rest);
+    vp = rest;
+    if(mCoda && rest.length > mCoda[1].length){ coda = mCoda[1]; vp = rest.slice(0, -coda.length); }
+    else if((onsetKey === 'gi' || onsetKey === 'qu') && /^[cmnpt]$/.test(rest)){ coda = rest; vp = ''; }
+    if(onsetKey === 'gi' && !rest){ units = [20]; vp = ''; }
+    else { units = VI_NUC[vp] ? VI_NUC[vp].slice() : null; }
+    if(!units){
+      units = [];
+      for(i = 0; i < vp.length; i++){ if(VI_VOW.hasOwnProperty(vp.charAt(i))) units.push(VI_VOW[vp.charAt(i)]); }
+    }
+    if(!units.length){ if(!coda) return ''; units = [20]; }
+  }
+  var cho0 = onsetKey ? VI_CHO[VI_ONSET[onsetKey]] : 11;
+  if(cho0 === undefined) cho0 = 11;
+  var prefix = '';
+  if(onsetKey === 'ng' || onsetKey === 'ngh'){ prefix = hangulSyl(11, 18, 21); cho0 = 11; }   /* ng → 응+모음 */
+  if(onsetKey === 'nh' && units.length === 1){
+    var nhMap = {0:2, 8:12, 13:17, 4:6, 5:7};   /* 냐 뇨 뉴 녀 녜 */
+    if(nhMap[units[0]] !== undefined) units[0] = nhMap[units[0]];
+  }
+  var out = prefix;
+  for(i = 0; i < units.length; i++){
+    var jong = (i === units.length - 1 && coda) ? (VI_JONG[coda] || 0) : 0;
+    out += hangulSyl((i === 0 ? cho0 : 11), units[i], jong);
+  }
+  return out + tail;
+}
+
+function viWordPron(word){
+  var parts = String(word || '').split(/\s+/), out = [];
+  for(var i = 0; i < parts.length; i++){
+    if(!parts[i]) continue;
+    var h = viSyllableToHangul(parts[i]);
+    if(h) out.push(h);
+  }
+  return out.join(' ');
+}
+
+function autoPronVi(text){
+  var toks = tokenizeWords('vi', text), out = '', lastSpace = true;
+  for(var i = 0; i < toks.length; i++){
+    var tk = toks[i];
+    if(tk.type === 's'){ out += ' '; lastSpace = true; continue; }
+    if(tk.type === 'p'){ out += tk.text; continue; }
+    var w = tk.text;
+    var entry = dictGet('vi', w);
+    var p = entry ? entry.p : viWordPron(w);
+    if(!p) p = w;
+    if(tk.pre){ out += tk.pre; lastSpace = false; }
+    if(!lastSpace && out && !/[.,?!\s]$/.test(out)) out += ' ';
+    out += p;
+    if(tk.post) out += tk.post;
+    lastSpace = false;
+  }
+  return out.replace(/\s+/g, ' ').replace(/\s+([.,?!])/g, '$1').trim();
+}
+
+/* ── 🇹🇭 태국어 문자 → 한글 발음 (사전 우선 · 규칙 보조) ── */
+var TH_CHO = {'ㄱ':0,'ㄲ':1,'ㄴ':2,'ㄷ':3,'ㄸ':4,'ㄹ':5,'ㅁ':6,'ㅂ':7,'ㅃ':8,'ㅅ':9,'ㅆ':10,'ㅇ':11,'ㅈ':12,'ㅉ':13,'ㅊ':14,'ㅋ':15,'ㅌ':16,'ㅍ':17,'ㅎ':18};
+var TH_INIT = {'ก':'ㄲ','ข':'ㅋ','ฃ':'ㅋ','ค':'ㅋ','ฅ':'ㅋ','ฆ':'ㅋ','ง':'ㅇ','จ':'ㅉ','ฉ':'ㅊ','ช':'ㅊ','ซ':'ㅆ','ฌ':'ㅊ','ญ':'ㅇ','ฎ':'ㄷ','ฏ':'ㄸ','ฐ':'ㅌ','ฑ':'ㅌ','ฒ':'ㅌ','ณ':'ㄴ','ด':'ㄷ','ต':'ㄸ','ถ':'ㅌ','ท':'ㅌ','ธ':'ㅌ','น':'ㄴ','บ':'ㅂ','ป':'ㅃ','ผ':'ㅍ','ฝ':'ㅍ','พ':'ㅍ','ฟ':'ㅍ','ภ':'ㅍ','ม':'ㅁ','ย':'ㅇ','ร':'ㄹ','ฤ':'ㄹ','ล':'ㄹ','ฦ':'ㄹ','ว':'ㅇ','ศ':'ㅆ','ษ':'ㅆ','ส':'ㅆ','ห':'ㅎ','ฬ':'ㄹ','อ':'ㅇ','ฮ':'ㅎ'};
+var TH_FINAL = {'ก':1,'ข':1,'ค':1,'ฆ':1,'ง':21,'จ':19,'ช':19,'ซ':19,'ฌ':19,'ฎ':19,'ฏ':19,'ฐ':19,'ฑ':19,'ฒ':19,'ด':19,'ต':19,'ถ':19,'ท':19,'ธ':19,'ศ':19,'ษ':19,'ส':19,'ณ':4,'ญ':4,'น':4,'ร':4,'ล':4,'ฬ':4,'บ':17,'ป':17,'ผ':17,'ฝ':17,'พ':17,'ฟ':17,'ภ':17,'ม':16};
+var TH_LOW_LEAD = {'ง':1,'ญ':1,'ณ':1,'น':1,'ม':1,'ย':1,'ร':1,'ล':1,'ว':1,'ฬ':1};
+var TH_CLUSTER_R = {'กร':1,'กล':1,'คร':1,'คล':1,'ตร':1,'ปร':1,'ปล':1,'พร':1,'พล':1,'บร':1,'บล':1,'ขร':1,'ขล':1,'ทร':1,'ศร':1,'สร':1,'จร':1};
+var TH_CLUSTER_W = {'กว':1,'ขว':1,'คว':1,'ถว':1,'ทว':1,'ปว':1,'ผว':1,'พว':1,'ฟว':1,'ฝว':1,'มว':1,'รว':1,'ลว':1};
+var TH_GLIDE_W = {a:9, am:9, i:16, 'ɯ':14, u:13, e:15, 'ɛ':10, o:14, 'ɔ':14, 'ɤ':14, ai:10};
+var TH_GLIDE_Y = {a:2, am:2, i:20, 'ɯ':18, u:17, e:7, 'ɛ':3, o:12, 'ɔ':6, 'ɤ':6};
+var TH_VOWEL = {a:[0], am:[0], i:[20], 'ɯ':[18], u:[13], e:[5], 'ɛ':[1], o:[8], 'ɔ':[4], 'ɤ':[4], ai:[0,20], ao:[0,8], ia:[20,0], 'ɯa':[18,4], ua:[13,0]};
+
+function thIsCons(c){ if(!c) return false; var x = c.charCodeAt(0); return x >= 0x0E01 && x <= 0x0E2E; }
+function thIsLeadV(c){ if(!c) return false; var x = c.charCodeAt(0); return x >= 0x0E40 && x <= 0x0E44; }
+function thIsTone(c){ if(!c) return false; var x = c.charCodeAt(0); return x >= 0x0E48 && x <= 0x0E4B; }
+function thIsVMark(c){ if(!c) return false; var x = c.charCodeAt(0); return x >= 0x0E30 && x <= 0x0E3A; }
+function thIsSkipMark(c){
+  if(!c) return false; var x = c.charCodeAt(0);
+  return thIsTone(c) || x === 0x0E2F || x === 0x0E46 || x === 0x0E47 || x === 0x0E4C || x === 0x0E4D || x === 0x0E4E || x === 0x0E45 || (x >= 0x0E3B && x <= 0x0E3E);
+}
+function thSkipTone(s, p){
+  var n = s.length;
+  while(p < n && (thIsTone(s.charAt(p)) || s.charAt(p) === '็')) p++;
+  return p;
+}
+
+function thVowelUnits(v, g){
+  var u;
+  if(g === 'w'){
+    if(v === 'ao') return [9,8];
+    if(v === 'ia') return [16,0];
+    if(v === 'ɯa') return [14];
+    if(v === 'ua') return [13,0];
+    if(v === 'ai') return [10];
+    u = TH_GLIDE_W[v];
+    return u === undefined ? null : [u];
+  }
+  if(g === 'y'){
+    if(v === 'ai') return [2,20];
+    if(v === 'ao') return [2,8];
+    if(v === 'ia') return [20,0];
+    if(v === 'ɯa') return [18,4];
+    if(v === 'ua') return [13,0];
+    u = TH_GLIDE_Y[v];
+    return u === undefined ? null : [u];
+  }
+  return TH_VOWEL[v] ? TH_VOWEL[v].slice() : null;
+}
+
+function thParseSyl(s, i){
+  var n = s.length, p = i;
+  var lead = '';
+  if(thIsLeadV(s.charAt(p))){ lead = s.charAt(p); p++; }
+  if(p >= n) return { str: lead, next: p };
+  var c1 = s.charAt(p);
+  if(!thIsCons(c1)) return { str: s.slice(i, p + 1), next: p + 1 };
+  p++;
+  function initOf(c){ var j = TH_INIT[c]; var k = TH_CHO[j]; return k === undefined ? 11 : k; }
+  function glideOf(c){ return c === 'ว' ? 'w' : ((c === 'ย' || c === 'ญ') ? 'y' : ''); }
+  var cho = initOf(c1), glide = glideOf(c1);
+
+  /* ห/อ นำ (묵음 초성) */
+  if(c1 === 'ห' && p < n && thIsCons(s.charAt(p)) && TH_LOW_LEAD[s.charAt(p)]){
+    c1 = s.charAt(p); p++;
+    cho = initOf(c1); glide = glideOf(c1);
+  } else if(c1 === 'อ' && p < n && s.charAt(p) === 'ย'){
+    c1 = 'ย'; p++;
+    cho = 11; glide = 'y';
+  }
+
+  /* 초성 군집 (กร กล ... / ขว คว ...) */
+  var head = '';
+  var cNext = p < n ? s.charAt(p) : '';
+  if(cNext && (cNext === 'ร' || cNext === 'ล') && TH_CLUSTER_R[c1 + cNext]){
+    head = hangulSyl(cho, 18, 0);
+    c1 = cNext; p++;
+    cho = initOf(c1); glide = '';
+  } else if(cNext === 'ว' && TH_CLUSTER_W[c1 + 'ว']){
+    var afterW = p + 1 < n ? s.charAt(p + 1) : '';
+    if(!afterW || thIsLeadV(afterW) || thIsTone(afterW) || thIsVMark(afterW) || afterW === '็'){
+      p++; glide = 'w';
+    }
+  }
+
+  /* 성조·ไต่คู่ 표시는 모음 앞에도 올 수 있음 */
+  p = thSkipTone(s, p);
+
+  var v = '', noCoda = false, ch = p < n ? s.charAt(p) : '';
+  if(ch === '์'){ return { str: '', next: p + 1 }; }   /* 묵음 처리된 자음 */
+
+  if(lead === 'ใ' || lead === 'ไ'){
+    v = 'ai';
+  } else if(lead === 'เ'){
+    if(ch === 'ะ'){ v = 'e'; p++; noCoda = true; }
+    else if(ch === 'า'){
+      if(s.charAt(p + 1) === 'ะ'){ v = 'ɔ'; p += 2; noCoda = true; }
+      else { v = 'ao'; p++; }
+    }
+    else if(ch === 'ี' && s.charAt(thSkipTone(s, p + 1)) === 'ย'){ v = 'ia'; p = thSkipTone(s, p + 1) + 1; }
+    else if(ch === 'ื' && s.charAt(thSkipTone(s, p + 1)) === 'อ'){ v = 'ɯa'; p = thSkipTone(s, p + 1) + 1; }
+    else if(ch === 'ิ'){ v = 'ɤ'; p++; }
+    else if(ch === 'อ'){ v = 'ɤ'; p++; if(s.charAt(p) === 'ะ') p++; }
+    else { v = 'e'; }
+  } else if(lead === 'แ'){
+    if(ch === 'ะ'){ v = 'ɛ'; p++; noCoda = true; }
+    else { v = 'ɛ'; }
+  } else if(lead === 'โ'){
+    if(ch === 'ะ'){ v = 'o'; p++; noCoda = true; }
+    else { v = 'o'; }
+  } else {
+    if(ch === 'ะ'){ v = 'a'; p++; noCoda = true; }
+    else if(ch === 'ั'){
+      v = 'a'; p++;
+      var q1 = thSkipTone(s, p);
+      if(s.charAt(q1) === 'ว'){ v = 'ua'; p = q1 + 1; }
+    }
+    else if(ch === 'า'){ v = 'a'; p++; }
+    else if(ch === 'ำ'){ v = 'am'; p++; }
+    else if(ch === 'ิ' || ch === 'ี'){ v = 'i'; p++; }
+    else if(ch === 'ึ' || ch === 'ื'){
+      var q2 = thSkipTone(s, p + 1);
+      if(s.charAt(q2) === 'อ' && q2 + 1 < n && thIsCons(s.charAt(q2 + 1))){ v = 'ɯa'; p = q2 + 1; }
+      else if(s.charAt(q2) === 'อ'){ v = 'ɯ'; p = q2 + 1; }   /* -ื + 묵음 อ (ชื่อ → 츠) */
+      else { v = 'ɯ'; p++; }
+    }
+    else if(ch === 'ุ' || ch === 'ู'){ v = 'u'; p++; }
+    else if(ch === 'อ' && c1 !== 'อ'){ v = 'ɔ'; p++; }
+    else if(ch === 'ว' && s.charAt(p + 1) === 'ย'){ v = 'ua'; p++; }
+    else if(ch === 'ว' && thIsCons(s.charAt(p + 1))){ v = 'ua'; p++; }
+    else {
+      if(ch && thIsCons(ch)){
+        var c3 = p + 1 < n ? s.charAt(p + 1) : '';
+        if(!c3 || c3 === '์' || thIsCons(c3) || thIsLeadV(c3)){ v = 'o'; }
+        else { v = 'a'; noCoda = true; }
+      } else {
+        v = 'a';
+      }
+    }
+  }
+
+  p = thSkipTone(s, p);
+
+  var codaJong = 0, tail = '';
+  if(v === 'am'){ codaJong = 16; noCoda = true; }
+  if(!noCoda && p < n && thIsCons(s.charAt(p))){
+    var cc = s.charAt(p);
+    var cn = p + 1 < n ? s.charAt(p + 1) : '';
+    var take = false, silent = false;
+    if(cn === '์'){ silent = true; }
+    else if(!cn){ take = true; }
+    else if(thIsTone(cn)){ take = false; }
+    else if(thIsVMark(cn) || cn === '็'){ take = false; }
+    else if(thIsLeadV(cn) || cn === 'ๆ'){ take = true; }
+    else if(thIsCons(cn)){
+      var cy = p + 2 < n ? s.charAt(p + 2) : '';
+      if(TH_CLUSTER_R[cc + cn] || TH_CLUSTER_W[cc + cn]){
+        take = !(cy && (thIsVMark(cy) || thIsLeadV(cy) || thIsTone(cy) || cy === '็' || thIsCons(cy)));
+      } else { take = true; }
+    }
+    else { take = true; }
+    if(silent){ p += 2; }
+    else if(take){
+      if(cc === 'ย'){
+        if(v !== 'ai') tail = '이';
+      } else if(cc === 'ว'){ tail = '우'; }
+      else if(TH_FINAL[cc] !== undefined){ codaJong = TH_FINAL[cc]; }
+      p++;
+    }
+  }
+
+  var units = thVowelUnits(v, glide);
+  if(!units) units = [0];
+  var str = head;
+  if(c1 === 'ง'){ str += hangulSyl(11, 18, 21); cho = 11; }   /* ง → 응+모음 */
+  for(var u = 0; u < units.length; u++){
+    var choU = (u === 0) ? cho : 11;
+    var jongU = (u === units.length - 1) ? codaJong : 0;
+    str += hangulSyl(choU, units[u], jongU);
+  }
+  str += tail;
+  return { str: str, next: p > i ? p : i + 1 };
+}
+
+function thWordToHangul(word){
+  var s = String(word || '');
+  var n = s.length, i = 0, out = '', prev = '';
+  while(i < n){
+    var ch = s.charAt(i);
+    if(ch === 'ๆ'){ out += prev; i++; continue; }
+    if(thIsSkipMark(ch)){ i++; continue; }
+    if(!(thIsCons(ch) || thIsLeadV(ch))){ out += ch; i++; continue; }
+    var r = thParseSyl(s, i);
+    if(r && r.str){ out += r.str; prev = r.str; i = r.next; }
+    else if(r && r.next > i){ i = r.next; }
+    else { i++; }
+  }
+  return out;
+}
+
+function autoPronTh(text){
+  var toks = tokenizeWords('th', text), parts = [], any = false;
+  for(var i = 0; i < toks.length; i++){
+    var tk = toks[i];
+    if(tk.type !== 'w') continue;
+    var w = tk.text;
+    var entry = dictGet('th', w);
+    var p = entry ? entry.p : thWordToHangul(w);
+    if(!p) p = w;
+    parts.push((tk.pre || '') + p + (tk.post || ''));
+    any = true;
+  }
+  if(!any) return '';
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
+}
+
 /* ── 🇨🇳 간체자 기본 발음 보조 (내장 사전 우선 · 없으면 글자별 추정) ── */
 var ZH_CHAR = {
   '我':'워','你':'니','您':'닌','他':'타','她':'타','它':'타','们':'먼','好':'하오','的':'더','是':'스','不':'부','在':'짜이','有':'요우','没':'메이','人':'런',
@@ -2493,6 +2835,8 @@ function autoPron(lang, text){
     if(lang === 'ja') return autoPronJa(text);
     if(lang === 'es') return autoPronEs(text);
     if(lang === 'en') return autoPronEn(text);
+    if(lang === 'vi') return autoPronVi(text);
+    if(lang === 'th') return autoPronTh(text);
     return autoPronGeneric(lang, text);
   }catch(e){ return ''; }
 }
