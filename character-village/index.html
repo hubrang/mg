@@ -271,6 +271,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .bubble[data-mode="info"] .bub-pron{font-size:13.5px}
 .bubble[data-mode="info"] .bub-ko{font-size:13px}
 .bubble[data-mode="info"] .bub-actions{display:none}
+.bubble[data-mode="info"] .bub-hint{display:none}
+.bub-hint{
+  margin:3px 0 0;padding:2px 6px;border-radius:10px;
+  background:#fff3c4;border:1.5px solid #e8c15a;
+  font-size:12px;font-weight:800;line-height:1.3;color:#7a4a12;
+  overflow-wrap:anywhere;word-break:keep-all;
+}
 .bub-actions{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
 .bub-btn{
   flex:1 0 auto;min-width:0;min-height:44px;padding:0 3px;border-radius:13px;
@@ -290,6 +297,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .bubble.tight .bub-flag{width:20px;height:20px}
 .bubble.tight .bub-who{font-size:14px}
 .bubble.tight .bub-lang{font-size:10.5px}
+.bubble.tight .bub-hint{font-size:12px;letter-spacing:-.1px;line-height:1.24;padding:1px 5px;margin-top:2px;border-radius:8px}
 
 .flystar{
   position:absolute;z-index:35;font-size:24px;pointer-events:none;
@@ -616,7 +624,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .wp-close:active{transform:scale(.97)}
 
 /* 말풍선 단어 풀이 모드: 단어를 누르면 문장 발음·뜻·버튼 대신 단어 풀이 박스를 보여 줌 */
-.bubble.wordmode .bub-pron,.bubble.wordmode .bub-ko,.bubble.wordmode .bub-actions{display:none}
+.bubble.wordmode .bub-pron,.bubble.wordmode .bub-ko,.bubble.wordmode .bub-actions,.bubble.wordmode .bub-hint{display:none}
 .bubble.tight{padding:3px 8px 5px}
 .bubble.tight .w-chip{min-height:32px;padding:0 6px;font-size:15px;border-radius:9px}
 .bubble.tight.wordmode .w-chip{min-height:30px;padding:0 5px;font-size:14px;border-radius:8px}
@@ -999,6 +1007,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
       <div class="wpop" id="bubWordPop" hidden role="status" aria-live="polite"></div>
       <p class="bub-pron" id="bubPron"></p>
       <p class="bub-ko" id="bubKo"></p>
+      <p class="bub-hint" id="bubHint" hidden>💡 하고 싶은 말이 있으면 아래 입력창이나 🎤 말하기를 눌러 보세요!</p>
       <div class="bub-actions">
         <button class="bub-btn replay" id="bubReplay" type="button">🔊 다시 듣기</button>
         <button class="bub-btn save" id="bubSave" type="button">🧺 곳간에 담기</button>
@@ -1455,7 +1464,7 @@ const heroEl = $('hero'), heroArch = $('heroArch'), heroImg = $('heroImg'), hero
 const granaryCount = $('granaryCount'), panelCount = $('panelCount'), countChip = $('countChip');
 const bubbleEl = $('bubble'), bubFlag = $('bubFlag'), bubWho = $('bubWho'), bubLang = $('bubLang');
 const bubForeign = $('bubForeign'), bubPron = $('bubPron'), bubKo = $('bubKo');
-const bubReplay = $('bubReplay'), bubSave = $('bubSave'), bubClose = $('bubClose'), bubTail = $('bubTail');
+const bubReplay = $('bubReplay'), bubSave = $('bubSave'), bubClose = $('bubClose'), bubTail = $('bubTail'), bubHint = $('bubHint');
 const chipsEl = $('chips'), askInput = $('askInput'), askClear = $('askClear'), micBtn = $('micBtn'), sendBtn = $('sendBtn');
 const autoChk = $('autoChk'), onlineChk = $('onlineChk'), statusEl = $('status');
 const curFlag = $('curFlag'), curName = $('curName'), curSub = $('curSub');
@@ -2956,6 +2965,7 @@ function showBubble(resp, opt){
     bubPron.hidden = true;
   }
   bubKo.textContent = resp.km || '';
+  bubHint.hidden = !opt.greet;
   bubReplay.hidden = false;
   bubSave.hidden = false;
   bubReplay.textContent = '🔊 다시 듣기';
@@ -2976,6 +2986,7 @@ function showInfo(q, line1, line2){
   bubForeign.removeAttribute('lang');
   hideBubWord();
   bubForeign.textContent = q;
+  bubHint.hidden = true;
   bubPron.hidden = false;
   bubPron.classList.remove('auto-note');
   bubPron.classList.add('info-pron');
@@ -3091,7 +3102,7 @@ function selectFriend(id, speak){
   swapHero(id, !!speak);
   var tr = LESSONS[0].tr[id];
   var resp = { lang:id, idx:0, custom:false, t:tr.t, p:tr.p, k:tr.k, km:tr.km, ko:LESSONS[0].ko };
-  showBubble(resp, { speak: !!speak });
+  showBubble(resp, { speak: !!speak, greet: true });
   setStatus(f.name + '(' + f.country + ') 친구가 ' + (changed ? '무대에 올라 ' : '') + f.langName + '로 인사해요! 아래에서 한국어로 말을 걸어 보세요.', 'ok');
 }
 
