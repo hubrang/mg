@@ -987,6 +987,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
   .aud-hint{bottom:calc(var(--aud-bottom) + var(--seat-w) + 24px)}
   .granary{width:clamp(50px,14vw,64px);align-items:flex-end}
   .granary .gnametag{font-size:10px;padding:0 5px;margin-top:-3px}
+  .hero-plate{padding:2px 6px 2px 2px;gap:2px;max-width:132%}
+  .hero-flag{width:18px;height:18px}
+  .hero-name{font-size:clamp(12.5px,3.4vw,16px)}
+  .hero-lang{font-size:10px;padding:1px 4px}
   .panel{margin-top:-12px;padding-top:7px;gap:4px}
   .vlogo{font-size:clamp(11.5px,3vw,14px);padding:0 8px}
 }
@@ -3757,6 +3761,8 @@ function positionBubble(){
   if(bubbleEl.hidden) return;
   var sw = scene.clientWidth;
   var hr = rectInScene(heroArch);
+  var plateEl = heroEl.querySelector('.hero-plate');
+  var pr = plateEl ? rectInScene(plateEl) : hr;   /* 이름표(봉봉이 English)까지 가리지 않게 */
   var gr = rectInScene(granaryBtn);
   var vr = rectInScene(document.querySelector('.vlogo'));
   var hintR = rectInScene(audHint);
@@ -3781,7 +3787,7 @@ function positionBubble(){
   function placeSide(isRight, avail){
     side = isRight ? 'right' : 'left';
     bw = Math.min(280, avail);
-    left = isRight ? (hr.r - 10) : (hr.l + 10 - bw);
+    left = isRight ? rightL : (leftL - bw);
     var mt = minTopAt(left, left + bw);
     var bh = measure(bw);
     top = Math.max(mt, faceY - bh * 0.42);
@@ -3802,10 +3808,10 @@ function positionBubble(){
     }
   }
 
-  var rightL = hr.r - 10;
+  var rightL = Math.max(hr.r - 10, pr.r - 2);
   var availR = sw - rightL - 6;
-  var leftR = hr.l + 10;
-  var availL = leftR - 6;
+  var leftL = Math.min(hr.l + 10, pr.l + 2);
+  var availL = leftL - 6;
   if(availR >= 150){
     /* ① 주인공 오른쪽 옆 (기본) */
     placeSide(true, availR);
