@@ -1347,7 +1347,15 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
 }
 .vsh-txt{display:block;text-wrap:balance;word-break:keep-all}
 .vip-hint.show .vip-hint-in{opacity:1;transform:translateY(0)}
-.vip-hint .vsh-arrow{display:inline-block}
+/* 로열 퍼플~바이올렛 그라데이션 원형 배지 + 흰색 더블 쉐브론(⌄⌄) — 금빛 알약 위에서도 선명하게 떠 보이도록 */
+.vip-hint .vsh-arrow{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(145deg,#9333EA 0%,#6D28D9 100%);
+  border:1.5px solid rgba(255,255,255,.92);
+  box-shadow:0 1px 4px rgba(76,29,149,.45),inset 0 1px 1px rgba(255,255,255,.35);
+}
+.vsh-arrow svg{display:block;width:13px;height:13px}
 .vip-hint.show .vsh-arrow{animation:vshBob 1.05s ease-in-out infinite}
 @keyframes vshBob{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){ .vip-hint.show .vsh-arrow{animation:none} }
@@ -2054,7 +2062,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         </ul>
       </section>
     </div>
-    <div class="vip-hint" id="vipScrollHint" aria-hidden="true"><span class="vip-hint-in"><span class="vsh-arrow" aria-hidden="true">👇</span><span class="vsh-txt">아래로 내리면 입금·신청란과 정식판 혜택 설명이 더 있어요</span></span></div>
+    <div class="vip-hint" id="vipScrollHint" aria-hidden="true"><span class="vip-hint-in"><span class="vsh-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" focusable="false" aria-hidden="true"><path d="M8 8.2 12 12.2l4-4" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12.8 12 16.8l4-4" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="vsh-txt">아래로 내리면 입금·신청란과 정식판 혜택 설명이 더 있어요</span></span></div>
     <div class="vip-foot">
       <button class="vip-btn" id="vipClose2" type="button">알겠어요! 무료 맛보기 더 볼게요</button>
     </div>
