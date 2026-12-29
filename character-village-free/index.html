@@ -4521,12 +4521,15 @@ function freeReadUrlName(){
   }catch(e){ raw = ''; }
   return freeSafeName(raw);
 }
-function freeGuestName(){ return freeSafeName(lsGet(FREE_NAME_KEY, '')); }
+var FREE_NAME_PLACEHOLDER = '이름을넣어보세요';
+function freeGuestName(){ var n = freeSafeName(lsGet(FREE_NAME_KEY, '')); return n === FREE_NAME_PLACEHOLDER ? '' : n; }   /* 🟡 예시 문구를 이름으로 저장해 둔 경우도 이름 없음으로 처리 */
 function freeNameBadgeText(name){
   return name ? ('🎁 ' + name + ' 님 맛보기 · 외국어 마을 ✏️') : FREE_BADGE_DEFAULT;
 }
 function applyFreeGuestName(){
   var name = freeGuestName();
+  /* 🟡 공유할 때 노란 말풍선 제목에는 손님 이름(이름을넣어보세요 포함)이 따라붙지 않게 항상 기본 제목 고정 — 이름은 화면 상단 배지(#vlogoTxt)에만 표시 */
+  document.title = FREE_TITLE_DEFAULT;
   var txt = $('vlogoTxt'), badge = $('freeBadge'), prev = $('fnPreview');
   if(!txt) return;
   txt.textContent = freeNameBadgeText(name);   /* textContent 사용 = XSS 안전 */
@@ -4535,7 +4538,6 @@ function applyFreeGuestName(){
     badge.setAttribute('aria-label', name ? ('🎁 ' + name + ' 님 맛보기 — 내 이름 바꾸기') : '🎁 무료 맛보기 — 내 이름 넣어 보기');
   }
   if(prev) prev.textContent = freeNameBadgeText(name);
-  document.title = name ? ('🎁 ' + name + ' 님 맛보기 · 메타지니 캐릭터 외국어 마을') : FREE_TITLE_DEFAULT;
 }
 function updateFreeNamePreview(){
   var input = $('fnInput'), prev = $('fnPreview'), err = $('fnErr');
@@ -4565,7 +4567,7 @@ function applyFreeNameFromInput(){
   var input = $('fnInput'), err = $('fnErr');
   if(!input) return;
   var n = freeSafeName(input.value);
-  if(!n){
+  if(!n || n === FREE_NAME_PLACEHOLDER){
     if(err) err.textContent = '이름을 한 글자 이상 적어 주세요. (예: 홍길동)';
     try{ input.focus(); }catch(e){}
     return;
