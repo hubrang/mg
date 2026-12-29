@@ -1326,6 +1326,31 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   transition:transform .1s ease-out,box-shadow .1s ease-out;
 }
 .vip-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #175446}
+/* ══════════ 👇 아래로 더 내려갈 내용이 있다는 스크롤 안내 띠 — 하단 고정 버튼 바로 위 ══════════
+   보이는 동안(아직 맨 아래에 닿기 전)은 금빛 알약이 선명하게 떠 있고, 맨 아래까지 내리면 알약만 사뿐히 사라짐.
+   ※ 띠 자리(높이)는 그대로 두고 알약의 opacity·transform만 바꿔 스크롤 길이가 출렁이지 않음 */
+.vip-hint{
+  flex:none;display:flex;align-items:center;justify-content:center;
+  padding:4px 10px 2px;
+}
+.vip-hint-in{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:100%;
+  padding:4px 12px;border-radius:16px;
+  background:linear-gradient(135deg,#fff3bd 0%,#ffe285 55%,#ffd25a 100%);
+  border:1.5px solid #c8890a;color:#4a2a00;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(11.5px,3.1vw,13px);line-height:1.3;font-weight:800;letter-spacing:-.1px;
+  text-align:left;word-break:keep-all;
+  box-shadow:0 2px 7px rgba(90,60,0,.22),inset 0 1px 0 rgba(255,255,255,.75);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;
+}
+.vsh-txt{display:block;text-wrap:balance;word-break:keep-all}
+.vip-hint.show .vip-hint-in{opacity:1;transform:translateY(0)}
+.vip-hint .vsh-arrow{display:inline-block}
+.vip-hint.show .vsh-arrow{animation:vshBob 1.05s ease-in-out infinite}
+@keyframes vshBob{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){ .vip-hint.show .vsh-arrow{animation:none} }
 @media (min-width:860px){
   .vip-scroll{padding:14px 18px 4px}
   .vip-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
@@ -1947,14 +1972,6 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
     </div>
     <div class="vip-scroll">
       <p class="vip-reason" id="vipReason" hidden></p>
-      <section class="vip-sec">
-        <h3>👑 VIP 정식판에서 열리는 것</h3>
-        <ul class="vip-benefits">
-          <li><b>① 내 말 실시간 번역 + 🎤 마이크 음성 대화</b><br>한국어로 쓰거나 말하면 6개국 말로 바로 바꿔 주고, 원어민 목소리로 들려줘요.</li>
-          <li><b>② 6개국 60문장 원어민 음성 + 보물 곳간 무제한 저장 · 🖨️ A4 학습지 인쇄 · 백업</b><br>무료판은 문장 10개까지 체험! 정식판에서는 60문장을 전부 듣고, 내 문장과 단어를 곳간에 얼마든지 담아 A4 학습지로 인쇄하고 다른 폰으로도 옮길 수 있어요.</li>
-          <li><b>③ 구매자 성함이 각인된 나만의 전용 링크</b><br>주소 위에 <span class="vip-engrave">👑 ○○○ 님 전용</span> 골드 배지가 새겨진 나만의 링크를 드려요!</li>
-        </ul>
-      </section>
       <section class="vip-sec" id="vipPriceSec">
         <h3>💰 정식판 이용 가격</h3>
         <p class="vip-rate"><span class="vip-rate-std">정가 <b>월 15,000원</b> (연 180,000원)</span><span class="vip-rate-hotwrap"><span class="vip-rate-arrow" aria-hidden="true">→</span><span class="vip-rate-hot">🎉 오픈 특가</span></span></p>
@@ -2001,7 +2018,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         </div>
         <p class="vip-biz">상호 케이(K)웰니스 · 대표 최미진 · 사업자등록번호 818-06-03360</p>
       </section>
-      <section class="vip-sec">
+      <section class="vip-sec" id="vipBankSec">
         <h3>🏦 무통장 입금 계좌</h3>
         <p class="vip-pick" id="vipPick"><span class="vip-pick-line">선택한 이용권: <b id="vipPickName">12개월 이용권</b></span><span class="vip-pick-line">입금 금액: <b id="vipPickPrice">99,000원</b></span></p>
         <p class="vip-bank">케이뱅크 <b id="vipBankNum">100-119-300177</b> (예금주: 최미진)</p>
@@ -2012,7 +2029,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         <p class="vip-receipt">🧾 <b>현금영수증</b> 필요 시 카톡에 휴대폰번호도 함께 남겨 주세요.</p>
       </section>
       <section class="vip-sec" id="vipApplySec">
-        <h3>💬 신청 방법</h3>
+        <h3>💬 신청 방법 &amp; 텔레그램 주문&nbsp;알림</h3>
         <p class="vip-cta-note">입금 후 아래 카톡으로 <b>이용권(1·3·6·12개월) + 입금자명 + 각인 받을 성함</b>을 보내 주시면, <b>👑 ○○○ 님 전용 VIP 정식판 링크</b>와 사용법을 보내 드려요!</p>
         <div class="vip-tg" id="vipTg">
           <p class="vip-tg-lead">📝 <b>신청자 이름·연락처</b>를 적고 아래 <b>🔔 버튼</b>을 누르면 사장님께 주문 알림이 바로 가요!</p>
@@ -2028,7 +2045,16 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         </div>
         <a class="vip-kakao" id="vipKakao" href="https://open.kakao.com/o/sshuM81i" target="_blank" rel="noopener">💬 1:1 카톡으로 정식판 신청하기</a>
       </section>
+      <section class="vip-sec" id="vipBenefitSec">
+        <h3>👑 VIP 정식판에서 열리는 것</h3>
+        <ul class="vip-benefits">
+          <li><b>① 내 말 실시간 번역 + 🎤 마이크 음성 대화</b><br>한국어로 쓰거나 말하면 6개국 말로 바로 바꿔 주고, 원어민 목소리로 들려줘요.</li>
+          <li><b>② 6개국 60문장 원어민 음성 + 📚 상황별 생활 회화 1,800문장 + 보물 곳간 무제한 저장 · 🖨️ A4 학습지 인쇄 · 백업</b><br>무료판은 문장 10개까지 체험! 정식판에서는 60문장을 전부 듣고, 📚 상황별 생활 회화(10개 상황 · 300문장 · 6개국어 = 1,800문장)까지 골라 듣고 따라 해요. 내 문장과 단어를 곳간에 얼마든지 담아 A4 학습지로 인쇄하고 다른 폰으로도 옮길 수 있어요.</li>
+          <li><b>③ 구매자 성함이 각인된 나만의 전용 링크</b><br>주소 위에 <span class="vip-engrave">👑 ○○○ 님 전용</span> 골드 배지가 새겨진 나만의 링크를 드려요!</li>
+        </ul>
+      </section>
     </div>
+    <div class="vip-hint" id="vipScrollHint" aria-hidden="true"><span class="vip-hint-in"><span class="vsh-arrow" aria-hidden="true">👇</span><span class="vsh-txt">아래로 내리면 입금·신청란과 정식판 혜택 설명이 더 있어요</span></span></div>
     <div class="vip-foot">
       <button class="vip-btn" id="vipClose2" type="button">알겠어요! 무료 맛보기 더 볼게요</button>
     </div>
@@ -4814,6 +4840,11 @@ function openVipModal(reason){
   var vsEl = vipOv ? vipOv.querySelector('.vip-scroll') : null;
   if(vsEl){ try{ vsEl.scrollTop = 0; }catch(e){} }
   vipOv.hidden = false;
+  if(vsEl){ try{ vsEl.scrollTop = 0; }catch(e){} }   /* 👑 열 때마다 맨 위(가격표)부터 — 숨김 중 scrollTop 지정이 무시되는 브라우저 대비 */
+  var vipHintEl = $('vipScrollHint');
+  if(vipHintEl) vipHintEl.classList.remove('show');
+  requestAnimationFrame(updateVipScrollHint);
+  setTimeout(updateVipScrollHint, 80);
   document.body.classList.add('locked');
   if(vipBankFb) vipBankFb.textContent = '';
   /* 🔔 정식판 신청 알림 — 상단 배지에 적어 둔 내 이름이 있으면 신청자 이름 칸에 미리 채워 둠 */
@@ -4824,9 +4855,22 @@ function openVipModal(reason){
 function closeVipModal(){
   if(vipOv.hidden) return;
   vipOv.hidden = true;
+  var vipHintOff = $('vipScrollHint');
+  if(vipHintOff) vipHintOff.classList.remove('show');
   document.body.classList.remove('locked');
   S.vipReturn = null;
   try{ guideBtn.focus({ preventScroll:true }); }catch(e){}
+}
+/* 👇 스크롤 안내 띠(#vipScrollHint) — 스크롤이 더 내려갈 수 있을 때(아직 맨 아래에 닿기 전)만 보이고, 맨 아래에 닿으면 사라짐 */
+function updateVipScrollHint(){
+  var hint = $('vipScrollHint');
+  var vsEl = vipOv ? vipOv.querySelector('.vip-scroll') : null;
+  if(!hint || !vsEl) return;
+  var scrollable = vsEl.scrollHeight > vsEl.clientHeight + 2;
+  var atEnd = vsEl.scrollTop + vsEl.clientHeight >= vsEl.scrollHeight - 8;
+  var show = !vipOv.hidden && scrollable && !atEnd;
+  hint.classList.toggle('show', show);
+  hint.setAttribute('aria-hidden', show ? 'false' : 'true');
 }
 function copyVipBank(){
   var NUM = '100-119-300177';
@@ -5802,6 +5846,9 @@ function bindEvents(){
   vipClose.addEventListener('click', closeVipModal);
   vipClose2.addEventListener('click', closeVipModal);
   vipOv.addEventListener('click', function(e){ if(e.target === vipOv) closeVipModal(); });
+  var vipScrollEl = vipOv.querySelector('.vip-scroll');
+  if(vipScrollEl) vipScrollEl.addEventListener('scroll', updateVipScrollHint, { passive:true });
+  window.addEventListener('resize', updateVipScrollHint);
   vipBankCopy.addEventListener('click', copyVipBank);
   /* 🔔 정식판 신청 알림 — 신청자 이름·연락처 입력 후 [🔔 정식판 신청 알림 보내기] */
   var vipTgBtnEl = $('vipTgSend'), vipTgNameField = $('vipTgName'), vipTgDepField = $('vipTgDepositor'), vipTgCtField = $('vipTgContact');
