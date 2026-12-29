@@ -1156,6 +1156,8 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
 @media (max-width:340px){ .vlogo.free-badge{letter-spacing:-.15px} }
 
 /* ══════════ ✏️ 내 이름 먼저 달아 보기 모달 (무료 맛보기판 상단 배지 클릭) ══════════ */
+/* 모바일 키보드가 올라와도 입력칸+[✨ 달기]가 키보드 위로 다 보이도록 모달을 위쪽에 고정 (padding-top:36px) */
+#freeNameOv{align-items:flex-start;justify-content:center;padding-top:36px;overflow-y:auto}
 .fn-card{
   width:100%;max-width:420px;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(180deg,#f4fffa 0%,#ffffff 45%);border-radius:24px;border:2.5px solid #3fa57c;
@@ -1163,44 +1165,53 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   animation:sheetUp .22s ease-out;
 }
 .fn-top{
-  flex:none;padding:14px 14px 12px;border-bottom:1.5px dashed #9fdcc0;
+  flex:none;padding:10px 12px 8px;border-bottom:1.5px dashed #9fdcc0;
   background:linear-gradient(135deg,#f0fff8 0%,#c8f4df 55%,#a2e8c7 100%);
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
 }
 .fn-headtxt{min-width:0}
 .fn-top h2{
   margin:0;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
-  font-size:clamp(20px,5.4vw,24px);line-height:1.25;color:#0d4a33;letter-spacing:.01em;word-break:keep-all;
+  font-size:clamp(19px,5.1vw,23px);line-height:1.22;color:#0d4a33;letter-spacing:.01em;word-break:keep-all;
 }
-.fn-sub{margin:5px 0 0;font-size:14px;font-weight:700;line-height:1.5;color:#1f5c45;word-break:keep-all}
-.fn-body{padding:14px 14px 4px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.fn-lab{display:block;margin:0 0 6px;font-size:15px;font-weight:800;color:#1d4b39}
+.fn-sub{margin:3px 0 0;font-size:13px;font-weight:700;line-height:1.45;color:#1f5c45;word-break:keep-all}
+.fn-top .close{min-height:44px;padding:0 11px;font-size:14px}
+.fn-body{padding:10px 12px 2px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.fn-lab{display:block;margin:0 0 5px;font-size:14.5px;font-weight:800;color:#1d4b39}
+.fn-inrow{display:flex;align-items:stretch;gap:8px}
 .fn-input{
-  width:100%;min-height:50px;padding:10px 14px;border-radius:14px;border:2px solid #3fa57c;background:#fff;
+  flex:1 1 auto;min-width:0;width:auto;min-height:50px;padding:10px 12px;border-radius:14px;border:2px solid #3fa57c;background:#fff;
   font:800 18px/1.3 Pretendard,'Noto Sans KR',sans-serif;color:#123c2d;text-align:center;
 }
 .fn-input::placeholder{color:#8fb3a4;font-weight:600}
 .fn-input:focus{outline:none;border-color:#1e8a63;box-shadow:0 0 0 3px rgba(63,165,124,.22)}
-.fn-err{margin:6px 0 0;min-height:18px;font-size:13.5px;font-weight:800;color:#a8381a;line-height:1.4}
-.fn-prev{margin:4px 0 10px;font-size:13.5px;font-weight:700;color:#4b6b5e;line-height:1.5}
+/* 입력칸 바로 옆 [✨ 달기] — 진한 에메랄드(#146c53)+흰 글씨 · white-space:nowrap; flex-shrink:0 (안 잘리게) */
+.fn-btn.fn-apply{
+  flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-height:50px;padding:0 14px;border-radius:14px;border:0;
+  background:#146c53;color:#fff;box-shadow:0 3px 0 #0b4131;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(16px,4.4vw,18px);line-height:1.2;-webkit-appearance:none;appearance:none;
+  touch-action:manipulation;transition:transform .1s ease-out,box-shadow .1s ease-out;
+}
+.fn-btn.fn-apply:active{transform:translateY(2px);box-shadow:0 1px 0 #0b4131}
+.fn-err{margin:5px 0 0;min-height:16px;font-size:13px;font-weight:800;color:#a8381a;line-height:1.4}
+.fn-prev{margin:2px 0 8px;font-size:13px;font-weight:700;color:#4b6b5e;line-height:1.45}
 .fn-prev-badge{
-  display:inline-block;margin-top:3px;padding:2px 10px;border-radius:999px;max-width:100%;
+  display:inline-block;margin-top:2px;padding:2px 10px;border-radius:999px;max-width:100%;
   background:linear-gradient(135deg,#f0fff8 0%,#c8f4df 55%,#a2e8c7 100%);border:1.5px solid #3fa57c;
   color:#12563d;font-family:Jua,Pretendard,'Noto Sans KR',sans-serif;font-size:13.5px;font-weight:800;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;
 }
-.fn-row{display:flex;gap:8px}
 .fn-btn{
-  flex:1 1 0;min-height:50px;padding:6px 10px;border-radius:14px;border:0;
+  flex:1 1 0;min-height:48px;padding:6px 10px;border-radius:14px;border:0;
   font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
   font-size:clamp(16px,4.4vw,18px);line-height:1.2;
   transition:transform .1s ease-out,box-shadow .1s ease-out;
 }
-.fn-btn.primary{background:linear-gradient(135deg,#2f9e77 0%,#1e8a63 100%);color:#fff;box-shadow:0 3px 0 #14644a}
-.fn-btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #14644a}
-.fn-btn.ghost{flex:0 0 auto;min-width:92px;background:#eef7f2;border:2px solid #8fc9ae;color:#1d5b44;box-shadow:0 3px 0 #8fc9ae}
+.fn-btn.ghost{background:#eef7f2;border:2px solid #8fc9ae;color:#1d5b44;box-shadow:0 3px 0 #8fc9ae}
 .fn-btn.ghost:active{transform:translateY(2px);box-shadow:0 1px 0 #8fc9ae}
-.fn-foot{flex:none;display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.fn-foot{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1.5px dashed #cdebd9;background:#f8fffb}
+.fn-foot .vip-btn{flex:1 1 0;min-height:48px}
 </style>
 </head>
 <body>
@@ -1714,15 +1725,15 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
     </div>
     <div class="fn-body">
       <label class="fn-lab" for="fnInput">배지에 넣을 이름 (최대 12자)</label>
-      <input class="fn-input" id="fnInput" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="name" enterkeyhint="done" aria-describedby="fnErr">
+      <div class="fn-inrow">
+        <input class="fn-input" id="fnInput" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="name" enterkeyhint="done" aria-describedby="fnErr">
+        <button class="fn-btn fn-apply" id="fnApply" type="button" aria-label="입력한 이름 배지에 달기">✨ 달기</button>
+      </div>
       <p class="fn-err" id="fnErr" role="status" aria-live="polite"></p>
       <p class="fn-prev">이렇게 바뀌어요 👇<br><span class="fn-prev-badge" id="fnPreview">🎁 무료 맛보기 · 내 이름 넣어 보기 ✏️</span></p>
-      <div class="fn-row">
-        <button class="fn-btn primary" id="fnApply" type="button">✨ 내 이름 달기</button>
-        <button class="fn-btn ghost" id="fnReset" type="button">초기화</button>
-      </div>
     </div>
     <div class="fn-foot">
+      <button class="fn-btn ghost" id="fnReset" type="button">초기화</button>
       <button class="vip-btn" id="fnClose" type="button">닫기</button>
     </div>
   </div>
