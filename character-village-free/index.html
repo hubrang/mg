@@ -1107,7 +1107,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   background:linear-gradient(135deg,#fff3bd,#ffd25a);border:1.5px solid #b57e0a;
   color:#4a2a00;font-weight:800;white-space:nowrap;
 }
-/* 💳 정식판 가격표 — 정가 안내 → 🎉 오픈 특가 · 3가지 이용권 카드(누르면 선택 강조) */
+/* 💳 정식판 가격표 — 정가 안내 → 🎉 오픈 특가 · 4가지 이용권 카드(누르면 선택 강조) */
 .vip-rate{
   display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;margin:0 0 9px;
   font-size:13.5px;font-weight:800;line-height:1.4;color:#7a6147;word-break:keep-all;
@@ -1749,10 +1749,19 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         <h3>💰 정식판 이용 가격</h3>
         <p class="vip-rate"><span class="vip-rate-std">정가 <b>월 15,000원</b> (연 180,000원)</span><span class="vip-rate-hotwrap"><span class="vip-rate-arrow" aria-hidden="true">→</span><span class="vip-rate-hot">🎉 오픈 특가</span></span></p>
         <div class="vip-plans" role="radiogroup" aria-label="정식판 이용권 선택 — 누르면 입금 금액이 바뀌어요">
+          <button class="vip-plan" type="button" role="radio" aria-checked="false" data-months="1" data-name="1개월 이용권" data-price="15,000원">
+            <span class="vp-l">
+              <span class="vp-name"><span class="vp-check" aria-hidden="true">✓</span>1개월 이용권</span>
+              <span class="vp-note">단기 · 여행 체험</span>
+            </span>
+            <span class="vp-r">
+              <b class="vp-now">15,000원</b>
+            </span>
+          </button>
           <button class="vip-plan" type="button" role="radio" aria-checked="false" data-months="3" data-name="3개월 이용권" data-price="39,000원">
             <span class="vp-l">
               <span class="vp-name"><span class="vp-check" aria-hidden="true">✓</span>3개월 이용권</span>
-              <span class="vp-note">가볍게 시작</span>
+              <span class="vp-note hot">6,000원 할인</span>
             </span>
             <span class="vp-r">
               <s class="vp-old">45,000원</s>
@@ -1794,7 +1803,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
       </section>
       <section class="vip-sec">
         <h3>💬 신청 방법</h3>
-        <p class="vip-cta-note">입금 후 아래 카톡으로 <b>이용권(3·6·12개월) + 입금자명 + 각인 받을 성함</b>을 보내 주시면, <b>👑 ○○○ 님 전용 VIP 정식판 링크</b>와 사용법을 보내 드려요!</p>
+        <p class="vip-cta-note">입금 후 아래 카톡으로 <b>이용권(1·3·6·12개월) + 입금자명 + 각인 받을 성함</b>을 보내 주시면, <b>👑 ○○○ 님 전용 VIP 정식판 링크</b>와 사용법을 보내 드려요!</p>
         <a class="vip-kakao" id="vipKakao" href="https://open.kakao.com/o/sshuM81i" target="_blank" rel="noopener">💬 1:1 카톡으로 정식판 신청하기</a>
       </section>
     </div>
