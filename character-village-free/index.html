@@ -1016,6 +1016,111 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
   .mic{padding:0 6px;font-size:13px}
   .bubble.tight .bub-hint{font-size:11px;line-height:1.2}
 }
+/* APX_CSS_START */
+/* ══════════ 📚 상황별 생활 회화 부록 — 첫 화면 2열 버튼(높이 0px 추가) + 모달 ══════════ */
+.guide-row{display:flex;gap:6px}
+.guide-row>.guide-btn{flex:1 1 0;min-width:0;padding-left:5px;padding-right:5px;letter-spacing:-.02em;white-space:nowrap}
+#appendixBtn{
+  border-color:#2f9e86;color:#0d4a3b;
+  background:linear-gradient(180deg,#e8fbf3 0%,#b6efdb 100%);
+  box-shadow:0 3px 0 #25816b,0 5px 10px rgba(20,90,70,.2);
+  font-size:clamp(13px,3.65vw,16px);
+}
+#appendixBtn:active{box-shadow:0 1px 0 #25816b}
+.guide-row #guideBtn{font-size:clamp(11.5px,3.35vw,15px)}
+@media (max-width:859px){
+  #appendixBtn{box-shadow:0 2px 0 #25816b,0 4px 8px rgba(20,90,70,.16)}
+}
+@media (max-width:859px) and (max-height:700px){
+  #appendixBtn{box-shadow:0 2px 0 #25816b}
+}
+
+/* ── 📚 상황별 생활 회화 부록 모달 ── */
+.ov.apxov{z-index:240;align-items:center;justify-content:center;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.apx-card{
+  width:100%;max-width:640px;max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,#f1fdf8 0%,#fffdf5 32%);border-radius:24px;border:2.5px solid #6fc9ae;
+  box-shadow:0 16px 44px rgba(10,50,40,.42),inset 0 0 0 2px rgba(255,255,255,.55);
+  animation:sheetUp .22s ease-out;
+}
+.apx-top{
+  flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:11px 12px 9px;border-bottom:1.5px dashed #8fd4bb;
+  background:linear-gradient(135deg,#e2fbf1 0%,#c4f1e0 55%,#a9e8d1 100%);
+}
+.apx-headtxt{min-width:0}
+.apx-top h2{
+  margin:0;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(19px,5.2vw,23px);line-height:1.25;color:#0e4938;letter-spacing:.01em;word-break:keep-all;
+}
+.apx-sub{margin:3px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:#2a6352;word-break:keep-all}
+.apx-card .close{border-color:#8fc9b5;background:#f2fff9;color:#0e4938;padding:0 9px;font-size:13.5px}
+.apx-langs{flex:none;display:flex;gap:5px;overflow-x:auto;padding:8px 12px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.apx-langs::-webkit-scrollbar{display:none}
+.apx-lang{
+  flex:none;min-height:38px;padding:0 9px;border-radius:999px;border:2px solid #b9dccd;background:#fff;
+  color:#2a5a4c;font-size:12.5px;font-weight:800;line-height:1.1;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:2px;transition:transform .08s ease-out;
+}
+.apx-lang:active{transform:scale(.96)}
+.apx-lang[aria-selected="true"]{background:#1f7a63;border-color:#1f7a63;color:#fff;box-shadow:0 2px 0 #145846}
+.apx-cats{flex:none;display:flex;gap:6px;overflow-x:auto;padding:5px 12px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1.5px solid #d6eee4}
+.apx-cats::-webkit-scrollbar{display:none}
+.apx-cat{
+  flex:none;min-height:42px;padding:0 11px;border-radius:12px;border:2px solid #cfe3d9;background:#fffef9;
+  color:#34534a;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:14px;line-height:1.15;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+  transition:transform .08s ease-out;
+}
+.apx-cat:active{transform:scale(.97)}
+.apx-cat[aria-selected="true"]{background:#fff1bf;border-color:#e0a92e;color:#5a3608;box-shadow:0 2px 0 #d59a2a}
+.apx-cat.locked{background:#f4f1ea;border-color:#d8d0c0;color:#7a7062}
+.apx-scroll{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px calc(14px + env(safe-area-inset-bottom));min-height:0}
+.apx-note{margin:0 0 8px;font-size:12.5px;font-weight:800;line-height:1.45;color:#2a6352;word-break:keep-all}
+.apx-free-note{
+  margin:0 0 8px;padding:7px 10px;border-radius:12px;background:#fff4cf;border:1.5px solid #e8c66a;
+  font-size:12.5px;font-weight:800;line-height:1.45;color:#7a4a00;word-break:keep-all;
+}
+.apx-item{
+  border:2px solid #cfe8de;background:#fff;border-radius:16px;padding:9px 11px 10px;margin:0 0 9px;
+  box-shadow:0 2px 0 rgba(40,110,90,.07);
+}
+.apx-for{
+  margin:0;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:clamp(19px,5.2vw,23px);line-height:1.3;color:#173c33;overflow-wrap:anywhere;
+}
+.apx-pron{margin:2px 0 0;font-size:15px;font-weight:800;line-height:1.4;color:#1c7663;overflow-wrap:anywhere}
+.apx-ko{margin:1px 0 0;font-size:14px;font-weight:700;line-height:1.4;color:#5a4632;overflow-wrap:anywhere}
+.apx-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.apx-act{
+  min-height:44px;padding:0 10px;border-radius:12px;border:2px solid #d8c692;background:#fbf4e2;color:#4a3416;
+  font-size:13.5px;font-weight:800;line-height:1.15;display:inline-flex;align-items:center;gap:3px;
+  white-space:nowrap;transition:transform .08s ease-out;
+}
+.apx-act:active{transform:scale(.97)}
+.apx-act.listen{background:#e6f4ff;border-color:#8fc1e8;color:#134a78}
+.apx-act.listen.playing{background:#ffe0db;border-color:#c8451f;color:#8f2a12}
+.apx-act.show{background:#eef9e8;border-color:#8cc97a;color:#1f5c37}
+.apx-act.save{background:#fff5d8;border-color:#e2bd64;color:#6a4a10}
+.apx-act.save.saved{background:#dff3d5;border-color:#7cc06a;color:#1f6b3f}
+.apx-item.locked{position:relative;background:#faf7ef;border-color:#e0d8c6}
+.apx-item.locked .apx-for{filter:blur(5px);-webkit-user-select:none;user-select:none}
+.apx-item.locked .apx-pron{filter:blur(4px);-webkit-user-select:none;user-select:none}
+.apx-lockbtn{
+  width:100%;min-height:44px;margin-top:6px;border-radius:12px;border:2px solid #d9a520;
+  background:linear-gradient(180deg,#fff6cf 0%,#ffe08a 100%);color:#5a3608;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:14.5px;font-weight:800;
+  box-shadow:0 2px 0 #d59a2a;
+}
+.apx-lockbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d59a2a}
+@media (prefers-reduced-motion:reduce){ .apx-card{animation:none} }
+@media (min-width:860px){
+  .apx-top{padding:14px 18px 11px}
+  .apx-langs,.apx-cats{padding-left:18px;padding-right:18px}
+  .apx-scroll{padding:12px 18px 16px}
+}
+/* APX_CSS_END */
+
 /* ══════════ 👑 VIP 구매자 이름 각인 — 맨 위 .vlogo 배지 자리에 합쳐 표시 (무료 맛보기판에서는 사용 안 함) ══════════ */
 
 /* ══════════ 🎁 무료 맛보기판 배지 — 맨 위 .vlogo 배지 자리 한 줄로 합침 (민트/에메랄드) ══════════ */
@@ -1534,6 +1639,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
     </div>
 
     <div class="guide-row">
+      <button class="guide-btn appendix-open" id="appendixBtn" type="button" aria-haspopup="dialog" aria-controls="appendixOv" aria-label="📚 상황별 생활 회화 부록 — 6개 상황 30문장 6개국어 회화 열기">📚 상황별 회화 부록</button>
       <button class="guide-btn" id="guideBtn" type="button" aria-haspopup="dialog" aria-controls="guideOv" aria-label="❓ 사용법 · 소리 안 날 때 — 사용법과 자주 묻는 질문 열기">❓ 사용법 · 소리 안 날 때</button>
     </div>
 
@@ -1653,6 +1759,27 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
     </div>
   </div>
 </div>
+
+<!-- APX_HTML_START -->
+<!-- ══════════ 📚 상황별 생활 회화 부록 모달 (6개 상황 · 30문장 · 6개국어) ══════════ -->
+<div class="ov apxov" id="appendixOv" hidden>
+  <div class="apx-card" role="dialog" aria-modal="true" aria-labelledby="apxTitle" aria-describedby="apxSub">
+    <div class="apx-top">
+      <div class="apx-headtxt">
+        <h2 id="apxTitle">📚 상황별 생활 회화 부록</h2>
+        <p class="apx-sub" id="apxSub">6가지 상황 30문장 · 6개국어 — 골라서 듣고 따라 해 보세요!</p>
+      </div>
+      <button class="close" id="apxClose" type="button" aria-label="상황별 회화 부록 닫기">✕ 닫기</button>
+    </div>
+    <div class="apx-langs" id="apxLangs" role="tablist" aria-label="언어 고르기"></div>
+    <div class="apx-cats" id="apxCats" role="tablist" aria-label="상황 고르기"></div>
+    <div class="apx-scroll" id="apxScroll">
+      <p class="apx-note" id="apxNote"></p>
+      <div class="apx-list" id="apxList" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<!-- APX_HTML_END -->
 
 <!-- ══════════ ❓ 사용법 · 안 될 때 안내 모달 (+ 💬 자주 묻는 질문) ══════════ -->
 <div class="ov gov" id="guideOv" hidden>
@@ -5149,6 +5276,257 @@ function restoreBackupFile(file){
     fr.readAsText(file);
   }catch(e){ setStatus('백업 파일을 읽지 못했어요.', 'warn'); }
 }
+
+/* APX_JS_START */
+/* ══════════════════════════════════════════════════════════════
+   📚 상황별 생활 회화 부록 — 6개 상황 × 5문장 × 6개국어 (총 30문장 · 180개 문장)
+   정식판: 전체 열람·듣기·무대에 띄우기·곳간 담기 / 무료 맛보기판(build_village_free.py):
+   🍽️ 식당·카페 앞 3문장만 무료, 나머지는 정식판 안내(openVipModal)
+   ══════════════════════════════════════════════════════════════ */
+var APPENDIX_FREE_MODE = true;   /* 🎁 work/build_village_free.py 가 true 로 바꿔 무료 맛보기 제한을 켠다 */
+var APX_FREE_CAT = 0;             /* 무료 체험: 첫 번째 상황(🍽️ 식당·카페)만 열림 */
+var APX_FREE_ITEMS = 3;           /* 무료 체험: 그중 앞 3문장만 열림 */
+var APX_LANG_ORDER = ['en', 'zh', 'ja', 'vi', 'th', 'es'];
+var APX_LANG_TAB = { en:'🇺🇸 영어', zh:'🇨🇳 중국어', ja:'🇯🇵 일본어', vi:'🇻🇳 베트남어', th:'🇹🇭 태국어', es:'🇪🇸 스페인어' };
+var APX_VIP_MSG = '상황별 생활 회화 부록(6개 상황 · 30문장)은 정식판에서 모두 볼 수 있어요!';
+var APX_GRANARY_FULL_MSG = '보물 곳간 10문장 무료 체험 완료! 무제한 저장은 정식판에서 이용해 보세요';
+var APPENDIX = [{"id":"food","icon":"🍽️","name":"식당·카페","items":[{"ko":"메뉴판 좀 주세요","tr":{"en":["Could I see the menu, please?","쿠드 아이 씨 더 메뉴, 플리즈?"],"zh":["请给我菜单。","칭 게이 워 차이단."],"ja":["メニューをください。","메뉴우오 쿠다사이"],"vi":["Cho tôi xem thực đơn.","쪼 또이 쎔 툭 던."],"th":["ขอดูเมนูหน่อยค่ะ","커 두 메누 노이 카"],"es":["¿Me trae el menú, por favor?","메 뜨라에 엘 메누, 뻐르 파보르?"]}},{"ko":"물 좀 주세요","tr":{"en":["Water, please.","워터, 플리즈"],"zh":["请给我水。","칭 게이 워 슈이."],"ja":["お水をください。","오미즈오 쿠다사이"],"vi":["Cho tôi xin nước.","쪼 또이 신 느억."],"th":["ขอน้ำหน่อยค่ะ","커 남 노이 카"],"es":["Agua, por favor.","아과, 뻐르 파보르"]}},{"ko":"이거 맵나요?","tr":{"en":["Is this spicy?","이즈 디스 스파이시?"],"zh":["这个辣吗？","저꺼 라 마?"],"ja":["これは辛いですか？","코레와 카라이 데스카?"],"vi":["Cái này có cay không?","까이 나이 꼬 까이 콩?"],"th":["อันนี้เผ็ดไหมคะ","안 니 펫 마이 카"],"es":["¿Esto pica?","에스또 삐까?"]}},{"ko":"포장해 주세요","tr":{"en":["To go, please.","투 고우, 플리즈"],"zh":["请打包。","칭 따바오."],"ja":["持ち帰りでお願いします。","모치카에리데 오네가이시마스"],"vi":["Cho tôi mang đi.","쪼 또이 망 디."],"th":["ขอห่อกลับบ้านค่ะ","커 허 깝 반 카"],"es":["Para llevar, por favor.","빠라 예바르, 뻐르 파보르"]}},{"ko":"계산해 주세요","tr":{"en":["Check, please.","첵, 플리즈"],"zh":["请结账。","칭 지에장."],"ja":["お会計お願いします。","오카이케이 오네가이시마스"],"vi":["Cho tôi thanh toán.","쪼 또이 탄 또안."],"th":["เช็คบิลหน่อยค่ะ","첵 빈 노이 카"],"es":["La cuenta, por favor.","라 꾸엔따, 뻐르 파보르"]}}]},{"id":"travel","icon":"✈️","name":"공항·여행","items":[{"ko":"여권 여기 있습니다","tr":{"en":["Here is my passport.","히어 이즈 마이 패스포트"],"zh":["这是我的护照。","저 스 워 더 후자오."],"ja":["パスポートはこちらです。","파스포오토와 코치라 데스"],"vi":["Hộ chiếu của tôi đây.","호 찌에우 꾸어 또이 더이."],"th":["นี่คือหนังสือเดินทางของฉันค่ะ","니 크어 낭스어 뜬탕 컹 찬 카"],"es":["Aquí está mi pasaporte.","아끼 에스따 미 빠사뽀르떼"]}},{"ko":"탑승구가 어디예요?","tr":{"en":["Where is the gate?","웨어 이즈 더 게이트?"],"zh":["登机口在哪里？","덩지코우 짜이 나리?"],"ja":["搭乗口はどこですか？","토오죠오구치는 도코 데스카?"],"vi":["Cổng lên máy bay ở đâu?","꽁 렌 마이 바이 어 더우?"],"th":["ประตูขึ้นเครื่องอยู่ที่ไหนคะ","쁘라뚜 큰 크르엉 유티나이 카"],"es":["¿Dónde está la puerta de embarque?","돈데 에스따 라 뿌에르따 데 엠바르께?"]}},{"ko":"짐이 안 나왔어요","tr":{"en":["My luggage didn't arrive.","마이 러기지 디든트 어라이브"],"zh":["我的行李没出来。","워더 싱리 메이 추라이."],"ja":["荷物が出てきませんでした。","니모츠가 데테키마센데시타"],"vi":["Hành lý của tôi chưa ra.","한 리 꾸어 또이 쯔어 라."],"th":["กระเป๋าเดินทางไม่มาเลยค่ะ","끄라빠오 뜬탕 마이 마 러이 카"],"es":["No ha salido mi equipaje.","노 아 살리도 미 에끼빠헤"]}},{"ko":"와이파이 비밀번호가 뭐예요?","tr":{"en":["What's the Wi-Fi password?","왓츠 더 와이파이 패스워드?"],"zh":["Wi-Fi 密码是什么？","와이파이 미마 스 스언머?"],"ja":["Wi-Fiのパスワードは何ですか？","와이파이노 파스와아도와 난 데스카?"],"vi":["Mật khẩu Wi-Fi là gì?","맛 커우 와이파이 라 지?"],"th":["รหัสไวไฟคืออะไรคะ","라핫 와이파이 크어 아라이 카"],"es":["¿Cuál es la contraseña del Wi-Fi?","꽐 에스 라 꼰뜨라세냐 델 와이파이?"]}},{"ko":"사진 한 장 찍어 주실 수 있나요?","tr":{"en":["Could you take a photo of me?","쿠드 유 테이크 어 포토우 오브 미?"],"zh":["能帮我拍张照吗？","넝 방워 파이 장 자오 마?"],"ja":["写真を一枚撮ってもらえますか？","샤신오 이치마이 톳테 모라에마스카?"],"vi":["Bạn chụp giúp tôi một tấm được không?","반 쭙 줍 또이 못 땀 드억 콩?"],"th":["ถ่ายรูปให้หน่อยได้ไหมคะ","타이 룹 하이 노이 다이 마이 카"],"es":["¿Me puede sacar una foto?","메 뿌에데 사까르 우나 포또?"]}}]},{"id":"store","icon":"🏪","name":"가게·매장","items":[{"ko":"어서 오세요, 몇 분이세요?","tr":{"en":["Welcome! How many people?","웰컴! 하우 매니 피플?"],"zh":["欢迎光临，请问几位？","환잉 꽝린, 칭원 지 웨이?"],"ja":["いらっしゃいませ、何名様ですか？","이라샤이마세, 난메이사마 데스카?"],"vi":["Xin chào, quý khách đi mấy người?","신 짜오, 꾸이 캇 디 머이 느어이?"],"th":["สวัสดีค่ะ กี่ท่านคะ","싸왓디 카, 끼 탄 카"],"es":["Bienvenidos, ¿cuántas personas son?","비엔베니도스, 꾸안따스 뻬르소나스 손?"]}},{"ko":"잠시만 기다려 주세요","tr":{"en":["Please wait a moment.","플리즈 웨이트 어 모멘트"],"zh":["请稍等。","칭 샤오덩."],"ja":["少々お待ちください。","쇼오쇼오 오마치 쿠다사이"],"vi":["Xin đợi một chút.","신 더이 못 쭛."],"th":["กรุณารอสักครู่ค่ะ","까루나 러 싹 크루 카"],"es":["Espere un momento, por favor.","에스뻬레 운 모멘또, 뻐르 파보르"]}},{"ko":"이게 제일 잘 나가요","tr":{"en":["This is our best seller.","디스 이즈 아워 베스트 셀러"],"zh":["这个最畅销。","저꺼 쭈이 창샤오."],"ja":["これが一番人気です。","코레가 이치반 닌키 데스"],"vi":["Cái này bán chạy nhất.","까이 나이 반 짜이 녓."],"th":["อันนี้ขายดีที่สุดค่ะ","안 니 카이 디 티 쑤드 카"],"es":["Esto es lo más vendido.","에스또 에스 로 마스 벤디도"]}},{"ko":"카드 결제 됩니다","tr":{"en":["We accept cards.","위 억셉트 카드스"],"zh":["可以刷卡。","커이 슈아 카."],"ja":["カード使えます。","카아도 츠카에마스"],"vi":["Có thể trả bằng thẻ.","꼬 테 짜 방 테."],"th":["จ่ายบัตรเครดิตได้ค่ะ","짜이 밧 끄레딧 다이 카"],"es":["Se puede pagar con tarjeta.","세 뿌에데 빠가르 꼰 따르헤따"]}},{"ko":"영수증 필요하세요?","tr":{"en":["Do you need a receipt?","두 유 니드 어 리시트?"],"zh":["需要小票吗？","쉬야오 샤오피아오 마?"],"ja":["レシートは必要ですか？","레시이토와 히츠요오 데스카?"],"vi":["Bạn có cần hóa đơn không?","반 꼬 껀 호아 던 콩?"],"th":["ต้องการใบเสร็จไหมคะ","똥깐 바이쎗 마이 카"],"es":["¿Necesita el recibo?","네쎄시따 엘 레씨보?"]}}]},{"id":"taxi","icon":"🚕","name":"택시·길 찾기","items":[{"ko":"이 주소로 가 주세요","tr":{"en":["Please take me to this address.","플리즈 테이크 미 투 디스 어드레스"],"zh":["请去这个地址。","칭 취 저꺼 디즈."],"ja":["この住所までお願いします。","코노 주우쇼마데 오네가이시마스"],"vi":["Cho tôi đến địa chỉ này.","쪼 또이 덴 디아 찌 나이."],"th":["ช่วยไปตามที่อยู่นี้ค่ะ","츄아이 빠이 땀 티유 니 카"],"es":["Lléveme a esta dirección, por favor.","예베메 아 에스따 디레끼온, 뻐르 파보르"]}},{"ko":"여기서 내려 주세요","tr":{"en":["Stop here, please.","스탑 히어, 플리즈"],"zh":["请在这里停车。","칭 짜이 저리 팅처."],"ja":["ここで降ろしてください。","코코데 오로시테 쿠다사이"],"vi":["Cho tôi xuống ở đây.","쪼 또이 쑤옹 어 더이."],"th":["จอดตรงนี้ค่ะ","쩟 뜨롱 니 카"],"es":["Páreme aquí, por favor.","빠레메 아끼, 뻐르 파보르"]}},{"ko":"얼마나 걸리나요?","tr":{"en":["How long does it take?","하우 롱 다즈 잇 테이크?"],"zh":["要多久？","야오 뚜어지우?"],"ja":["どのくらいかかりますか？","도노쿠라이 카카리마스카?"],"vi":["Mất bao lâu?","멋 바오 러우?"],"th":["ใช้เวลานานเท่าไหร่คะ","차이 웨라 나 탄 타오라이 카"],"es":["¿Cuánto tarda?","꾸안또 따르다?"]}},{"ko":"지하철역이 어디예요?","tr":{"en":["Where is the subway station?","웨어 이즈 더 서브웨이 스테이션?"],"zh":["地铁站在哪里？","띠톄잔 짜이 나리?"],"ja":["地下鉄の駅はどこですか？","치카테츠노 에키와 도코 데스카?"],"vi":["Ga tàu điện ngầm ở đâu?","가 따우 디엔 응엄 어 더우?"],"th":["สถานีรถไฟใต้ดินอยู่ที่ไหนคะ","싸타니 롯파이 따이딘 유티나이 카"],"es":["¿Dónde está la estación de metro?","돈데 에스따 라 에스따시온 데 메뜨로?"]}},{"ko":"오른쪽으로 돌아가세요","tr":{"en":["Turn right.","턴 라이트"],"zh":["请往右转。","칭 왕 여우 주안."],"ja":["右に曲がってください。","미기니 마갓테 쿠다사이"],"vi":["Xin rẽ phải.","신 레 파이."],"th":["เลี้ยวขวาค่ะ","리야오 콰 카"],"es":["Gire a la derecha.","히레 아 라 데레차"]}}]},{"id":"hospital","icon":"🏥","name":"병원·약국","items":[{"ko":"머리가 아파요","tr":{"en":["I have a headache.","아이 해브 어 헤데이크"],"zh":["我头疼。","워 토우텅."],"ja":["頭が痛いです。","아타마가 이타이 데스"],"vi":["Tôi bị đau đầu.","또이 비 다우 더우."],"th":["ปวดหัวค่ะ","뿌앗 후아 카"],"es":["Me duele la cabeza.","메 두엘레 라 까베싸"]}},{"ko":"열이 나요","tr":{"en":["I have a fever.","아이 해브 어 피버"],"zh":["我发烧了。","워 파샤오 러."],"ja":["熱があります。","네츠가 아리마스"],"vi":["Tôi bị sốt.","또이 비 속."],"th":["มีไข้ค่ะ","미 카이 카"],"es":["Tengo fiebre.","뗑고 피에브레"]}},{"ko":"감기약 주세요","tr":{"en":["Cold medicine, please.","콜드 메디신, 플리즈"],"zh":["请给我感冒药。","칭 게이 워 깐마오야오."],"ja":["風邪薬をください。","카제구스리오 쿠다사이"],"vi":["Cho tôi thuốc cảm.","쪼 또이 투옥 깜."],"th":["ขอยาแก้หวัดหน่อยค่ะ","커 야 깨 왁 노이 카"],"es":["Medicina para el resfriado, por favor.","메디시나 빠라 엘 레스프리아도, 뻐르 파보르"]}},{"ko":"알레르기가 있어요","tr":{"en":["I have an allergy.","아이 해브 언 앨러지"],"zh":["我有过敏。","워 요우 궈민."],"ja":["アレルギーがあります。","아레루기이가 아리마스"],"vi":["Tôi bị dị ứng.","또이 비 지 응."],"th":["ฉันมีภูมิแพ้ค่ะ","찬 미 품패 카"],"es":["Tengo alergia.","뗑고 알레르히아"]}},{"ko":"하루에 몇 번 먹나요?","tr":{"en":["How many times a day do I take it?","하우 매니 타임즈 어 데이 두 아이 테이크 잇?"],"zh":["一天吃几次？","이톈 츠 지 츠?"],"ja":["一日に何回飲みますか？","이치니치니 난카이 노미마스카?"],"vi":["Một ngày uống mấy lần?","못 응아이 우옹 머이 런?"],"th":["วันละกี่ครั้งคะ","완 라 끼 크랑 카"],"es":["¿Cuántas veces al día se toma?","꾸안따스 베세스 알 디아 세 또마?"]}}]},{"id":"shopping","icon":"🛍️","name":"쇼핑·결제","items":[{"ko":"얼마예요?","tr":{"en":["How much is it?","하우 머치 이즈 잇?"],"zh":["多少钱？","뚜어샤오 치엔?"],"ja":["いくらですか？","이쿠라 데스카?"],"vi":["Bao nhiêu tiền?","바오 니에우 띠엔?"],"th":["เท่าไหร่คะ","타오라이 카"],"es":["¿Cuánto cuesta?","꾸안또 꾸에스따?"]}},{"ko":"조금 깎아 주실 수 있나요?","tr":{"en":["Can you give me a discount?","캔 유 기브 미 어 디스카운트?"],"zh":["能便宜一点吗？","넝 피엔이 이디엔 마?"],"ja":["少し安くしてもらえますか？","스코시 야스쿠시테 모라에마스카?"],"vi":["Bớt cho tôi một chút được không?","벗 쪼 또이 못 쭛 드억 콩?"],"th":["ลดหน่อยได้ไหมคะ","롯 노이 다이 마이 카"],"es":["¿Me puede hacer un descuento?","메 뿌에데 아세르 운 데스꾸엔또?"]}},{"ko":"다른 색깔 있나요?","tr":{"en":["Do you have another color?","두 유 해브 어나더 컬러?"],"zh":["有别的颜色吗？","요우 비에더 옌써 마?"],"ja":["他の色はありますか？","호카노 이로와 아리마스카?"],"vi":["Có màu khác không?","꼬 마우 칵 콩?"],"th":["มีสีอื่นไหมคะ","미 씨 윈 마이 카"],"es":["¿Tiene otro color?","띠에네 오뜨로 꼴로르?"]}},{"ko":"입어 봐도 되나요?","tr":{"en":["Can I try this on?","캔 아이 트라이 디스 온?"],"zh":["可以试穿吗？","커이 스촨 마?"],"ja":["試着してもいいですか？","시챠쿠시테모 이이 데스카?"],"vi":["Tôi mặc thử được không?","또이 막 트어 드억 콩?"],"th":["ลองใส่ได้ไหมคะ","롱 싸이 다이 마이 카"],"es":["¿Puedo probármelo?","뿌에도 쁘로바르멜로?"]}},{"ko":"면세 되나요?","tr":{"en":["Is it tax-free?","이즈 잇 택스 프리?"],"zh":["可以免税吗？","커이 미엔슈이 마?"],"ja":["免税になりますか？","멘제이니 나리마스카?"],"vi":["Có được miễn thuế không?","꼬 드억 미엔 투에 콩?"],"th":["ปลอดภาษีไหมคะ","쁠럿 파시 마이 카"],"es":["¿Está libre de impuestos?","에스따 리브레 데 임뿌에스또스?"]}}]}];
+
+var apxState = { lang:'en', cat:0, returnEl:null };
+
+function apxCatLocked(ci){ return APPENDIX_FREE_MODE && ci !== APX_FREE_CAT; }
+function apxItemLocked(ci, ii){ return APPENDIX_FREE_MODE && (ci !== APX_FREE_CAT || ii >= APX_FREE_ITEMS); }
+function apxMakeResp(ci, ii, lang){
+  var cat = APPENDIX[ci], it = cat.items[ii], tr = it.tr[lang] || it.tr.en;
+  return { lang:lang, idx:null, custom:true, t:tr[0], p:tr[1], k:'', km:it.ko, ko:it.ko };
+}
+function apxUpdateNote(){
+  var el = $('apxNote');
+  if(!el) return;
+  if(APPENDIX_FREE_MODE){
+    el.className = 'apx-free-note';
+    el.textContent = '🎁 무료 맛보기: 🍽️ 식당·카페 앞 3문장만 무료! 나머지 문장과 5개 상황은 정식판에서 열려요.';
+  }else{
+    el.className = 'apx-note';
+    el.textContent = '👆 상황·나라 말을 고르면 5문장씩 나와요 · 🔊 듣기(반복 설정 반영) · 💬 무대에 띄우기 · 🧺 곳간에 담기';
+  }
+}
+function apxRenderLangs(){
+  var box = $('apxLangs');
+  if(!box) return;
+  box.innerHTML = '';
+  APX_LANG_ORDER.forEach(function(lg){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'apx-lang';
+    b.setAttribute('role', 'tab');
+    b.dataset.lang = lg;
+    b.setAttribute('aria-selected', lg === apxState.lang ? 'true' : 'false');
+    b.textContent = APX_LANG_TAB[lg] || lg;
+    b.addEventListener('click', function(){
+      if(apxState.lang === lg) return;
+      repStop('apx-lang');
+      apxState.lang = lg;
+      apxRenderLangs();
+      apxRenderList();
+    });
+    box.appendChild(b);
+  });
+}
+function apxRenderCats(){
+  var box = $('apxCats');
+  if(!box) return;
+  box.innerHTML = '';
+  APPENDIX.forEach(function(cat, ci){
+    var locked = apxCatLocked(ci);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'apx-cat' + (locked ? ' locked' : '');
+    b.setAttribute('role', 'tab');
+    b.dataset.cat = String(ci);
+    b.setAttribute('aria-selected', ci === apxState.cat ? 'true' : 'false');
+    b.textContent = cat.icon + ' ' + cat.name + (locked ? ' 🔒' : '');
+    b.addEventListener('click', function(){
+      if(locked){ apxLockedVip(); return; }
+      if(apxState.cat === ci) return;
+      repStop('apx-cat');
+      apxState.cat = ci;
+      apxRenderCats();
+      apxRenderList();
+      try{ $('apxScroll').scrollTop = 0; }catch(e){}
+    });
+    box.appendChild(b);
+  });
+}
+function apxRenderList(){
+  var list = $('apxList');
+  if(!list) return;
+  list.innerHTML = '';
+  var ci = apxState.cat, lang = apxState.lang;
+  var cat = APPENDIX[ci];
+  if(!cat) return;
+  var f = friendById(lang);
+  cat.items.forEach(function(it, ii){
+    var tr = it.tr[lang] || it.tr.en;
+    var locked = apxItemLocked(ci, ii);
+    var card = document.createElement('article');
+    card.className = 'apx-item' + (locked ? ' locked' : '');
+    card.dataset.cat = String(ci);
+    card.dataset.idx = String(ii);
+    card.dataset.lang = lang;
+
+    var fr = document.createElement('p');
+    fr.className = 'apx-for';
+    fr.setAttribute('lang', f.bcp);
+    fr.textContent = tr[0];
+    var pr = document.createElement('p');
+    pr.className = 'apx-pron';
+    pr.textContent = tr[1];
+    var ko = document.createElement('p');
+    ko.className = 'apx-ko';
+    ko.textContent = '🇰🇷 ' + it.ko;
+    card.appendChild(fr);
+    card.appendChild(pr);
+    card.appendChild(ko);
+
+    if(locked){
+      fr.setAttribute('aria-hidden', 'true');
+      pr.setAttribute('aria-hidden', 'true');
+      var lb = document.createElement('button');
+      lb.type = 'button';
+      lb.className = 'apx-lockbtn';
+      lb.textContent = '🔒 정식판에서 보기';
+      lb.setAttribute('aria-label', it.ko + ' — 정식판에서 보기');
+      lb.addEventListener('click', apxLockedVip);
+      card.appendChild(lb);
+    }else{
+      var acts = document.createElement('div');
+      acts.className = 'apx-acts';
+      var resp = apxMakeResp(ci, ii, lang);
+
+      var bListen = document.createElement('button');
+      bListen.type = 'button';
+      bListen.className = 'apx-act listen';
+      bListen.textContent = '🔊 듣기';
+      bListen.setAttribute('aria-label', tr[0] + ' — 듣기');
+      bListen.addEventListener('click', function(){
+        repStart(bListen, '🔊 듣기', { kind:'tts', text:tr[0], bcp:f.bcp, rate:0.9, key:'tts:apx:' + lang });
+      });
+
+      var bShow = document.createElement('button');
+      bShow.type = 'button';
+      bShow.className = 'apx-act show';
+      bShow.textContent = '💬 무대에 띄우기';
+      bShow.setAttribute('aria-label', tr[0] + ' — 무대 말풍선에 띄우기');
+      bShow.addEventListener('click', function(){ apxShowOnStage(resp); });
+
+      var bSave = document.createElement('button');
+      bSave.type = 'button';
+      var isSaved = !!findSaved(resp);
+      bSave.className = 'apx-act save' + (isSaved ? ' saved' : '');
+      bSave.textContent = isSaved ? '✓ 담김 · 보기' : '🧺 곳간에 담기';
+      bSave.setAttribute('aria-label', tr[0] + ' — 보물 곳간에 담기');
+      bSave.addEventListener('click', function(){ apxSave(resp, bSave); });
+
+      acts.appendChild(bListen);
+      acts.appendChild(bShow);
+      acts.appendChild(bSave);
+      card.appendChild(acts);
+    }
+    list.appendChild(card);
+  });
+}
+function apxRenderAll(){
+  apxUpdateNote();
+  apxRenderLangs();
+  apxRenderCats();
+  apxRenderList();
+}
+function apxOpen(){
+  var ov = $('appendixOv');
+  if(!ov) return;
+  apxState.returnEl = document.activeElement;
+  var lg = (S && S.lang) ? S.lang : 'en';
+  if(APX_LANG_ORDER.indexOf(lg) < 0) lg = 'en';
+  apxState.lang = lg;
+  apxState.cat = 0;
+  apxRenderAll();
+  ov.hidden = false;
+  document.body.classList.add('locked');
+  try{ $('apxScroll').scrollTop = 0; }catch(e){}
+  setTimeout(function(){ try{ $('apxClose').focus({ preventScroll:true }); }catch(e){} }, 40);
+}
+function apxClose(keepLock){
+  var ov = $('appendixOv');
+  if(!ov || ov.hidden) return;
+  repStop('apx-close');
+  ov.hidden = true;
+  if(keepLock) return;
+  document.body.classList.remove('locked');
+  var back = apxState.returnEl || $('appendixBtn');
+  apxState.returnEl = null;
+  if(!back || back === document.body) back = $('appendixBtn');
+  if(back){ try{ back.focus({ preventScroll:true }); }catch(e){} }
+}
+function apxLockedVip(){
+  if(typeof openVipModal !== 'function') return;
+  apxClose(true);   /* 부록만 닫고(body.locked 유지) 정식판 안내 모달을 띄운다 */
+  openVipModal(APX_VIP_MSG);
+}
+function apxGranaryFullVip(){
+  if(typeof openVipModal !== 'function') return;
+  apxClose(true);
+  openVipModal(APX_GRANARY_FULL_MSG);
+}
+function apxShowOnStage(resp){
+  apxClose(false);
+  var lang = resp.lang;
+  if(S.lang !== lang){
+    S.lang = lang;
+    lsSet(K_LANG, lang);
+    renderCur();
+    swapHero(lang, false);
+  }
+  hopFriend(lang);
+  showBubble(resp, { speak:true });
+  var f = friendById(lang);
+  setStatus('무대의 ' + f.name + '가 상황별 회화를 ' + f.langName + '로 말해요! 말풍선의 [🧺 곳간에 담기]로 담아 보세요.', 'ok');
+}
+function apxSave(resp, btn){
+  if(findSaved(resp)){
+    apxClose(false);
+    openGranary('sent');
+    return;
+  }
+  if(APPENDIX_FREE_MODE && typeof freeCanSaveMore === 'function' && !freeCanSaveMore()){
+    apxGranaryFullVip();
+    return;
+  }
+  var prevBubbleSavedId = S.bubbleSavedId;
+  saveResp(resp, { auto:false });
+  S.bubbleSavedId = prevBubbleSavedId;   /* 무대 말풍선의 담김 표시는 그대로 둔다 */
+  updateBubbleSaveBtn();
+  if(APPENDIX_FREE_MODE && typeof freeToast === 'function'){
+    freeToast('보물 곳간에 담았어요! (' + freeGranaryCount() + '/10)');
+    setStatus('보물 곳간에 담았어요! (' + freeGranaryCount() + '/10) 🧺 곳간을 눌러 다시 듣고 복습해 보세요.', 'ok');
+  }else{
+    setStatus('📚 상황별 회화를 보물 곳간에 담았어요! 🧺', 'ok');
+  }
+  if(btn){
+    btn.textContent = '✓ 담김 · 보기';
+    btn.classList.add('saved');
+  }
+}
+(function bindAppendix(){
+  var ab = $('appendixBtn'), ov = $('appendixOv'), cl = $('apxClose');
+  if(ab) ab.addEventListener('click', apxOpen);
+  if(cl) cl.addEventListener('click', function(){ apxClose(false); });
+  if(ov) ov.addEventListener('click', function(e){ if(e.target === ov) apxClose(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && ov && !ov.hidden){ e.preventDefault(); apxClose(false); }
+  });
+})();
+/* APX_JS_END */
 
 /* ── 이벤트 연결 ── */
 function bindEvents(){
