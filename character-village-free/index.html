@@ -2015,11 +2015,11 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         <h3>💬 신청 방법</h3>
         <p class="vip-cta-note">입금 후 아래 카톡으로 <b>이용권(1·3·6·12개월) + 입금자명 + 각인 받을 성함</b>을 보내 주시면, <b>👑 ○○○ 님 전용 VIP 정식판 링크</b>와 사용법을 보내 드려요!</p>
         <div class="vip-tg" id="vipTg">
-          <p class="vip-tg-lead">📝 <b>신청자 이름</b>을 적고 아래 <b>🔔 버튼</b>을 누르면 사장님께 주문 알림이 바로 가요!</p>
+          <p class="vip-tg-lead">📝 <b>신청자 이름·연락처</b>를 적고 아래 <b>🔔 버튼</b>을 누르면 사장님께 주문 알림이 바로 가요!</p>
           <label class="vip-tg-lab" for="vipTgName">신청자 이름 <span class="vip-tg-req">필수</span></label>
           <input class="vip-tg-input" id="vipTgName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="name" enterkeyhint="send">
-          <label class="vip-tg-lab" for="vipTgContact">연락처 또는 카톡 닉네임 <span class="vip-tg-opt">선택</span></label>
-          <input class="vip-tg-input" id="vipTgContact" type="text" maxlength="40" placeholder="예: 010-1234-5678·닉네임" autocomplete="tel" enterkeyhint="send">
+          <label class="vip-tg-lab" for="vipTgContact">연락처(휴대폰번호) <span class="vip-tg-req">필수</span></label>
+          <input class="vip-tg-input" id="vipTgContact" type="text" maxlength="40" placeholder="예: 010-1234-5678" autocomplete="tel" enterkeyhint="send">
           <p class="vip-tg-err" id="vipTgErr" role="status" aria-live="polite"></p>
           <button class="vip-tg-btn" id="vipTgSend" type="button">🔔 정식판 신청 알림 보내기</button>
           <p class="vip-tg-banner" id="vipTgBanner" role="status" aria-live="polite" hidden></p>
@@ -4973,7 +4973,7 @@ function resetFreeName(){
    ══════════════════════════════════════════════════════════════ */
 var VIP_TG_CHAT = '6119705247';
 var VIP_TG_LABEL = '🔔 정식판 신청 알림 보내기';
-var VIP_TG_OK_TEXT = '✅ 사장님께 신청 알림을 보냈어요! 입금 후 아래 카톡방으로 말씀해 주시면 VIP 링크를 바로 드려요.';
+var VIP_TG_OK_TEXT = '✅ 신청 알림이 접수됐어요! 👉 지금 아래 [💬 1:1 카톡으로 정식판 신청하기] 버튼을 눌러 성함만 남겨 주세요! (카톡이 어려우시면 적어 주신 연락처로 안내해 드려요)';
 var VIP_TG_FAIL_TEXT = '⚠️ 알림 전송에 실패했어요. 잠시 후 다시 눌러 주시거나, 아래 💬 1:1 카톡으로 바로 신청해 주세요.';
 var vipTgState = 'idle';   /* idle(보내기 전) · sending(보내는 중) · sent(보냄) */
 function vipTgToken(){
@@ -4999,15 +4999,24 @@ function vipTgSend(){
   }
   if(errEl) errEl.textContent = '';
   var contact = ctEl ? vipTgClean(ctEl.value, 40) : '';
+  if(!ctEl || contact.replace(/\s+/g, '').length < 4){
+    /* 📞 연락처(휴대폰번호) 필수 — 비었거나 공백 제외 4자 미만이면 보내지 않음 */
+    if(errEl) errEl.textContent = '연락처(휴대폰번호)를 입력해 주세요. (예: 010-1234-5678)';
+    try{ if(ctEl) ctEl.focus(); }catch(e){}
+    return;
+  }
   var planBtn = document.querySelector('.vip-plan[aria-checked="true"]') || document.querySelector('.vip-plan');
   var planName = planBtn ? (planBtn.getAttribute('data-name') || '') : '';
   var planPrice = planBtn ? (planBtn.getAttribute('data-price') || '') : '';
   var NL = String.fromCharCode(10);
+  var vipLink = 'https://hubrang.github.io/mg/character-village/?vip=' + encodeURIComponent(name);
   var text = '👑 메타지니 캐릭터 외국어 마을 신청!' + NL +
     '• 신청자: ' + name + NL +
-    '• 연락처/닉네임: ' + (contact || '미입력') + NL +
+    '• 연락처: ' + contact + NL +
     '• 이용권: ' + planName + ' (' + planPrice + ')' + NL +
-    '• 경로: 무료 맛보기판';
+    '• 경로: 무료 맛보기판' + NL + NL +
+    '🔗 입금 확인 후 복사해 보낼 VIP 링크:' + NL +
+    vipLink;
   vipTgState = 'sending';
   btn.disabled = true;
   btn.classList.add('busy');
