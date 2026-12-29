@@ -1315,6 +1315,13 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   font-size:clamp(17px,4.6vw,19px);line-height:1.25;text-align:center;box-shadow:0 4px 0 #cdb300;
 }
 .vip-kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #cdb300}
+/* 💡 카톡 버튼 바로 위 안내 문구 — 한눈에 읽히는 연한 노랑 띠 (모바일 좁은 폭에서도 줄바꿈 자연스럽게) */
+.vip-kakao-hint{
+  margin:0 0 7px;padding:7px 10px;border-radius:12px;
+  background:#fff8d6;border:1.5px solid #f0d264;
+  font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.1px;color:#5a3608;
+  text-align:center;word-break:keep-all;
+}
 .vip-foot{
   flex:none;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));
   border-top:1.5px dashed #e8d3a0;background:#fff8e1;
@@ -2051,7 +2058,8 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
           <button class="vip-tg-btn" id="vipTgSend" type="button">🔔 정식판 신청 알림 보내기</button>
           <p class="vip-tg-banner" id="vipTgBanner" role="status" aria-live="polite" hidden></p>
         </div>
-        <a class="vip-kakao" id="vipKakao" href="https://open.kakao.com/o/sshuM81i" target="_blank" rel="noopener">💬 1:1 카톡으로 정식판 신청하기</a>
+        <p class="vip-kakao-hint" id="vipKakaoHint">💡 카톡으로 받으시거나 궁금한 점 문의는 아래 카톡방을 눌러 주세요</p>
+        <a class="vip-kakao" id="vipKakao" href="https://open.kakao.com/o/sshuM81i" target="_blank" rel="noopener">💬 1:1 카톡방 입장 · 문의하기</a>
       </section>
       <section class="vip-sec" id="vipBenefitSec">
         <h3>👑 VIP 정식판에서 열리는 것</h3>
