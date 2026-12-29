@@ -454,21 +454,21 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .chip:active{transform:scale(.96);background:#ffefc2}
 
 /* ══════════ 🔁 반복 듣기 (1·2·3·5·10회) ══════════ */
-.rep-row{display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rep-row{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rep-row::-webkit-scrollbar{display:none}
-.rep-lab{flex:none;font-size:12.5px;font-weight:800;color:#6a4210;white-space:nowrap;margin-right:1px}
+.rep-lab{flex:none;font-size:11px;line-height:1.15;font-weight:800;color:#6a4210;white-space:nowrap;margin-right:1px}
 .rep-chip{
-  flex:none;min-height:44px;padding:0 12px;border-radius:999px;
-  border:2px solid #e0c98f;background:#fff;color:#5a3a12;
-  font-size:14px;font-weight:800;white-space:nowrap;
+  flex:none;min-height:0;padding:3px 8px;border-radius:999px;
+  border:1.5px solid #e0c98f;background:#fff;color:#5a3a12;
+  font-size:11px;line-height:1.15;font-weight:800;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;
   transition:transform .1s ease-out,background .15s;
 }
 .rep-chip:active{transform:scale(.95);background:#fff3cc}
-.rep-chip[aria-pressed="true"]{background:#24745f;border-color:#24745f;color:#fff;box-shadow:0 2px 0 #175446}
+.rep-chip[aria-pressed="true"]{background:#24745f;border-color:#24745f;color:#fff;box-shadow:0 1.5px 0 #175446}
 .rep-chip[aria-pressed="true"]:active{background:#1f6552}
-.granary-rep{margin:6px 0 2px}
-@media (max-width:345px){ .rep-row .rep-lab{display:none} .rep-chip{padding:0 10px} }
+.granary-rep{margin:5px 0 2px}
+@media (max-width:345px){ .rep-row .rep-lab{display:none} .rep-chip{padding:3px 9px} }
 
 .ask-row{display:flex;gap:8px;align-items:stretch}
 .ask-field{position:relative;flex:1 1 auto;min-width:0;display:flex}
@@ -1000,7 +1000,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
   .granary{width:clamp(46px,13vw,60px);align-items:flex-end}
   .panel{margin-top:-12px;padding-top:6px;gap:3px}
   .guide-btn{min-height:38px;padding:3px 10px;font-size:14px;box-shadow:0 2px 0 #d59a2a}
-  .rep-chip{min-height:40px}
   .chip{min-height:40px}
   .chips{padding-bottom:2px}
   .chips-fade{bottom:2px}
