@@ -2016,8 +2016,10 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         <p class="vip-cta-note">입금 후 아래 카톡으로 <b>이용권(1·3·6·12개월) + 입금자명 + 각인 받을 성함</b>을 보내 주시면, <b>👑 ○○○ 님 전용 VIP 정식판 링크</b>와 사용법을 보내 드려요!</p>
         <div class="vip-tg" id="vipTg">
           <p class="vip-tg-lead">📝 <b>신청자 이름·연락처</b>를 적고 아래 <b>🔔 버튼</b>을 누르면 사장님께 주문 알림이 바로 가요!</p>
-          <label class="vip-tg-lab" for="vipTgName">신청자 이름 <span class="vip-tg-req">필수</span></label>
+          <label class="vip-tg-lab" for="vipTgName">신청자 이름(VIP 각인용) <span class="vip-tg-req">필수</span></label>
           <input class="vip-tg-input" id="vipTgName" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="name" enterkeyhint="send">
+          <label class="vip-tg-lab" for="vipTgDepositor">입금자명 <span class="vip-tg-opt">다를 때만</span></label>
+          <input class="vip-tg-input" id="vipTgDepositor" type="text" maxlength="20" placeholder="신청자와 다를 때만 입력 (예: 김철수)" autocomplete="off" enterkeyhint="send">
           <label class="vip-tg-lab" for="vipTgContact">연락처(휴대폰번호) <span class="vip-tg-req">필수</span></label>
           <input class="vip-tg-input" id="vipTgContact" type="text" maxlength="40" placeholder="예: 010-1234-5678" autocomplete="tel" enterkeyhint="send">
           <p class="vip-tg-err" id="vipTgErr" role="status" aria-live="polite"></p>
@@ -4989,7 +4991,7 @@ function vipTgClean(raw, max){
   return s;
 }
 function vipTgSend(){
-  var btn = $('vipTgSend'), nameEl = $('vipTgName'), ctEl = $('vipTgContact'), errEl = $('vipTgErr'), banEl = $('vipTgBanner');
+  var btn = $('vipTgSend'), nameEl = $('vipTgName'), depEl = $('vipTgDepositor'), ctEl = $('vipTgContact'), errEl = $('vipTgErr'), banEl = $('vipTgBanner');
   if(!btn || !nameEl || vipTgState !== 'idle') return;   /* 보내는 중·보냄 상태에서는 중복 클릭 무시 */
   var name = vipTgClean(nameEl.value, 20);
   if(!name || name === '이름을넣어보세요'){
@@ -5008,10 +5010,12 @@ function vipTgSend(){
   var planBtn = document.querySelector('.vip-plan[aria-checked="true"]') || document.querySelector('.vip-plan');
   var planName = planBtn ? (planBtn.getAttribute('data-name') || '') : '';
   var planPrice = planBtn ? (planBtn.getAttribute('data-price') || '') : '';
+  var depositor = depEl ? vipTgClean(depEl.value, 20) : '';   /* 💳 입금자명(다를 때만) — 비우면 '신청자와 동일' */
   var NL = String.fromCharCode(10);
-  var vipLink = 'https://hubrang.github.io/mg/character-village/?vip=' + encodeURIComponent(name);
+  var vipLink = 'https://hubrang.github.io/mg/character-village/?vip=' + encodeURIComponent(name);   /* VIP 링크는 신청자 이름으로만 */
   var text = '👑 메타지니 캐릭터 외국어 마을 신청!' + NL +
-    '• 신청자: ' + name + NL +
+    '• 신청자(VIP 각인): ' + name + NL +
+    '• 입금자명: ' + (depositor || '신청자와 동일') + NL +
     '• 연락처: ' + contact + NL +
     '• 이용권: ' + planName + ' (' + planPrice + ')' + NL +
     '• 경로: 무료 맛보기판' + NL + NL +
@@ -5045,7 +5049,7 @@ function vipTgFail(){
   if(ban){ ban.hidden = false; ban.classList.remove('ok'); ban.classList.add('fail'); ban.textContent = VIP_TG_FAIL_TEXT; }
 }
 function vipTgReset(){
-  /* 이름·연락처·이용권을 바꾸면 보냄 표시를 지우고 다시 보낼 수 있게 되돌림 */
+  /* 이름·입금자명·연락처·이용권을 바꾸면 보냄 표시를 지우고 다시 보낼 수 있게 되돌림 */
   if(vipTgState === 'sending') return;
   vipTgState = 'idle';
   var btn = $('vipTgSend'), ban = $('vipTgBanner'), err = $('vipTgErr');
@@ -5800,11 +5804,15 @@ function bindEvents(){
   vipOv.addEventListener('click', function(e){ if(e.target === vipOv) closeVipModal(); });
   vipBankCopy.addEventListener('click', copyVipBank);
   /* 🔔 정식판 신청 알림 — 신청자 이름·연락처 입력 후 [🔔 정식판 신청 알림 보내기] */
-  var vipTgBtnEl = $('vipTgSend'), vipTgNameField = $('vipTgName'), vipTgCtField = $('vipTgContact');
+  var vipTgBtnEl = $('vipTgSend'), vipTgNameField = $('vipTgName'), vipTgDepField = $('vipTgDepositor'), vipTgCtField = $('vipTgContact');
   if(vipTgBtnEl) vipTgBtnEl.addEventListener('click', vipTgSend);
   if(vipTgNameField){
     vipTgNameField.addEventListener('input', vipTgReset);
     vipTgNameField.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); vipTgSend(); } });
+  }
+  if(vipTgDepField){
+    vipTgDepField.addEventListener('input', vipTgReset);
+    vipTgDepField.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); vipTgSend(); } });
   }
   if(vipTgCtField){
     vipTgCtField.addEventListener('input', vipTgReset);
