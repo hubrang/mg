@@ -415,13 +415,35 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 }
 .count-chip:active{transform:scale(.97)}
 
+.chips-wrap{position:relative;min-width:0}
 .chips{
-  display:flex;gap:7px;overflow-x:auto;padding:2px 2px 5px;margin:0 -2px;
+  display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;margin:0 -2px;
   scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;min-width:0;
   scrollbar-width:thin;scrollbar-color:#e2cf9f transparent;
 }
 .chips::-webkit-scrollbar{height:5px}
 .chips::-webkit-scrollbar-thumb{background:#e2cf9f;border-radius:99px}
+/* 👉 대표 문장 알약 줄 — 오른쪽에 문장이 더 있다는 페이드 + [👉 더 보기 ›] 버튼 (첫 화면 높이 0 추가) */
+.chips-fade{
+  position:absolute;right:0;top:0;bottom:5px;width:96px;pointer-events:none;z-index:1;
+  border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,rgba(255,253,245,0) 0%,rgba(255,253,245,.82) 44%,var(--cream) 100%);
+  transition:opacity .18s ease;
+}
+.chips-more{
+  position:absolute;right:0;top:1px;min-height:44px;padding:0 9px 0 8px;z-index:2;
+  display:inline-flex;align-items:center;gap:2px;
+  border:1.5px solid #e0a92e;border-radius:999px;
+  background:linear-gradient(180deg,#fff6cf 0%,#ffe08a 100%);color:#5a3608;
+  font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  font-size:12px;font-weight:800;line-height:1;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(120,80,10,.24);
+  transition:transform .1s ease-out,opacity .18s ease;
+}
+.chips-more:active{transform:scale(.95)}
+.chips-more .cm-arrow{font-size:16px;line-height:1;margin-left:1px;font-weight:900}
+.chips-wrap.at-end .chips-fade,.chips-wrap.at-end .chips-more{opacity:0;pointer-events:none}
+.chips-wrap.no-overflow .chips-fade,.chips-wrap.no-overflow .chips-more{display:none}
 .chip{
   flex:none;min-height:44px;padding:0 13px;border-radius:999px;
   border:2px solid #efd48d;background:#fff8e6;color:#5a3a12;
@@ -476,20 +498,20 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 .mic[aria-pressed="true"]{background:#ffe0db;border-color:#c8451f;color:#8f2a12;animation:mpulse 1s infinite}
 @keyframes mpulse{50%{box-shadow:0 0 0 5px rgba(200,69,31,.18)}}
 
-.send-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.send-row{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .send{
-  flex:1 1 148px;min-height:50px;border:0;border-radius:15px;
-  background:#24745f;color:#fff;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:18px;
-  letter-spacing:.01em;box-shadow:0 3px 0 #175446;
+  flex:0 1 auto;min-width:0;min-height:46px;padding:0 12px;border:0;border-radius:15px;
+  background:#24745f;color:#fff;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:16px;
+  letter-spacing:.01em;box-shadow:0 3px 0 #175446;white-space:nowrap;
   transition:transform .1s ease-out,box-shadow .1s ease-out;
 }
 .send:active{transform:translateY(2px);box-shadow:0 1px 0 #175446}
 .opt{
-  display:inline-flex;align-items:center;gap:6px;min-height:44px;
-  font-size:13.5px;font-weight:600;color:#5e4a36;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;flex:none;
+  font-size:13.5px;font-weight:600;color:#5e4a36;cursor:pointer;white-space:nowrap;
 }
 .opt input{width:20px;height:20px;flex:none;accent-color:#24745f;margin:0}
-.opt.online{min-height:36px;align-items:flex-start;line-height:1.4;padding-top:2px}
+.opt.online{min-height:36px;align-items:flex-start;line-height:1.4;padding-top:2px;white-space:normal}
 .opt.online input{margin-top:1px}
 
 .status{margin:0;min-height:19px;font-size:13.5px;font-weight:700;line-height:1.45;color:#5a4632;overflow-wrap:anywhere}
@@ -662,6 +684,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 @media (min-width:1024px) and (max-height:700px){
   .scene{--hero-w:clamp(190px,20vw,230px);--floor-h:62px;--seat-w:60px}
 }
+
 @media (prefers-reduced-motion:reduce){
   .hero-arch,.hero-halo,.beams i,.notes .nt,.seat-picwrap,.seat-clap,.granary,.spark,.bubble,.sheet{animation:none !important}
   .hero.swap-in .hero-rig{animation-duration:.25s}
@@ -940,6 +963,55 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 }
 @media (prefers-reduced-motion:reduce){ .guide-card{animation:none} }
 
+/* ══════════ 📱 모바일 첫 화면 한눈에 — 입력·번역 버튼 한 줄, 슬림 간격 ══════════ */
+@media (max-width:859px){
+  .panel{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:6px}
+  .guide-btn{min-height:44px;padding:4px 12px;font-size:clamp(15px,4.1vw,17px);box-shadow:0 2px 0 #d59a2a,0 4px 8px rgba(150,100,20,.14)}
+  .rep-row{padding:0}
+  .chips{padding:0 2px 3px}
+  .chips::-webkit-scrollbar{height:3px}
+  .chips-fade{bottom:3px}
+  .chips-more{top:0}
+  .ask-input{min-height:48px;padding:8px 46px 8px 12px;font-size:15px}
+  .ask-clear{right:3px;width:42px;height:42px}
+  .mic{min-width:78px;padding:0 8px;font-size:14px}
+  .mic .mi{font-size:17px}
+  .send{min-height:46px;padding:0 10px;font-size:15px}
+  .send-row .opt{font-size:12px;gap:4px;min-height:44px}
+  .send-row .opt input{width:18px;height:18px}
+  body.tries-zero .send::after{content:none}
+}
+/* 짧은 화면(360×680 카톡 인앱 브라우저 등) — 무대 높이·여백을 살짝 줄여 첫 화면에 다 들어오게 */
+@media (max-width:859px) and (max-height:800px){
+  .scene{height:clamp(340px,46dvh,400px);--hero-w:clamp(96px,28.5vw,150px);--floor-h:40px;--seat-w:40px;--aud-bottom:14px}
+  .aud-hint{bottom:calc(var(--aud-bottom) + var(--seat-w) + 24px)}
+  .granary{width:clamp(50px,14vw,64px);align-items:flex-end}
+  .granary .gnametag{font-size:10px;padding:0 5px;margin-top:-3px}
+  .panel{margin-top:-12px;padding-top:7px;gap:4px}
+  .vlogo{font-size:clamp(11.5px,3vw,14px);padding:0 8px}
+}
+/* 아주 짧은 화면(360×643 카톡 인앱 실측 높이·360×680 등) — 첫 화면에 [🎤 말하기]·[💬 입력한 말 번역하기]까지 모두 */
+@media (max-width:859px) and (max-height:700px){
+  .scene{height:334px;--hero-w:clamp(92px,27.5vw,140px);--floor-h:38px;--seat-w:40px;--aud-bottom:12px}
+  .granary{width:clamp(46px,13vw,60px);align-items:flex-end}
+  .panel{margin-top:-12px;padding-top:6px;gap:3px}
+  .guide-btn{min-height:38px;padding:3px 10px;font-size:14px;box-shadow:0 2px 0 #d59a2a}
+  .rep-chip{min-height:40px}
+  .chip{min-height:40px}
+  .chips{padding-bottom:2px}
+  .chips-fade{bottom:2px}
+  .ask-input{min-height:46px}
+  .send{min-height:44px}
+}
+/* 아주 좁은 화면(320px) — [💬 입력한 말 번역하기]·[자동으로 곳간에 담기] 한 줄 유지 */
+@media (max-width:340px){
+  .panel{padding-left:10px;padding-right:10px}
+  .send{padding:0 7px;font-size:13.5px}
+  .send-row .opt{font-size:11px;gap:3px}
+  .send-row .opt input{width:16px;height:16px}
+  .mic{padding:0 6px;font-size:13px}
+  .bubble.tight .bub-hint{font-size:11px;line-height:1.2}
+}
 /* ══════════ 👑 VIP 구매자 이름 각인 — 맨 위 .vlogo 배지 자리에 합쳐 표시 (무료 맛보기판에서는 사용 안 함) ══════════ */
 
 /* ══════════ 🎁 무료 맛보기판 배지 — 맨 위 .vlogo 배지 자리 한 줄로 합침 (민트/에메랄드) ══════════ */
@@ -952,32 +1024,33 @@ button:focus-visible,input:focus-visible{outline:3px solid #1e64c9;outline-offse
 /* ── 무료 체험 횟수 배지 · 잠금 표시 ── */
 .lk{font-size:.8em;line-height:1;margin-left:1px;vertical-align:0}
 .locked-mark::after{content:' 🔒';font-size:.82em}
-.ft-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 7px;min-width:0}
+.ft-row{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;min-width:0}
 .ft-badge{
-  display:inline-flex;align-items:center;gap:1px;min-height:32px;padding:3px 13px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:1px;min-height:32px;padding:6px 10px;border-radius:999px;
   background:linear-gradient(135deg,#fff8d6 0%,#ffe68f 55%,#ffd45e 100%);
   border:2px solid #e0a92e;color:#6a3d00;
   font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
-  font-size:clamp(13.5px,3.7vw,15.5px);line-height:1.25;white-space:nowrap;
-  box-shadow:0 2px 0 #d59a2a,0 4px 10px rgba(150,100,20,.14);
+  font-size:12px;line-height:1.2;white-space:nowrap;
+  box-shadow:0 2px 0 #d59a2a,0 3px 8px rgba(150,100,20,.14);
 }
-.ft-badge b{font-family:Jua,Pretendard,sans-serif;font-size:1.16em;color:#c8451f;margin:0 2px}
+.ft-badge b{font-family:Jua,Pretendard,sans-serif;font-size:1.18em;color:#c8451f;margin:0 1px}
 .ft-badge.zero{background:linear-gradient(135deg,#ffece4 0%,#ffcdbb 60%,#ffb7a0 100%);border-color:#c8451f;color:#7a2410;box-shadow:0 2px 0 #b43a18,0 4px 10px rgba(160,60,20,.16)}
 .ft-badge.zero b{color:#8f2a12}
 .ft-note{font-size:11.5px;font-weight:800;color:#9a3d1a;white-space:nowrap}
-/* 👑 정식판 바로 신청하기 버튼 — 무료 체험 배지 바로 아래/옆, 금색 그라데이션 */
+/* 👑 정식판 신청 버튼 — 무료 체험 배지와 가로 1줄, 금색 그라데이션 콤팩트 알약 */
 .free-order-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid #b57e0a;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:32px;padding:6px 10px;border-radius:999px;border:2px solid #b57e0a;
   background:linear-gradient(135deg,#fff3bd 0%,#ffd75e 55%,#f5b62e 100%);
   color:#4a2a00;font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
-  font-size:clamp(14.5px,4vw,16.5px);font-weight:800;line-height:1.2;white-space:nowrap;
-  box-shadow:0 3px 0 #b57e0a,0 5px 12px rgba(160,110,10,.22);
+  font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;
+  box-shadow:0 2px 0 #b57e0a,0 4px 10px rgba(160,110,10,.2);
   transition:transform .1s ease-out,box-shadow .1s ease-out;
 }
 .free-order-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b57e0a}
 body.tries-zero .mic,body.tries-zero .send{filter:saturate(.7)}
 body.tries-zero .mic::after,body.tries-zero .send::after{content:' 🔒';font-size:.82em}
+body.tries-zero .send{padding:0 7px;font-size:14px}
 .free-online{min-height:36px;align-items:flex-start;line-height:1.45;padding-top:0;color:#24604c;font-weight:700}
 .gd-free-tag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#ffe8a0;border:1.5px solid #e0a92e;color:#6a3d00;font-size:13px;font-weight:800;white-space:nowrap;vertical-align:2px}
 
@@ -1252,7 +1325,7 @@ body.tries-zero .mic::after,body.tries-zero .send::after{content:' 🔒';font-si
       <div class="wpop" id="bubWordPop" hidden role="status" aria-live="polite"></div>
       <p class="bub-pron" id="bubPron"></p>
       <p class="bub-ko" id="bubKo"></p>
-      <p class="bub-hint" id="bubHint" hidden>💡 하고 싶은 말은 아래 입력창에 써 보세요! 직접 말 걸기는 무료 체험 10회까지 돼요 🎁</p>
+      <p class="bub-hint" id="bubHint" hidden>💡 아래 입력창에 쓰거나 🎤로 말해 보세요 · 무료 10회 🎁</p>
       <div class="bub-actions">
         <button class="bub-btn replay" id="bubReplay" type="button">🔊 다시 듣기</button>
         <button class="bub-btn save" id="bubSave" type="button">🧺 곳간에 담기</button>
@@ -1292,13 +1365,16 @@ body.tries-zero .mic::after,body.tries-zero .send::after{content:' 🔒';font-si
       <button class="rep-chip" type="button" data-rep="10" aria-pressed="false" aria-label="10회 반복">10회</button>
     </div>
 
-    <div class="chips" id="chips" role="group" aria-label="빠른 문장 칩"></div>
+    <div class="chips-wrap" id="chipsWrap">
+      <div class="chips" id="chips" role="group" aria-label="빠른 문장 칩"></div>
+      <div class="chips-fade" id="chipsFade" aria-hidden="true"></div>
+      <button class="chips-more" id="chipsMore" type="button" aria-label="대표 문장 더 보기 — 옆으로 밀거나 눌러서 더 보세요"><span aria-hidden="true">👉</span> 더 보기 <span class="cm-arrow" aria-hidden="true">›</span></button>
+    </div>
 
-    <!-- 🎁 직접 말 걸기 무료 체험 횟수 배지 + 👑 정식판 바로 신청하기 버튼 -->
+    <!-- 🎁 직접 말 걸기 무료 체험 횟수 + 👑 정식판 신청 — 가로 1줄 슬림 알약 -->
     <div class="ft-row">
-      <span class="ft-badge" id="freeTriesBadge">🎁 직접 말 걸기 무료 체험 <b id="freeTriesNum">10</b>회 남음</span>
-      <span class="ft-note" id="freeTriesNote" hidden>정식판은 무제한!</span>
-      <button class="free-order-btn" id="freeOrderBtn" type="button" aria-haspopup="dialog" aria-controls="vipOv" aria-label="👑 정식판 바로 신청하기 — VIP 정식판 안내 보기">👑 정식판 바로 신청하기</button>
+      <span class="ft-badge" id="freeTriesBadge">🎁 무료 체험 <b id="freeTriesNum">10</b>회 남음</span>
+      <button class="free-order-btn" id="freeOrderBtn" type="button" aria-haspopup="dialog" aria-controls="vipOv" aria-label="👑 정식판 신청하기 — VIP 정식판 안내 보기">👑 정식판 신청</button>
     </div>
 
     <div class="ask-row">
@@ -2147,6 +2223,23 @@ function buildChips(){
     b.addEventListener('click', function(){ hopFriend(S.lang); sendText(l.ko); });
     chipsEl.appendChild(b);
   });
+}
+/* ── 👉 대표 문장 알약 줄 — 오른쪽에 더 있다는 페이드 + [👉 더 보기 ›] 버튼 ── */
+const chipsWrap = $('chipsWrap'), chipsMore = $('chipsMore');
+function syncChipsScroll(){
+  if(!chipsWrap || !chipsEl) return;
+  var max = chipsEl.scrollWidth - chipsEl.clientWidth;
+  var noOver = max <= 2;
+  chipsWrap.classList.toggle('no-overflow', noOver);
+  chipsWrap.classList.toggle('at-end', !noOver && chipsEl.scrollLeft >= max - 2);
+}
+function stepChips(){
+  var max = chipsEl.scrollWidth - chipsEl.clientWidth;
+  if(max <= 2) return;
+  var step = Math.max(120, Math.round(chipsEl.clientWidth * 0.72));
+  var next = Math.min(max, chipsEl.scrollLeft + step);
+  try{ chipsEl.scrollTo({ left:next, behavior:'smooth' }); }
+  catch(e){ chipsEl.scrollLeft = next; }
 }
 function hopFriend(id){
   var t = null;
@@ -4657,6 +4750,9 @@ function bindEvents(){
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !guideOv.hidden){ e.preventDefault(); closeGuide(); } });
   guideGoGranary.addEventListener('click', function(){ closeGuide(); openVipModal(); });
   window.addEventListener('resize', positionBubble);
+  window.addEventListener('resize', syncChipsScroll);
+  chipsEl.addEventListener('scroll', syncChipsScroll, { passive:true });
+  if(chipsMore) chipsMore.addEventListener('click', stepChips);
 
   bubClose.addEventListener('click', function(){
     repStop('close');
@@ -4877,6 +4973,8 @@ function init(){
   updateFreeTriesBadge();
   syncAskClear();
   buildChips();
+  syncChipsScroll();
+  requestAnimationFrame(syncChipsScroll);
   updateBadge();
   bindEvents();
   renderCur();
