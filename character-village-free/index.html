@@ -1152,8 +1152,15 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   .vip-foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
   .vip-benefits li{font-size:17.5px}
 }
-/* 320px 좁은 화면에서도 기본 배지 문구가 한 줄 안에 꼭 들어가도록 (높이 변화 없음) */
-@media (max-width:340px){ .vlogo.free-badge{letter-spacing:-.15px} }
+/* ✏️ 길어진 기본 배지 문구(이름을넣어보세요 님 맛보기 · 외국어 마을)가 좁은 폭에서도 한 줄로 다 보이도록
+   — 보물 곳간 왼쪽까지의 실제 빈자리만큼 폭을 허용 · 높이 구간별 곳간 크기에 맞춤 (높이·자리 변화 없음) */
+@media (max-width:859px){ .vlogo.free-badge{font-size:clamp(11.5px,3vw,14px);padding:0 6px} }
+@media (max-width:859px) and (min-height:801px){ .vlogo.free-badge{max-width:calc(100% - max(76px,20.5vw) - 2.5% - 12px)} }
+@media (max-width:859px) and (max-height:800px){ .vlogo.free-badge{max-width:calc(100% - max(50px,14vw) - 2.5% - 12px)} }
+@media (max-width:859px) and (max-height:700px){ .vlogo.free-badge{max-width:calc(100% - max(46px,13vw) - 2.5% - 12px)} }
+@media (max-width:340px){ .vlogo.free-badge{font-size:10.5px;letter-spacing:-.15px;padding:0 5px} }
+/* 폭이 좁은데 세로로 긴 화면(360×860·344×882 등 곳간이 76px로 큰 구간)은 기본 배지 글자를 살짝 줄여 한 줄 유지 */
+@media (max-width:370px) and (min-height:801px){ .vlogo.free-badge{font-size:clamp(9.2px,calc((100vw - 108px) / 23.5),11.5px)} }
 
 /* ══════════ ✏️ 내 이름 먼저 달아 보기 모달 (무료 맛보기판 상단 배지 클릭) ══════════ */
 /* 모바일 키보드가 올라와도 입력칸+[✨ 달기]가 키보드 위로 다 보이도록 모달을 위쪽에 고정 (padding-top:36px) */
@@ -1202,6 +1209,8 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
   color:#12563d;font-family:Jua,Pretendard,'Noto Sans KR',sans-serif;font-size:13.5px;font-weight:800;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;
 }
+/* ✏️ 길어진 기본 배지 문구가 미리보기에서도 잘리지 않게 좁은 모달에서만 글자를 살짝 줄임 */
+@media (max-width:400px){ .fn-prev-badge{font-size:clamp(10px,3.3vw,13.5px)} }
 .fn-btn{
   flex:1 1 0;min-height:48px;padding:6px 10px;border-radius:14px;border:0;
   font-family:Jua,Pretendard,'Noto Sans KR','Noto Sans CJK KR',sans-serif;
@@ -1315,7 +1324,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
     </svg>
 
     <!-- 🎁 무료 맛보기판 — 맨 위 .vlogo 배지 자리 한 줄로 합쳐 표시 (캐릭터 액자·보물 곳간 안 가리게) · 누르면 ✏️ 내 이름 먼저 달아 보기 -->
-    <button class="vlogo free-badge" id="freeBadge" type="button" aria-haspopup="dialog" aria-controls="freeNameOv" aria-label="🎁 무료 맛보기 — 내 이름 넣어 보기"><span class="vlogo-txt" id="vlogoTxt">🎁 무료 맛보기 · 내 이름 넣어 보기 ✏️</span></button>
+    <button class="vlogo free-badge" id="freeBadge" type="button" aria-haspopup="dialog" aria-controls="freeNameOv" aria-label="🎁 무료 맛보기 — 내 이름 넣어 보기"><span class="vlogo-txt" id="vlogoTxt">🎁 이름을넣어보세요 님 맛보기 · 외국어 마을 ✏️</span></button>
 
     <!-- 스포트라이트 빛줄기 -->
     <div class="beams" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
@@ -1730,7 +1739,7 @@ body.tries-zero .send{padding:0 7px;font-size:14px}
         <button class="fn-btn fn-apply" id="fnApply" type="button" aria-label="입력한 이름 배지에 달기">✨ 달기</button>
       </div>
       <p class="fn-err" id="fnErr" role="status" aria-live="polite"></p>
-      <p class="fn-prev">이렇게 바뀌어요 👇<br><span class="fn-prev-badge" id="fnPreview">🎁 무료 맛보기 · 내 이름 넣어 보기 ✏️</span></p>
+      <p class="fn-prev">이렇게 바뀌어요 👇<br><span class="fn-prev-badge" id="fnPreview">🎁 이름을넣어보세요 님 맛보기 · 외국어 마을 ✏️</span></p>
     </div>
     <div class="fn-foot">
       <button class="fn-btn ghost" id="fnReset" type="button">초기화</button>
@@ -4496,7 +4505,7 @@ function copyVipBank(){
 /* ══════════════════════════════════════════════════════════════
    ✏️ 무료 맛보기판 — 내 이름 먼저 달아 보기 (localStorage mcv_free_guest_name · ?name=홍길동)
    ══════════════════════════════════════════════════════════════ */
-var FREE_BADGE_DEFAULT = '🎁 무료 맛보기 · 내 이름 넣어 보기 ✏️';
+var FREE_BADGE_DEFAULT = '🎁 이름을넣어보세요 님 맛보기 · 외국어 마을 ✏️';
 var FREE_TITLE_DEFAULT = '🎁 메타지니 캐릭터 외국어 마을 (무료 맛보기)';
 function freeSafeName(raw){
   var s = String(raw === null || raw === undefined ? '' : raw);
