@@ -214,106 +214,56 @@
     .door:hover .door-scene img{transform:scale(1.022)}
   }
 
-  /* ============ 복도 — 6개 작은 열린 궁전 문 ============ */
+  /* ============ 복도 — 6개 미니 궁전 방 (VIP 전신 장면 · 방별 색깔 카펫) ============ */
   .sec{margin-top:26px}
   .corridor-sec{margin-top:42px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 3px 10px}
   .sec-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.035em;color:#3D2F12}
   .sec-head .cnt{font-size:12px;font-weight:700;color:var(--mute)}
-  .corridor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .corridor{display:grid;grid-template-columns:1fr 1fr;gap:11px}
   .mini{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;
-    padding:9px 7px 10px;border-radius:20px;overflow:hidden;
-    background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF2 100%);
-    border:1.5px solid rgba(224,178,64,.58);
+    padding:6px 6px 10px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF0 100%);
+    border:1.5px solid rgba(224,178,64,.62);
     box-shadow:0 12px 24px -16px rgba(170,120,20,.55), 0 2px 8px rgba(120,90,20,.06);
     transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease)}
-  .mini::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;pointer-events:none;
-    background:linear-gradient(180deg,var(--tint,#FFF1BF) 0%,rgba(255,255,255,0) 100%);opacity:.85}
   .mini > *{position:relative;z-index:1}
-  .mini-scene{position:relative;display:block;width:100%;height:116px;flex:0 0 auto}
-  .m-palace{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:block;width:114px;height:90px}
-  .m-frame{position:absolute;inset:0;display:block;border-radius:62px 62px 8px 8px;padding:4px;
-    background:conic-gradient(from var(--gold-angle,0deg),
-      var(--gold-1) 0deg, var(--gold-2) 40deg, var(--gold-3) 78deg, var(--gold-2) 116deg,
-      var(--gold-4) 160deg, var(--gold-1) 205deg, var(--gold-2) 246deg, var(--gold-3) 286deg,
-      var(--gold-2) 320deg, var(--gold-4) 344deg, var(--gold-1) 360deg);
-    animation:gold-spin 7s linear infinite;
-    box-shadow:0 8px 14px -8px rgba(130,85,10,.65), 0 0 0 1px rgba(160,110,20,.32), inset 0 1px 0 rgba(255,255,255,.85)}
-  .m-arch{position:relative;display:block;width:100%;height:100%;border-radius:58px 58px 5px 5px;overflow:hidden;
-    perspective:250px;perspective-origin:50% 62%;
-    background:
-      radial-gradient(60px 72px at 50% 100%, #FFFFFF 0%, #FFFDF0 32%, #FFF2C8 70%, rgba(255,236,180,0) 100%),
-      linear-gradient(180deg,#FFF8E0 0%,#FFEFC2 44%,#FFE095 78%,#FFD078 100%);
-    box-shadow:inset 0 0 0 1px rgba(110,62,4,.5), inset 0 7px 12px rgba(110,62,4,.34)}
-  .m-arch::before{content:"";position:absolute;inset:-20% -10% -10%;pointer-events:none;
-    background:repeating-conic-gradient(from 242deg at 50% 100%, rgba(255,255,255,.75) 0deg 3.4deg, rgba(255,255,255,0) 3.4deg 13deg);
-    -webkit-mask-image:radial-gradient(64px 76px at 50% 100%, #000 14%, rgba(0,0,0,.5) 50%, transparent 84%);
-    mask-image:radial-gradient(64px 76px at 50% 100%, #000 14%, rgba(0,0,0,.5) 50%, transparent 84%);
-    opacity:.95}
-  .m-hall{position:absolute;left:50%;bottom:-1px;width:28px;height:46px;transform:translateX(-50%);border-radius:16px 16px 0 0;
-    background:radial-gradient(22px 32px at 50% 100%, #FFFFFF 0%, #FFFDF0 46%, #FFF0BE 100%);
-    box-shadow:0 0 12px 8px rgba(255,246,205,.95)}
-  .m-leaf{position:absolute;top:0;bottom:0;display:block;width:52%;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,.64) 0%, rgba(255,255,255,0) 17%, rgba(96,50,0,.19) 55%, rgba(255,255,255,0) 86%, rgba(255,255,255,.4) 100%),
-      linear-gradient(96deg,#F2C766 0%,#D89E2B 22%,#AE7412 50%,#CF9422 78%,#ECC05A 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,240,190,.85);
-    transition:transform .45s var(--ease)}
-  .m-leaf::before{content:"";position:absolute;inset:9px 5px 7px;border-radius:40px 40px 3px 3px;
-    border:1px solid rgba(255,246,208,.85);
-    box-shadow:inset 0 5px 7px rgba(255,255,255,.3), inset 0 -4px 6px rgba(96,55,4,.26)}
-  .m-leaf::after{content:"";position:absolute;top:54%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#FFFBDC 0%,#EFC153 42%,#8F5E0B 100%);
-    box-shadow:0 0 0 1.5px rgba(255,240,180,.72), 0 1px 2px rgba(70,40,0,.5)}
-  .m-leaf-l{left:0;transform-origin:0 50%;transform:rotateY(-60deg);border-radius:58px 0 0 0;
-    box-shadow:7px 1px 9px rgba(96,52,0,.5), inset 0 0 0 1px rgba(255,240,190,.85)}
-  .m-leaf-r{right:0;transform-origin:100% 50%;transform:rotateY(60deg);border-radius:0 58px 0 0;
-    box-shadow:-7px 1px 9px rgba(96,52,0,.5), inset 0 0 0 1px rgba(255,240,190,.85)}
-  .m-leaf-l::after{right:3px}
-  .m-leaf-r::after{left:3px}
-  .m-steps{position:absolute;left:50%;bottom:3px;display:block;transform:translateX(-50%);width:132px;height:25px;border-radius:6px;
-    background:linear-gradient(180deg,#FFFEF8 0%,#F7EBD0 34%,#E3CFA5 58%,#C69229 78%,#A8741C 100%);
-    border:1px solid rgba(180,136,66,.65);
-    box-shadow:0 7px 12px -7px rgba(120,80,10,.6), inset 0 1px 0 #fff}
-
-  .mini .duo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%)}
-  .duo-sm{gap:3px}
-  .duo-sm .duo-x{font-size:13px;transform:translateY(14px)}
-  .duo-sm .duo-n{margin-top:3px;padding:0 5px;font-size:9px;letter-spacing:-.03em}
-  .duo-sm .face,.duo-sm .ai{width:42px;height:42px;padding:2px}
-  .duo-sm .face img{border-width:1.8px}
-  .duo-sm .ai img{border-width:1.8px}
-  .duo-sm .ai::after{font-size:7.5px;padding:1px 3.5px;right:-4px;top:-2px;border-width:1px;letter-spacing:0}
-  .duo-sm .duo-x{transform:translateY(13px)}
-
-  .mini-bubble{display:inline-block;margin-top:5px;max-width:100%;background:#fff;border:1px solid rgba(226,178,60,.5);
-    border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#6A4A0C;letter-spacing:-.02em;white-space:nowrap;
+  /* VIP 전신 장면 — 깔끔한 샴페인 골드 테두리 */
+  .mini-scene{position:relative;display:block;width:100%;flex:0 0 auto;padding:3px;border-radius:18px;
+    background:linear-gradient(135deg,#FFF9E3 0%,#E7B845 18%,#FFF6D6 42%,#D6A02A 64%,#FFEFB8 86%,#E2B140 100%);
+    box-shadow:0 9px 18px -11px rgba(140,95,15,.7), 0 0 0 1px rgba(190,140,30,.32), inset 0 1px 0 rgba(255,255,255,.9)}
+  .mini-scene img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:15px;
+    background:#FFF3CC;transition:transform .4s var(--ease), filter .3s var(--ease)}
+  .mini-scene::after{content:"";position:absolute;inset:3px;border-radius:15px;pointer-events:none;
+    background:linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 74%, rgba(255,255,255,.12) 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,249,222,.55)}
+  /* 정식 궁전 · 공식관 리본 (장면 위 모서리) */
+  .room-ribbon{position:absolute;left:9px;top:9px;z-index:2;display:inline-flex;align-items:center;gap:3px;
+    padding:2px 7px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;
+    background:rgba(255,251,235,.95);border:1px solid rgba(214,162,40,.72);color:#8A5A00;
+    box-shadow:0 3px 8px -5px rgba(120,80,10,.6)}
+  .room-ribbon.h-health{color:#0F7A5E;border-color:rgba(110,200,168,.85)}
+  /* 듀오 이름표 — 샴페인 골드 필 */
+  .duo-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:4px;margin-top:-13px;
+    padding:3px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;
+    background:linear-gradient(180deg,#FFFEF8 0%,#FFF0C2 100%);border:1.5px solid #DCAA3C;color:#5C420E;
+    box-shadow:0 5px 12px -7px rgba(120,80,10,.7), inset 0 1px 0 #fff}
+  .duo-tag .x{font-size:10px;color:#B98B2A;line-height:1;margin:0 1px}
+  .duo-tag .ai-n{color:var(--c,#B07A10)}
+  .mini h3{margin:6px 0 0;font-size:14px;font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#22304A;word-break:keep-all}
+  .mini-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin-top:5px}
+  .mini-bubble{display:inline-block;max-width:100%;background:#fff;border:1px solid rgba(226,178,60,.5);
+    border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;color:#6A4A0C;letter-spacing:-.02em;white-space:nowrap;
     box-shadow:0 3px 8px -6px rgba(160,120,20,.5)}
-  .mini h3{margin:5px 0 0;font-size:13.5px;font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#22304A;word-break:keep-all}
-  .mini-tag{margin-top:4px;display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
+  .mini-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
     color:#8A6A1E;background:rgba(255,236,170,.6);white-space:nowrap;letter-spacing:-.02em}
   .mini:active{transform:scale(.955) translateY(2px);filter:brightness(1.06);
     box-shadow:0 6px 14px -10px rgba(170,120,20,.6), 0 0 0 3px rgba(252,211,77,.35), 0 0 18px rgba(255,214,90,.5)}
-  .mini:active .m-leaf-l{transform:rotateY(-82deg)}
-  .mini:active .m-leaf-r{transform:rotateY(82deg)}
+  .mini:active .mini-scene img{transform:scale(1.035);filter:brightness(1.06)}
   @media (hover:hover){
     .mini:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(170,120,20,.6), 0 0 0 1px rgba(252,211,77,.5), 0 0 18px rgba(255,214,90,.35)}
-    .mini:hover .m-leaf-l{transform:rotateY(-74deg)}
-    .mini:hover .m-leaf-r{transform:rotateY(74deg)}
+    .mini:hover .mini-scene img{transform:scale(1.022)}
   }
-
-  /* 정식 궁전 · 공식관 안내 배지 (작은 문 앞 메달) */
-  .mini .hall{position:absolute;left:50%;bottom:7px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
-  .hall-emblem{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:3px;flex:0 0 auto;
-    background:linear-gradient(135deg,#FFFFFF 0%, var(--a,#FFE08A) 50%, #FFFFFF 100%);
-    box-shadow:0 7px 14px -8px var(--c,#B07A10), 0 0 12px 1px var(--a,#FFE08A), 0 0 0 1px rgba(160,110,20,.35)}
-  .hall-emblem svg{width:100%;height:100%;border-radius:50%;padding:9px;color:var(--c,#B07A10);
-    background:radial-gradient(circle at 35% 28%, #FFFFFF 0%, var(--b,#FFF7D6) 52%, var(--a,#FFE08A) 100%)}
-  .hall-label{margin-top:3px;display:inline-block;padding:1.5px 7px;border-radius:999px;background:#fff;
-    border:1px solid rgba(224,178,64,.55);font-size:9.5px;font-weight:800;color:var(--c,#B07A10);letter-spacing:-.02em;
-    white-space:nowrap;line-height:1.35;box-shadow:0 3px 8px -6px rgba(160,120,20,.5)}
-  .h-crown{--a:#FFE08A;--b:#FFF7D6;--c:#B07A10}
-  .h-health{--a:#9CE3C4;--b:#E6FAF1;--c:#12876A}
 
   /* 공식 채널 */
   .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
@@ -343,24 +293,23 @@
 
   @media (max-width:350px){
     .corridor{gap:8px}
-    .mini{padding:8px 5px 9px}
+    .mini{padding:5px 5px 9px}
     .mini h3{font-size:12.5px}
-    .mini-bubble{font-size:10.5px}
+    .mini-bubble,.mini-tag{font-size:10px;padding:2px 6px}
+    .duo-tag{font-size:10px;padding:2px 8px}
+    .room-ribbon{font-size:8.5px;left:7px;top:7px;padding:1.5px 6px}
     .door-name{font-size:19px}
     .lead{font-size:13.5px}
     .door-inner{padding:5px 5px 13px}
     .door-info{padding:0 6px}
-    .duo-sm .face,.duo-sm .ai{width:38px;height:38px}
-    .m-palace{width:104px;height:82px}
-    .m-steps{width:120px}
   }
   @media (prefers-reduced-motion:reduce){
     .rise,.rise.gold-ring{opacity:1;transform:none;animation:none}
-    .door,.gold-ring,.hero-card,.m-frame{animation:none;--gold-angle:135deg}
+    .door,.gold-ring,.hero-card{animation:none;--gold-angle:135deg}
     .sparkles i{animation:none;opacity:.6}
     *{transition:none!important}
   }
-  @media print{.rise{opacity:1;transform:none;animation:none}.door,.gold-ring,.m-frame{animation:none;--gold-angle:135deg}.sparkles i{animation:none}}
+  @media print{.rise{opacity:1;transform:none;animation:none}.door,.gold-ring{animation:none;--gold-angle:135deg}.sparkles i{animation:none}}
 </style>
 </head>
 <body>
@@ -439,121 +388,65 @@
 
   </section>
 
-  <!-- 복도 — 6개 작은 열린 궁전 문 -->
-  <section class="sec corridor-sec" aria-label="작은 궁전 문 6곳">
+  <!-- 복도 — 6개 미니 궁전 방 (VIP 전신 장면 · 방별 색깔 카펫) -->
+  <section class="sec corridor-sec" aria-label="미니 궁전 방 6곳">
     <div class="sec-head rise" style="--i:5"><h2>작은 궁전 문</h2><span class="cnt">6곳</span></div>
     <div class="corridor">
 
-      <a class="mini rise" style="--i:6;--tint:#FFE1E8" href="https://open.kakao.com/o/sZkQLP2i" aria-label="AI·디지털 해결소 — 몽실이와 반짝이, 막힐 땐 여기로!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="duo duo-sm">
-            <span class="duo-p">
-              <span class="face"><img src="assets/mongsil.webp" width="320" height="320" alt="오프라인 육총사 몽실이" decoding="async"></span>
-              <span class="duo-n">몽실이</span>
-            </span>
-            <span class="duo-x">×</span>
-            <span class="duo-p">
-              <span class="ai f-ban"><img src="assets/banzzak.webp" width="320" height="320" alt="온라인 AI 친구 반짝이" decoding="async"></span>
-              <span class="duo-n ai-n f-ban">반짝이</span>
-            </span>
-          </span>
+      <a class="mini rise" style="--i:6" href="https://open.kakao.com/o/sZkQLP2i" aria-label="AI·디지털 해결소 — 몽실이와 반짝이, 막힐 땐 여기로!">
+        <span class="mini-scene">
+          <img src="assets/room_tech_scene.webp" width="540" height="720" alt="사파이어 블루 벨벳 카펫이 깔린 금빛 바로크 양문 앞 — 왼쪽 몽실이와 오른쪽 헤드셋 로봇 반짝이가 대리석 바닥에 전신으로 서서 안쪽으로 손짓하는 3D 궁전 장면" decoding="async">
         </span>
-        <span class="mini-bubble">"막힐 땐 여기로!"</span>
+        <span class="duo-tag">몽실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-ban">반짝이</span></span>
         <h3>AI·디지털 해결소</h3>
-        <span class="mini-tag">30분 1만 원 · 1:1</span>
+        <span class="mini-row"><span class="mini-bubble">"막힐 땐 여기로!"</span><span class="mini-tag">30분 1만 원 · 1:1</span></span>
       </a>
 
-      <a class="mini rise" style="--i:7;--tint:#FFE3D6" href="https://meek-crisp-0074bb.netlify.app/" aria-label="터치 영어 그림책 — 토실이와 따뜻이, 아이·손주 동화방!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="duo duo-sm">
-            <span class="duo-p">
-              <span class="face"><img src="assets/tosil.webp" width="320" height="320" alt="오프라인 육총사 토실이" decoding="async"></span>
-              <span class="duo-n">토실이</span>
-            </span>
-            <span class="duo-x">×</span>
-            <span class="duo-p">
-              <span class="ai f-tta"><img src="assets/ddatteut.webp" width="320" height="320" alt="온라인 AI 친구 따뜻이" decoding="async"></span>
-              <span class="duo-n ai-n f-tta">따뜻이</span>
-            </span>
-          </span>
+      <a class="mini rise" style="--i:7" href="https://meek-crisp-0074bb.netlify.app/" aria-label="터치 영어 그림책 — 토실이와 따뜻이, 아이·손주 동화방!">
+        <span class="mini-scene">
+          <img src="assets/room_book_scene.webp" width="540" height="720" alt="장미빛 로즈피치 벨벳 카펫이 깔린 금빛 바로크 양문 앞 — 왼쪽 토실이와 오른쪽 하트를 든 로봇 따뜻이가 전신으로 서서 안쪽으로 손짓하고, 황금빛 동화책이 떠다니는 3D 궁전 장면" decoding="async" loading="lazy">
         </span>
-        <span class="mini-bubble">"아이·손주 동화방!"</span>
+        <span class="duo-tag">토실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-tta">따뜻이</span></span>
         <h3>터치 영어 그림책</h3>
-        <span class="mini-tag">무료 샘플</span>
+        <span class="mini-row"><span class="mini-bubble">"아이·손주 동화방!"</span><span class="mini-tag">무료 샘플</span></span>
       </a>
 
-      <a class="mini rise" style="--i:8;--tint:#D6F3E8" href="https://silly-naiad-ef43aa.netlify.app/?lang=en" aria-label="AI 외국어 신세계 — 양돌이와 링이, 세계 여행 말문!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="duo duo-sm">
-            <span class="duo-p">
-              <span class="face"><img src="assets/yangdol.webp" width="320" height="320" alt="오프라인 육총사 양돌이" decoding="async"></span>
-              <span class="duo-n">양돌이</span>
-            </span>
-            <span class="duo-x">×</span>
-            <span class="duo-p">
-              <span class="ai f-ring"><img src="assets/ringi.webp" width="320" height="320" alt="온라인 AI 친구 링이" decoding="async"></span>
-              <span class="duo-n ai-n f-ring">링이</span>
-            </span>
-          </span>
+      <a class="mini rise" style="--i:8" href="https://silly-naiad-ef43aa.netlify.app/?lang=en" aria-label="AI 외국어 신세계 — 양돌이와 링이, 13개국어 세계 여행 말문!">
+        <span class="mini-scene">
+          <img src="assets/room_world_scene.webp" width="540" height="720" alt="에메랄드 민트 벨벳 카펫이 깔린 금빛 바로크 양문 앞 — 왼쪽 양돌이와 오른쪽 별모자 마법사 로봇 링이가 전신으로 서서 안쪽으로 손짓하고, 문 안에 황금빛 지구본이 빛나는 3D 궁전 장면" decoding="async" loading="lazy">
         </span>
-        <span class="mini-bubble">"세계 여행 말문!"</span>
+        <span class="duo-tag">양돌이<span class="x" aria-hidden="true">×</span><span class="ai-n f-ring">링이</span></span>
         <h3>AI 외국어 신세계</h3>
-        <span class="mini-tag">13개국어</span>
+        <span class="mini-row"><span class="mini-bubble">"세계 여행 말문!"</span><span class="mini-tag">13개국어</span></span>
       </a>
 
-      <a class="mini rise" style="--i:9;--tint:#D9EBFF" href="https://hubrang.github.io/mg/character-village/" aria-label="외국어 마을 정식 — 왕관 · 정식 궁전, 정식 멤버 궁전!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="hall h-crown">
-            <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.2 4L12 4.5 16.8 12 21 8l-1.7 10.2H4.7L3 8z"/><rect x="4.7" y="19.3" width="14.6" height="1.9" rx=".95"/></svg></span>
-            <span class="hall-label">👑 왕관 · 정식 궁전</span>
-          </span>
+      <a class="mini rise" style="--i:9" href="https://hubrang.github.io/mg/character-village/" aria-label="외국어 마을 정식 — 봉봉이와 든든이, 왕관 · 정식 궁전!">
+        <span class="mini-scene">
+          <span class="room-ribbon">👑 왕관 · 정식 궁전</span>
+          <img src="assets/room_vip_scene.webp" width="540" height="720" alt="왕관 무늬 황실 퍼플 벨벳 카펫이 깔린 금빛 바로크 양문 앞 — 왼쪽 봉봉이와 오른쪽 주황 목도리 구름 든든이가 전신으로 서서 안쪽으로 손짓하는 3D 궁전 장면" decoding="async" loading="lazy">
         </span>
-        <span class="mini-bubble">"정식 멤버 궁전!"</span>
+        <span class="duo-tag">봉봉이<span class="x" aria-hidden="true">×</span><span class="ai-n f-deun">든든이</span></span>
         <h3>외국어 마을 정식</h3>
-        <span class="mini-tag">월 15,000원~</span>
+        <span class="mini-row"><span class="mini-bubble">"정식 멤버 궁전!"</span><span class="mini-tag">월 15,000원~</span></span>
       </a>
 
-      <a class="mini rise" style="--i:10;--tint:#FFEFC6" href="https://kwellness365.cafe24.com" aria-label="K-웰니스 건강식품 공식몰 — 건강 · 공식관, 건강을 챙기는 방!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="hall h-health">
-            <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.6l1.4-2 2 4 1.3-2h1.7"/></svg></span>
-            <span class="hall-label">💚 건강 · 공식관</span>
-          </span>
+      <a class="mini rise" style="--i:10" href="https://kwellness365.cafe24.com" aria-label="K-웰니스 건강식품 공식몰 — 탱실이와 따뜻이, 건강 · 공식관!">
+        <span class="mini-scene">
+          <span class="room-ribbon h-health">💚 건강 · 공식관</span>
+          <img src="assets/room_health_scene.webp" width="540" height="720" alt="숲빛 포레스트 그린 벨벳 카펫이 깔린 꽃 피는 유리 온실 궁전 문 앞 — 왼쪽 전통 조끼의 아기 코끼리 탱실이와 오른쪽 하트를 든 로봇 따뜻이가 전신으로 서서 안쪽으로 손짓하는 3D 장면" decoding="async" loading="lazy">
         </span>
-        <span class="mini-bubble">"건강을 챙기는 방!"</span>
+        <span class="duo-tag">탱실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-tta">따뜻이</span></span>
         <h3>K-웰니스 건강식품</h3>
-        <span class="mini-tag">공식몰</span>
+        <span class="mini-row"><span class="mini-bubble">"건강을 챙기는 방!"</span><span class="mini-tag">공식몰</span></span>
       </a>
 
-      <a class="mini rise" style="--i:11;--tint:#FFE9BF" href="https://pickle.com/m/tpphf7qxERzPFuqGSDpJcw" aria-label="2027 신년 운세 — 금소와 호호, 새해 복 운세방!">
-        <span class="mini-scene" aria-hidden="true">
-          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
-          <span class="m-steps"></span>
-          <span class="duo duo-sm">
-            <span class="duo-p">
-              <span class="face"><img src="assets/geumso.webp" width="320" height="320" alt="오프라인 육총사 금소" decoding="async"></span>
-              <span class="duo-n">금소</span>
-            </span>
-            <span class="duo-x">×</span>
-            <span class="duo-p">
-              <span class="ai f-ho"><img src="assets/hoho.webp" width="320" height="320" alt="온라인 AI 친구 호호" decoding="async"></span>
-              <span class="duo-n ai-n f-ho">호호</span>
-            </span>
-          </span>
+      <a class="mini rise" style="--i:11" href="https://pickle.com/m/tpphf7qxERzPFuqGSDpJcw" aria-label="2027 신년 운세 — 금소와 호호, 새해 복 운세방!">
+        <span class="mini-scene">
+          <img src="assets/room_fortune_scene.webp" width="540" height="720" alt="노을빛 코랄과 샴페인 골드 벨벳 카펫이 깔린 금빛 바로크 양문 앞 — 왼쪽 황금 황소 금소와 오른쪽 분홍 목도리 크림 캐릭터 호호가 전신으로 서서 안쪽으로 손짓하고, 황금 등불과 초승달이 빛나는 3D 궁전 장면" decoding="async" loading="lazy">
         </span>
-        <span class="mini-bubble">"새해 복 운세방!"</span>
+        <span class="duo-tag">금소<span class="x" aria-hidden="true">×</span><span class="ai-n f-ho">호호</span></span>
         <h3>2027 신년 운세</h3>
-        <span class="mini-tag">오픈채팅 문의</span>
+        <span class="mini-row"><span class="mini-bubble">"새해 복 운세방!"</span><span class="mini-tag">오픈채팅 문의</span></span>
       </a>
 
     </div>
