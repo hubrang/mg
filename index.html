@@ -21,6 +21,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+  /* 샴페인 골드 샤이니 테두리 — 회전 각도 (미지원 브라우저는 아래 정적 골드 그라데이션 fallback) */
+  @property --gold-angle{
+    syntax:"<angle>";
+    initial-value:0deg;
+    inherits:false;
+  }
   :root{
     --bg:#F5F7FB;
     --card:#FFFFFF;
@@ -63,7 +69,7 @@
 
   /* 헤더 */
   header{padding:4px 2px 0}
-  .brand{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.04);font-size:11px;font-weight:700;letter-spacing:.09em;color:#64748B}
+  .brand{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,rgba(200,146,31,.55) 0%,rgba(255,251,235,.95) 28%,rgba(252,211,77,.72) 52%,rgba(217,119,6,.5) 78%,rgba(200,146,31,.55) 100%) border-box;box-shadow:0 2px 10px rgba(15,23,42,.04),0 6px 16px -8px rgba(217,119,6,.28);font-size:11px;font-weight:700;letter-spacing:.09em;color:#64748B}
   .brand .logo{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,#3B82F6,#6366F1);color:#fff;box-shadow:0 3px 8px rgba(79,70,229,.35)}
   .brand .logo svg{width:12px;height:12px}
   h1{margin:16px 0 0;font-size:clamp(33px,9.2vw,40px);line-height:1.13;font-weight:800;letter-spacing:-.045em}
@@ -72,10 +78,13 @@
 
   /* 히어로 카드 2개 */
   .hero{display:flex;flex-direction:column;gap:14px;margin-top:22px}
-  .hero-card{position:relative;display:block;text-decoration:none;border-radius:var(--r-xl);padding:18px;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .hero-card{position:relative;display:block;text-decoration:none;border-radius:var(--r-xl);padding:18px;overflow:hidden;border:2.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
   .hero-card > *{position:relative;z-index:1}
   .hero-card:active{transform:scale(.975)}
   @media (hover:hover){.hero-card:hover{transform:translateY(-3px)}}
+  .hero-card.reveal{animation:rise .6s var(--ease) forwards,gold-spin 7s linear infinite;animation-delay:calc(var(--i,0) * 55ms),0s}
+  @keyframes gold-spin{to{--gold-angle:360deg}}
+  .hero-card:focus-visible{outline-color:rgba(217,119,6,.5)}
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .hero-tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
   .hero-tile svg{width:27px;height:27px}
@@ -83,17 +92,63 @@
   .hero-desc{margin:5px 0 0;font-size:14.5px;font-weight:500;color:var(--sub);letter-spacing:-.015em}
 
   .hero-primary{
-    background:linear-gradient(135deg,#3B82F6 0%,#5A6CF6 52%,#6366F1 100%);
+    background:
+      linear-gradient(135deg,#3B82F6 0%,#5A6CF6 52%,#6366F1 100%) padding-box,
+      linear-gradient(135deg,#C8921F 0%,#F59E0B 22%,#FFFBEB 40%,#FCD34D 58%,#D97706 80%,#C8921F 100%) border-box;
     color:#fff;
-    box-shadow:0 18px 38px -12px rgba(79,70,229,.55), inset 0 1px 0 rgba(255,255,255,.28);
+    box-shadow:0 18px 38px -12px rgba(79,70,229,.55), 0 10px 30px rgba(217,119,6,.16), inset 0 1px 0 rgba(255,255,255,.28);
   }
   .hero-primary::before{content:"";position:absolute;z-index:0;width:230px;height:230px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.38), rgba(255,255,255,0) 68%);pointer-events:none}
   .hero-primary::after{content:"";position:absolute;z-index:0;width:190px;height:190px;left:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle, rgba(147,197,253,.5), rgba(147,197,253,0) 70%);pointer-events:none}
   .hero-primary .hero-tile{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
   .hero-primary .hero-desc{color:rgba(255,255,255,.9)}
 
-  .hero-secondary{background:radial-gradient(300px 150px at 100% 0%, rgba(16,185,129,.10) 0%, rgba(16,185,129,0) 70%), var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .hero-secondary{
+    border-width:2px;
+    background:
+      radial-gradient(300px 150px at 100% 0%, rgba(16,185,129,.10) 0%, rgba(16,185,129,0) 70%) padding-box,
+      linear-gradient(#FFFFFF,#FFFFFF) padding-box,
+      linear-gradient(135deg,rgba(200,146,31,.88) 0%,rgba(245,158,11,.82) 22%,#FFFBEB 40%,rgba(252,211,77,.94) 58%,rgba(217,119,6,.8) 80%,rgba(200,146,31,.88) 100%) border-box;
+    box-shadow:var(--shadow), 0 10px 30px rgba(217,119,6,.16);
+  }
   .hero-secondary .hero-tile{background:#0F172A;color:#fff;box-shadow:0 8px 18px -6px rgba(15,23,42,.4)}
+
+  /* 샴페인 골드 샤이니 — conic-gradient 테두리가 7초에 걸쳐 부드럽게 회전 */
+  @supports (background:conic-gradient(#fff,#fff)){
+    .hero-primary{
+      background:
+        linear-gradient(135deg,#3B82F6 0%,#5A6CF6 52%,#6366F1 100%) padding-box,
+        conic-gradient(from var(--gold-angle,0deg),
+          #C8921F 0deg,
+          #F59E0B 42deg,
+          #FFFBEB 78deg,
+          #FCD34D 114deg,
+          #D97706 160deg,
+          #C8921F 205deg,
+          #F59E0B 248deg,
+          #FFFBEB 286deg,
+          #FCD34D 318deg,
+          #D97706 342deg,
+          #C8921F 360deg) border-box;
+    }
+    .hero-secondary{
+      background:
+        radial-gradient(300px 150px at 100% 0%, rgba(16,185,129,.10) 0%, rgba(16,185,129,0) 70%) padding-box,
+        linear-gradient(#FFFFFF,#FFFFFF) padding-box,
+        conic-gradient(from var(--gold-angle,0deg),
+          rgba(200,146,31,.88) 0deg,
+          rgba(245,158,11,.82) 42deg,
+          #FFFBEB 78deg,
+          rgba(252,211,77,.94) 114deg,
+          rgba(217,119,6,.8) 160deg,
+          rgba(200,146,31,.88) 205deg,
+          rgba(245,158,11,.82) 248deg,
+          #FFFBEB 286deg,
+          rgba(252,211,77,.94) 318deg,
+          rgba(217,119,6,.8) 342deg,
+          rgba(200,146,31,.88) 360deg) border-box;
+    }
+  }
 
   .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.1}
   .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -117,8 +172,9 @@
   /* 스마트 서비스 bento 2열 */
   .bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .b-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 15px;box-shadow:var(--shadow);min-height:146px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
-  .b-card:active{transform:scale(.965)}
-  @media (hover:hover){.b-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.09);border-color:var(--line-2)}}
+  .b-card:active{transform:scale(.965);border-color:rgba(200,146,31,.4)}
+  @media (hover:hover){.b-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.09),0 0 0 1px rgba(252,211,77,.35),0 8px 20px -8px rgba(217,119,6,.22);border-color:rgba(200,146,31,.45)}}
+  .b-card:focus-visible{border-color:rgba(200,146,31,.5);outline-color:rgba(217,119,6,.45);box-shadow:0 0 0 1px rgba(252,211,77,.4),0 8px 20px -8px rgba(217,119,6,.2)}
   .b-toprow{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin-bottom:14px}
   .tile{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
   .tile svg{width:22px;height:22px}
@@ -164,9 +220,10 @@
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;animation:none}
+    .hero-card.reveal{animation:none;--gold-angle:135deg}
     *{transition:none!important}
   }
-  @media print{.reveal{opacity:1;transform:none;animation:none}}
+  @media print{.reveal{opacity:1;transform:none;animation:none}.hero-card.reveal{animation:none;--gold-angle:135deg}}
 </style>
 </head>
 <body>
