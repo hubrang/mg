@@ -6,22 +6,22 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF8E6">
 <meta name="format-detection" content="telephone=no">
-<title>메타지니 · 금빛 동화 궁전</title>
-<meta name="description" content="메타지니 금빛 동화 궁전 — 마음에 드는 문 앞 안내원을 톡! 눌러 들어가 보세요. 방마다 오프라인 육총사 × 온라인 AI 친구 짝꿍 듀오. 캐릭터 외국어 마을 무료 10회, 터치 세계 노래 연습장 3곡 무료, 작은 궁전 문 6곳.">
+<title>메타지니호 · 금빛 동화 궁전</title>
+<meta name="description" content="메타지니호 · 금빛 동화 궁전 — 문 앞에 선 짝꿍 듀오를 톡! 눌러 방으로 들어가 보세요. 실제 3D 육총사 × AI 친구가 활짝 열린 금빛 궁전 문 앞에 서 있어요. 캐릭터 외국어 마을 무료 10회, 터치 세계 노래 연습장 3곡 무료, 작은 궁전 문 6곳.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="메타지니">
 <meta property="og:url" content="https://hubrang.github.io/mg/palace/">
-<meta property="og:title" content="메타지니 · 금빛 동화 궁전">
-<meta property="og:description" content="마음에 드는 문 앞 안내원을 톡! 눌러 들어가 보세요 — 캐릭터 외국어 마을 · 터치 세계 노래 연습장 · 작은 궁전 문 6곳.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="메타지니 · 금빛 동화 궁전">
-<meta name="twitter:description" content="마음에 드는 문 앞 안내원을 톡! 눌러 들어가 보세요.">
+<meta property="og:title" content="메타지니호 · 금빛 동화 궁전">
+<meta property="og:description" content="문 앞에 선 짝꿍 듀오를 톡! 눌러 방으로 들어가 보세요 — 캐릭터 외국어 마을 · 터치 세계 노래 연습장 · 작은 궁전 문 6곳.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="메타지니호 · 금빛 동화 궁전">
+<meta name="twitter:description" content="문 앞에 선 짝꿍 듀오를 톡! 눌러 방으로 들어가 보세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE9A0'/%3E%3Cstop offset='1' stop-color='%23E2A21C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23FFF8E6'/%3E%3Cpath d='M12 44l4-22 12 10 4-16 4 16 12-10 4 22z' fill='url(%23g)' stroke='%23B57A12' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='14' y='45' width='36' height='5' rx='2.5' fill='%23B57A12'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  /* 영롱한 샴페인 골드 회전 테두리 — 각도 (미지원 브라우저는 아래 정적 골드 그라데이션 fallback) */
+  /* 영롱한 샴페인 골드 회전 광채 — 각도 (미지원 브라우저는 정적 골드 그라데이션 fallback) */
   @property --gold-angle{
     syntax:"<angle>";
     initial-value:0deg;
@@ -50,8 +50,8 @@
       radial-gradient(480px 320px at 104% 8%, rgba(190,224,255,.55) 0%, rgba(190,224,255,0) 70%),
       radial-gradient(460px 340px at -6% 42%, rgba(255,240,196,.7) 0%, rgba(255,240,196,0) 70%),
       radial-gradient(440px 320px at 104% 82%, rgba(206,241,226,.5) 0%, rgba(206,241,226,0) 70%),
-      linear-gradient(180deg,#FFFDF7 0%,#F2F7FF 46%,#FFF8E6 100%);
-    padding:calc(13px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom));
+      linear-gradient(180deg,#FFFDF7 0%,#F0F6FF 46%,#FFF8E6 100%);
+    padding:calc(12px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom));
   }
   /* 반짝이는 금빛 별가루·빛방울 */
   .sparkles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -67,10 +67,23 @@
   a{color:inherit}
   a:focus-visible{outline:3px solid rgba(214,154,24,.6);outline-offset:3px;border-radius:20px}
   img{display:block}
+  .defs{position:absolute;width:0;height:0;overflow:hidden}
 
   /* 등장 */
   .rise{opacity:0;transform:translateY(12px);animation:rise .55s var(--ease) forwards;animation-delay:calc(var(--i,0) * 60ms)}
   @keyframes rise{to{opacity:1;transform:none}}
+
+  /* 회전 골드 광채 */
+  @keyframes gold-spin{to{--gold-angle:360deg}}
+  .gold-ring{
+    background:conic-gradient(from var(--gold-angle,0deg),
+      var(--gold-1) 0deg, var(--gold-2) 40deg, var(--gold-3) 78deg, var(--gold-2) 116deg,
+      var(--gold-4) 160deg, var(--gold-1) 205deg, var(--gold-2) 246deg, var(--gold-3) 286deg,
+      var(--gold-2) 320deg, var(--gold-4) 344deg, var(--gold-1) 360deg);
+    animation:gold-spin 7s linear infinite;
+  }
+  /* 등장 + 회전 광채를 함께 쓰는 카드 (히어로) */
+  .rise.gold-ring{animation:gold-spin 7s linear infinite, rise .55s var(--ease) forwards;animation-delay:0s, calc(var(--i,0) * 60ms)}
 
   /* 헤더 */
   header{text-align:center;padding-top:2px}
@@ -80,88 +93,149 @@
     border:1px solid rgba(214,162,40,.65);
     box-shadow:0 4px 12px -6px rgba(190,140,30,.55), inset 0 1px 0 rgba(255,255,255,.9)}
   .badge span{font-size:13px;letter-spacing:0;line-height:1}
-  h1{margin:8px 0 0;font-weight:800;letter-spacing:-.045em;line-height:1.1}
-  h1 .t1{display:block;font-size:21px;font-weight:800;letter-spacing:.04em;color:#8B6A22}
-  h1 .t2{display:block;margin-top:2px;font-size:clamp(32px,9.6vw,40px);line-height:1.14;
+
+  /* 메타지니호 히어로 카드 */
+  .hero-card{margin:10px 0 0;padding:3px;border-radius:32px;
+    box-shadow:0 24px 46px -22px rgba(150,105,15,.7), 0 12px 28px -14px rgba(150,110,20,.3)}
+  .hero-frame{position:relative;display:block;border-radius:29px;padding:5px;overflow:hidden;
+    background:linear-gradient(180deg,#FFFEF8 0%,#FFF3CC 100%)}
+  .hero-frame img{width:100%;height:auto;border-radius:24px}
+  .hero-frame::after{content:"";position:absolute;inset:5px;border-radius:24px;pointer-events:none;
+    background:linear-gradient(114deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 72%, rgba(255,255,255,.14) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+
+  h1{margin:12px 0 0;font-weight:800;letter-spacing:-.04em;line-height:1.12}
+  h1 .t1{display:block;font-size:21px;font-weight:800;letter-spacing:.05em;color:#8B6A22}
+  h1 .t1 b{font-weight:800;color:#C8921F;margin-left:2px}
+  h1 .t2{display:block;margin-top:2px;font-size:clamp(31px,9.2vw,39px);line-height:1.14;
     background:linear-gradient(100deg,#A8690A 0%,#E0A21C 30%,#F6CE58 50%,#C98A12 72%,#9C6208 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
     filter:drop-shadow(0 2px 0 rgba(255,255,255,.85))}
-  .lead{margin:6px 0 0;font-size:14.5px;font-weight:600;color:#6B5C40;letter-spacing:-.02em;word-spacing:2px;word-break:keep-all}
-  .legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 5px;margin:7px 0 0;font-style:normal}
+  .lead{margin:7px 0 0;font-size:14.5px;font-weight:700;color:#6B5C40;letter-spacing:-.02em;word-spacing:1px;word-break:keep-all}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 5px;margin:8px 0 0;font-style:normal}
   .legend span{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;background:#fff;
     border:1px solid rgba(224,178,64,.5);font-size:10.5px;font-weight:800;color:#6A521C;letter-spacing:-.02em;line-height:1.35;
     box-shadow:0 3px 8px -6px rgba(160,120,20,.5)}
   .legend b{font-size:12px;font-weight:800;color:#B98B2A;line-height:1}
   .legend em{font-style:normal;font-size:10.5px;font-weight:800;color:#A8690A;letter-spacing:-.02em}
 
-  /* 2개 대형 아치형 궁전 문 */
-  .doors{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-  .door{
-    position:relative;display:block;text-decoration:none;padding:3px;
-    border-radius:999px 999px 28px 28px;
-    background:conic-gradient(from var(--gold-angle,0deg),
-      var(--gold-1) 0deg, var(--gold-2) 40deg, var(--gold-3) 78deg, var(--gold-2) 116deg,
-      var(--gold-4) 160deg, var(--gold-1) 205deg, var(--gold-2) 246deg, var(--gold-3) 286deg,
-      var(--gold-2) 320deg, var(--gold-4) 344deg, var(--gold-1) 360deg);
-    animation:gold-spin 7s linear infinite;
-    box-shadow:0 22px 44px -20px rgba(190,140,30,.65), 0 10px 26px -10px rgba(150,110,20,.22);
-    transition:transform .22s var(--ease), filter .22s var(--ease), box-shadow .22s var(--ease);
-  }
-  @keyframes gold-spin{to{--gold-angle:360deg}}
-  .door-inner{
-    position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
-    border-radius:999px 999px 25px 25px;padding:12px 14px 13px;overflow:hidden;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
-  }
-  .door-inner::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(118deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 68%, rgba(255,255,255,.4) 100%)}
+  /* ============ 메인 궁전 문 (활짝 열린 3D 양문) ============ */
+  .doors{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+  .door{position:relative;display:block;text-decoration:none;padding:3px;border-radius:32px;
+    box-shadow:0 24px 46px -22px rgba(190,140,30,.65), 0 12px 28px -12px rgba(150,110,20,.24);
+    transition:transform .22s var(--ease), filter .22s var(--ease), box-shadow .22s var(--ease)}
+  .door-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+    border-radius:29px;padding:6px 12px 14px;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+  .door-inner::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:29px;
+    background:linear-gradient(118deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 70%, rgba(255,255,255,.34) 100%)}
   .door-inner > *{position:relative;z-index:1}
   .door-village .door-inner{
     background:
-      radial-gradient(230px 130px at 50% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 72%),
-      radial-gradient(200px 160px at 50% 30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%),
-      linear-gradient(180deg,#EAF6FF 0%,#CFE7FF 46%,#F3FAFF 100%);
+      radial-gradient(250px 180px at 50% 10%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 72%),
+      radial-gradient(340px 220px at 50% 100%, rgba(190,226,255,.55) 0%, rgba(190,226,255,0) 70%),
+      linear-gradient(180deg,#EDF7FF 0%,#D6EAFF 46%,#F4FAFF 100%);
   }
   .door-song .door-inner{
     background:
-      radial-gradient(230px 130px at 50% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 72%),
-      radial-gradient(200px 160px at 50% 30%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 70%),
-      linear-gradient(180deg,#E7FBF2 0%,#D3F3E4 46%,#FFFBEE 100%);
+      radial-gradient(250px 180px at 50% 10%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 72%),
+      radial-gradient(340px 220px at 50% 100%, rgba(186,240,214,.5) 0%, rgba(186,240,214,0) 70%),
+      linear-gradient(180deg,#E9FCF4 0%,#D4F3E6 46%,#FFFCF0 100%);
   }
 
-  .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;background:#fff;box-shadow:0 4px 10px -6px rgba(120,90,20,.5)}
-  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-  .pill-sky{color:#1B64C8;border:1px solid #B9D8FF}
-  .pill-mint{color:#0B8A62;border:1px solid #A6E2CB}
+  .scene{position:relative;display:block;width:100%;height:270px;flex:0 0 auto}
+  .palace{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:250px;height:198px}
+  /* 꼭대기 작은 왕관 장식 */
+  .crown{position:absolute;left:50%;top:-32px;transform:translateX(-50%);width:58px;height:42px;z-index:4;
+    filter:drop-shadow(0 4px 5px rgba(140,90,10,.35))}
+  .crown svg{display:block;width:100%;height:100%}
+  /* 두툼한 샴페인 골드 아치 문틀 (회전 광채) */
+  .frame{position:absolute;inset:0;display:block;border-radius:130px 130px 14px 14px;padding:10px;
+    box-shadow:0 20px 32px -16px rgba(120,80,10,.6), 0 0 0 1px rgba(160,110,20,.4), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 8px rgba(120,75,5,.35)}
+  .frame::after{content:"";position:absolute;inset:4px;border-radius:124px 124px 10px 10px;pointer-events:none;
+    box-shadow:inset 0 0 0 1.5px rgba(255,248,214,.75), inset 0 8px 14px rgba(255,255,255,.45), inset 0 -8px 12px rgba(110,65,5,.28)}
 
-  /* 짝꿍 듀오 — 오프라인 육총사 × 온라인 AI 친구 */
-  .guide{display:flex;flex-direction:column;align-items:center;margin-top:6px}
-  .duo{display:flex;align-items:center;justify-content:center;gap:6px}
+  /* 문 안쪽 — 따뜻한 햇빛·별빛 복도 */
+  .archway{position:relative;display:block;width:100%;height:100%;border-radius:120px 120px 8px 8px;overflow:hidden;
+    perspective:520px;perspective-origin:50% 62%;
+    background:
+      radial-gradient(120px 140px at 50% 96%, #FFFFFF 0%, #FFFBE8 30%, #FFEDB8 62%, rgba(255,221,140,0) 100%),
+      linear-gradient(180deg,#FFF8E0 0%,#FFEFC2 42%,#FFDF95 78%,#FFD078 100%);
+    box-shadow:inset 0 0 0 2px rgba(110,62,4,.55), inset 0 14px 24px rgba(110,62,4,.42)}
+  .archway::before{content:"";position:absolute;inset:-22% -12% -10%;pointer-events:none;
+    background:repeating-conic-gradient(from 244deg at 50% 98%, rgba(255,255,255,.78) 0deg 2.8deg, rgba(255,255,255,0) 2.8deg 10deg);
+    -webkit-mask-image:radial-gradient(136px 164px at 50% 100%, #000 14%, rgba(0,0,0,.55) 48%, transparent 82%);
+    mask-image:radial-gradient(136px 164px at 50% 100%, #000 14%, rgba(0,0,0,.55) 48%, transparent 82%);
+    opacity:.95}
+  .hall-in{position:absolute;left:50%;bottom:-2px;width:64px;height:108px;transform:translateX(-50%);border-radius:36px 36px 0 0;
+    background:radial-gradient(54px 78px at 50% 100%, #FFFFFF 0%, #FFFDF0 46%, #FFF0BE 100%);
+    box-shadow:0 0 26px 16px rgba(255,246,205,.95), inset 0 0 0 1.5px rgba(255,244,205,.95)}
+
+  /* 활짝 열린 금빛 양문 짝 2개 (입체 rotateY) */
+  .leaf{position:absolute;top:0;bottom:0;display:block;width:51%;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,0) 15%, rgba(96,50,0,.2) 56%, rgba(255,255,255,0) 86%, rgba(255,255,255,.42) 100%),
+      linear-gradient(96deg,#F2C766 0%,#D89E2B 20%,#AE7412 48%,#CF9422 76%,#ECC05A 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,240,190,.85), inset 0 -12px 18px rgba(96,50,0,.34);
+    transition:transform .45s var(--ease)}
+  .leaf::before{content:"";position:absolute;inset:20px 12px 16px;border-radius:82px 82px 6px 6px;
+    border:2px solid rgba(255,246,208,.88);
+    box-shadow:inset 0 0 0 1px rgba(96,55,4,.34), inset 0 12px 16px rgba(255,255,255,.3), inset 0 -10px 14px rgba(96,55,4,.26)}
+  .leaf-l{left:0;transform-origin:0 50%;transform:rotateY(-60deg);border-radius:120px 0 0 0;
+    box-shadow:16px 3px 18px rgba(96,52,0,.55), inset 0 0 0 1px rgba(255,240,190,.85), inset -7px 0 12px rgba(96,50,0,.3)}
+  .leaf-r{right:0;transform-origin:100% 50%;transform:rotateY(60deg);border-radius:0 120px 0 0;
+    box-shadow:-16px 3px 18px rgba(96,52,0,.55), inset 0 0 0 1px rgba(255,240,190,.85), inset 7px 0 12px rgba(96,50,0,.3)}
+  .knob{position:absolute;top:52%;display:block;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%, #FFFBDC 0%, #EFC153 42%, #8F5E0B 100%);
+    box-shadow:0 1px 3px rgba(70,40,0,.55), 0 0 0 2px rgba(255,240,180,.72), 0 0 9px rgba(255,230,150,.85)}
+  .leaf-l .knob{right:9px}
+  .leaf-r .knob{left:9px}
+
+  /* 문 사이 반짝임 */
+  .glint{position:absolute;z-index:2;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#FFFDE8 0%,#FFE27C 45%,rgba(255,226,124,0) 72%);
+    filter:drop-shadow(0 0 6px rgba(255,230,140,.95));animation:twk 3.4s ease-in-out var(--gd,0s) infinite alternate}
+  .glint.g1{left:46%;top:30%;width:11px;height:11px}
+  .glint.g2{left:55%;top:52%;width:8px;height:8px;--gd:.9s}
+  .glint.g3{left:41%;top:58%;width:7px;height:7px;--gd:1.5s}
+
+  /* 계단·바닥 */
+  .steps{position:absolute;left:50%;bottom:0;display:block;transform:translateX(-50%);width:304px;height:48px}
+  .steps i{position:absolute;left:50%;display:block;transform:translateX(-50%);border-radius:8px}
+  .steps .st1{top:2px;width:258px;height:16px;
+    background:linear-gradient(180deg,#FFFEF8 0%,#F7EBD0 58%,#E3CFA5 100%);
+    border:1px solid rgba(214,178,110,.7);
+    box-shadow:0 5px 9px -2px rgba(120,80,10,.35), inset 0 1px 0 #fff}
+  .steps .st2{bottom:0;width:300px;height:28px;
+    background:linear-gradient(180deg,#FAE8B6 0%,#EAC15B 34%,#C69229 70%,#A8741C 100%);
+    border:1px solid rgba(160,110,30,.55);
+    box-shadow:0 12px 20px -10px rgba(120,80,10,.6), inset 0 1px 0 rgba(255,255,255,.78)}
+
+  /* 짝꿍 듀오 — 실제 3D 육총사 × 실제 3D AI 친구 */
+  .duo{position:relative;z-index:5;display:flex;align-items:flex-start;justify-content:center;gap:7px}
+  .scene > .duo{position:absolute;left:50%;bottom:14px;transform:translateX(-50%)}
   .duo-p{display:flex;flex-direction:column;align-items:center}
-  .duo-x{font-size:16px;font-weight:800;color:#B98B2A;line-height:1;transform:translateY(-6px)}
-  .duo-n{margin-top:3px;font-size:10.5px;font-weight:800;color:#4A3B1E;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
-  .duo-n.ai-n{color:var(--c,#3F6FD8)}
-  .duo-lg .face,.duo-lg .ai{width:70px;height:70px}
+  .duo-x{font-size:17px;font-weight:800;color:#B98B2A;line-height:1;transform:translateY(26px)}
+  .duo-n{margin-top:4px;display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.94);
+    border:1px solid rgba(224,178,64,.55);font-size:10.5px;font-weight:800;color:#4A3B1E;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;
+    box-shadow:0 3px 7px -4px rgba(120,80,10,.55)}
+  .duo-n.ai-n{color:var(--c,#3F6FD8);border-color:color-mix(in srgb, var(--c,#3F6FD8) 42%, #fff)}
 
-  .face{display:block;border-radius:50%;padding:3px;flex:0 0 auto;
+  .duo-lg .face,.duo-lg .ai{width:78px;height:78px}
+  .face{position:relative;display:block;border-radius:50%;padding:3px;flex:0 0 auto;
     background:conic-gradient(from 200deg,#F7D774 0deg,#FFF6D0 90deg,#E2A62B 190deg,#FFF3C4 280deg,#F7D774 360deg);
-    box-shadow:0 10px 22px -10px rgba(190,140,30,.7)}
+    box-shadow:0 10px 20px -9px rgba(190,140,30,.75), 0 3px 8px rgba(110,70,5,.25)}
   .face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;background:#fff}
-
-  /* 온라인 AI 친구 — 파스텔 원형/필 배지 + 반짝이 SVG 얼굴 */
+  /* 온라인 AI 친구 — 컬러 링 + AI 배지 */
   .ai{position:relative;display:block;border-radius:50%;padding:3px;flex:0 0 auto;
     background:linear-gradient(135deg,#FFFFFF 0%, var(--a,#BBD6FF) 50%, #FFFFFF 100%);
-    box-shadow:0 8px 18px -9px var(--c,#3F6FD8), 0 0 14px 1px var(--a,#BBD6FF)}
-  .ai > svg{display:block;width:100%;height:100%;border-radius:50%}
-  .ai::after{content:"AI";position:absolute;right:-4px;bottom:-2px;padding:1px 4px;border-radius:999px;
+    box-shadow:0 9px 18px -9px var(--c,#3F6FD8), 0 0 14px 1px var(--a,#BBD6FF), 0 3px 8px rgba(110,70,5,.22)}
+  .ai img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;background:#fff}
+  .ai::after{content:"AI";position:absolute;right:-5px;top:-1px;padding:1px 4px;border-radius:999px;
     background:var(--c,#3F6FD8);color:#fff;font-size:8px;font-weight:800;letter-spacing:.04em;line-height:1.25;
-    border:1.5px solid #fff;box-shadow:0 2px 6px rgba(120,90,20,.18)}
-  .duo-lg .ai::after{font-size:9.5px;padding:1.5px 5px;right:-4px;bottom:2px}
-  .duo-sm{gap:4px}
-  .duo-sm .duo-x{font-size:13px;transform:translateY(-5px)}
-  .duo-sm .duo-n{margin-top:2px;font-size:9.5px}
-  .duo-sm .mini-face,.duo-sm .ai{width:40px;height:40px}
-  .duo-sm .ai::after{font-size:7px;padding:.5px 3px;right:-5px;bottom:0;border-width:1px}
+    border:1.5px solid #fff;box-shadow:0 2px 6px rgba(120,90,20,.22)}
+  .duo-lg .ai::after{font-size:9.5px;padding:1.5px 5px;right:-5px;top:1px}
+
   /* 파스텔 팔레트 */
   .f-hoi{--a:#A9C8FF;--b:#E3F0FF;--c:#3F6FD8}
   .f-deun{--a:#9FE3C8;--b:#E0FAF0;--c:#12876A}
@@ -170,13 +244,18 @@
   .f-ring{--a:#CDBDFF;--b:#EFE8FF;--c:#7458D4}
   .f-ho{--a:#FFC0DA;--b:#FFE8F2;--c:#CF5590}
 
-  .bubble{position:relative;margin-top:12px;max-width:310px;background:#fff;border:1.5px solid rgba(226,178,60,.55);
+  .pill{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;background:#fff;box-shadow:0 4px 10px -6px rgba(120,90,20,.5)}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pill-sky{color:#1B64C8;border:1px solid #B9D8FF}
+  .pill-mint{color:#0B8A62;border:1px solid #A6E2CB}
+
+  .bubble{position:relative;margin-top:11px;max-width:310px;background:#fff;border:1.5px solid rgba(226,178,60,.55);
     border-radius:16px;padding:7px 13px;font-size:12.5px;font-weight:700;line-height:1.42;color:#54401A;
     letter-spacing:-.02em;word-break:keep-all;box-shadow:0 6px 14px -9px rgba(160,120,20,.5)}
   .bubble::before{content:"";position:absolute;top:-7px;left:50%;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);
     background:#fff;border-left:1.5px solid rgba(226,178,60,.55);border-top:1.5px solid rgba(226,178,60,.55);border-top-left-radius:3px}
 
-  .door-name{margin:7px 0 0;font-size:20px;font-weight:800;letter-spacing:-.045em;line-height:1.2;color:#1D2B44}
+  .door-name{margin:8px 0 0;font-size:20px;font-weight:800;letter-spacing:-.045em;line-height:1.2;color:#1D2B44}
   .door-sub{margin:3px 0 0;font-size:12px;font-weight:600;color:#5E6E82;letter-spacing:-.015em}
   .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;border-radius:15px;
     font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1;transition:transform .2s var(--ease), box-shadow .2s var(--ease)}
@@ -189,30 +268,86 @@
     box-shadow:0 10px 22px -14px rgba(190,140,30,.7), 0 0 0 5px rgba(252,211,77,.28), 0 0 26px rgba(255,214,90,.55)}
   .door:active .door-inner{box-shadow:inset 0 0 0 3px rgba(255,214,90,.6), inset 0 18px 30px rgba(255,205,80,.28)}
   .door:active .btn{transform:translateY(1px)}
+  .door:active .leaf-l{transform:rotateY(-82deg)}
+  .door:active .leaf-r{transform:rotateY(82deg)}
   @media (hover:hover){
-    .door:hover{transform:translateY(-3px);box-shadow:0 26px 48px -20px rgba(190,140,30,.7), 0 0 26px rgba(255,214,90,.4)}
+    .door:hover{transform:translateY(-3px);box-shadow:0 28px 50px -22px rgba(190,140,30,.72), 0 0 26px rgba(255,214,90,.4)}
+    .door:hover .leaf-l{transform:rotateY(-72deg)}
+    .door:hover .leaf-r{transform:rotateY(72deg)}
   }
 
-  /* 복도 — 6개 미니 아치문 */
-  .sec{margin-top:24px}
-  .corridor-sec{margin-top:40px}
+  /* ============ 복도 — 6개 작은 열린 궁전 문 ============ */
+  .sec{margin-top:26px}
+  .corridor-sec{margin-top:42px}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 3px 10px}
   .sec-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.035em;color:#3D2F12}
   .sec-head .cnt{font-size:12px;font-weight:700;color:var(--mute)}
   .corridor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .mini{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;
-    padding:10px 8px 10px;border-radius:999px 999px 20px 20px;overflow:hidden;
+    padding:9px 7px 10px;border-radius:20px;overflow:hidden;
     background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF2 100%);
-    border:1.5px solid rgba(224,178,64,.55);
+    border:1.5px solid rgba(224,178,64,.58);
     box-shadow:0 12px 24px -16px rgba(170,120,20,.55), 0 2px 8px rgba(120,90,20,.06);
     transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease)}
-  .mini::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;
-    background:linear-gradient(180deg,var(--tint,#FFF1BF) 0%,rgba(255,255,255,0) 100%);opacity:.9}
+  .mini::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;pointer-events:none;
+    background:linear-gradient(180deg,var(--tint,#FFF1BF) 0%,rgba(255,255,255,0) 100%);opacity:.85}
   .mini > *{position:relative;z-index:1}
-  .mini-face{display:block;border-radius:50%;padding:2.5px;flex:0 0 auto;
-    background:conic-gradient(from 140deg,#F7D774 0deg,#FFF6D0 90deg,#E2A62B 190deg,#FFF3C4 280deg,#F7D774 360deg);
-    box-shadow:0 6px 14px -8px rgba(180,130,30,.7)}
-  .mini-face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
+  .mini-scene{position:relative;display:block;width:100%;height:116px;flex:0 0 auto}
+  .m-palace{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:block;width:114px;height:90px}
+  .m-frame{position:absolute;inset:0;display:block;border-radius:62px 62px 8px 8px;padding:4px;
+    background:conic-gradient(from var(--gold-angle,0deg),
+      var(--gold-1) 0deg, var(--gold-2) 40deg, var(--gold-3) 78deg, var(--gold-2) 116deg,
+      var(--gold-4) 160deg, var(--gold-1) 205deg, var(--gold-2) 246deg, var(--gold-3) 286deg,
+      var(--gold-2) 320deg, var(--gold-4) 344deg, var(--gold-1) 360deg);
+    animation:gold-spin 7s linear infinite;
+    box-shadow:0 8px 14px -8px rgba(130,85,10,.65), 0 0 0 1px rgba(160,110,20,.32), inset 0 1px 0 rgba(255,255,255,.85)}
+  .m-arch{position:relative;display:block;width:100%;height:100%;border-radius:58px 58px 5px 5px;overflow:hidden;
+    perspective:250px;perspective-origin:50% 62%;
+    background:
+      radial-gradient(60px 72px at 50% 100%, #FFFFFF 0%, #FFFDF0 32%, #FFF2C8 70%, rgba(255,236,180,0) 100%),
+      linear-gradient(180deg,#FFF8E0 0%,#FFEFC2 44%,#FFE095 78%,#FFD078 100%);
+    box-shadow:inset 0 0 0 1px rgba(110,62,4,.5), inset 0 7px 12px rgba(110,62,4,.34)}
+  .m-arch::before{content:"";position:absolute;inset:-20% -10% -10%;pointer-events:none;
+    background:repeating-conic-gradient(from 242deg at 50% 100%, rgba(255,255,255,.75) 0deg 3.4deg, rgba(255,255,255,0) 3.4deg 13deg);
+    -webkit-mask-image:radial-gradient(64px 76px at 50% 100%, #000 14%, rgba(0,0,0,.5) 50%, transparent 84%);
+    mask-image:radial-gradient(64px 76px at 50% 100%, #000 14%, rgba(0,0,0,.5) 50%, transparent 84%);
+    opacity:.95}
+  .m-hall{position:absolute;left:50%;bottom:-1px;width:28px;height:46px;transform:translateX(-50%);border-radius:16px 16px 0 0;
+    background:radial-gradient(22px 32px at 50% 100%, #FFFFFF 0%, #FFFDF0 46%, #FFF0BE 100%);
+    box-shadow:0 0 12px 8px rgba(255,246,205,.95)}
+  .m-leaf{position:absolute;top:0;bottom:0;display:block;width:52%;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.64) 0%, rgba(255,255,255,0) 17%, rgba(96,50,0,.19) 55%, rgba(255,255,255,0) 86%, rgba(255,255,255,.4) 100%),
+      linear-gradient(96deg,#F2C766 0%,#D89E2B 22%,#AE7412 50%,#CF9422 78%,#ECC05A 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,240,190,.85);
+    transition:transform .45s var(--ease)}
+  .m-leaf::before{content:"";position:absolute;inset:9px 5px 7px;border-radius:40px 40px 3px 3px;
+    border:1px solid rgba(255,246,208,.85);
+    box-shadow:inset 0 5px 7px rgba(255,255,255,.3), inset 0 -4px 6px rgba(96,55,4,.26)}
+  .m-leaf::after{content:"";position:absolute;top:54%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#FFFBDC 0%,#EFC153 42%,#8F5E0B 100%);
+    box-shadow:0 0 0 1.5px rgba(255,240,180,.72), 0 1px 2px rgba(70,40,0,.5)}
+  .m-leaf-l{left:0;transform-origin:0 50%;transform:rotateY(-60deg);border-radius:58px 0 0 0;
+    box-shadow:7px 1px 9px rgba(96,52,0,.5), inset 0 0 0 1px rgba(255,240,190,.85)}
+  .m-leaf-r{right:0;transform-origin:100% 50%;transform:rotateY(60deg);border-radius:0 58px 0 0;
+    box-shadow:-7px 1px 9px rgba(96,52,0,.5), inset 0 0 0 1px rgba(255,240,190,.85)}
+  .m-leaf-l::after{right:3px}
+  .m-leaf-r::after{left:3px}
+  .m-steps{position:absolute;left:50%;bottom:3px;display:block;transform:translateX(-50%);width:132px;height:25px;border-radius:6px;
+    background:linear-gradient(180deg,#FFFEF8 0%,#F7EBD0 34%,#E3CFA5 58%,#C69229 78%,#A8741C 100%);
+    border:1px solid rgba(180,136,66,.65);
+    box-shadow:0 7px 12px -7px rgba(120,80,10,.6), inset 0 1px 0 #fff}
+
+  .mini .duo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%)}
+  .duo-sm{gap:3px}
+  .duo-sm .duo-x{font-size:13px;transform:translateY(14px)}
+  .duo-sm .duo-n{margin-top:3px;padding:0 5px;font-size:9px;letter-spacing:-.03em}
+  .duo-sm .face,.duo-sm .ai{width:42px;height:42px;padding:2px}
+  .duo-sm .face img{border-width:1.8px}
+  .duo-sm .ai img{border-width:1.8px}
+  .duo-sm .ai::after{font-size:7.5px;padding:1px 3.5px;right:-4px;top:-2px;border-width:1px;letter-spacing:0}
+  .duo-sm .duo-x{transform:translateY(13px)}
+
   .mini-bubble{display:inline-block;margin-top:5px;max-width:100%;background:#fff;border:1px solid rgba(226,178,60,.5);
     border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#6A4A0C;letter-spacing:-.02em;white-space:nowrap;
     box-shadow:0 3px 8px -6px rgba(160,120,20,.5)}
@@ -221,14 +356,20 @@
     color:#8A6A1E;background:rgba(255,236,170,.6);white-space:nowrap;letter-spacing:-.02em}
   .mini:active{transform:scale(.955) translateY(2px);filter:brightness(1.06);
     box-shadow:0 6px 14px -10px rgba(170,120,20,.6), 0 0 0 3px rgba(252,211,77,.35), 0 0 18px rgba(255,214,90,.5)}
-  @media (hover:hover){.mini:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(170,120,20,.6), 0 0 0 1px rgba(252,211,77,.5), 0 0 18px rgba(255,214,90,.35)}}
+  .mini:active .m-leaf-l{transform:rotateY(-82deg)}
+  .mini:active .m-leaf-r{transform:rotateY(82deg)}
+  @media (hover:hover){
+    .mini:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(170,120,20,.6), 0 0 0 1px rgba(252,211,77,.5), 0 0 18px rgba(255,214,90,.35)}
+    .mini:hover .m-leaf-l{transform:rotateY(-74deg)}
+    .mini:hover .m-leaf-r{transform:rotateY(74deg)}
+  }
 
-  /* 정식 궁전 · 공식관 안내 배지 */
-  .hall{display:flex;flex-direction:column;align-items:center}
-  .hall-emblem{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:3px;flex:0 0 auto;
+  /* 정식 궁전 · 공식관 안내 배지 (작은 문 앞 메달) */
+  .mini .hall{position:absolute;left:50%;bottom:7px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+  .hall-emblem{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:3px;flex:0 0 auto;
     background:linear-gradient(135deg,#FFFFFF 0%, var(--a,#FFE08A) 50%, #FFFFFF 100%);
-    box-shadow:0 6px 14px -8px var(--c,#B07A10), 0 0 12px 1px var(--a,#FFE08A)}
-  .hall-emblem svg{width:100%;height:100%;border-radius:50%;padding:8px;color:var(--c,#B07A10);
+    box-shadow:0 7px 14px -8px var(--c,#B07A10), 0 0 12px 1px var(--a,#FFE08A), 0 0 0 1px rgba(160,110,20,.35)}
+  .hall-emblem svg{width:100%;height:100%;border-radius:50%;padding:9px;color:var(--c,#B07A10);
     background:radial-gradient(circle at 35% 28%, #FFFFFF 0%, var(--b,#FFF7D6) 52%, var(--a,#FFE08A) 100%)}
   .hall-label{margin-top:3px;display:inline-block;padding:1.5px 7px;border-radius:999px;background:#fff;
     border:1px solid rgba(224,178,64,.55);font-size:9.5px;font-weight:800;color:var(--c,#B07A10);letter-spacing:-.02em;
@@ -257,28 +398,47 @@
   .kakao:active{transform:scale(.97);filter:brightness(1.05)}
 
   /* 푸터 */
-  footer{margin-top:14px;padding:9px 4px 2px;border-top:1px solid rgba(190,150,70,.28);text-align:center;color:#7A6A48;font-size:12.5px;line-height:1.65;letter-spacing:-.01em}
+  footer{margin-top:16px;padding:10px 4px 2px;border-top:1px solid rgba(190,150,70,.28);text-align:center;color:#7A6A48;font-size:12.5px;line-height:1.65;letter-spacing:-.01em}
   footer p{margin:0}
   footer .f-main{font-size:12.5px;font-weight:600;color:#5A4B2E}
   footer .copy{margin-top:5px;font-size:11px;color:#9A8A66;letter-spacing:.02em}
 
   @media (max-width:350px){
     .corridor{gap:8px}
+    .mini{padding:8px 5px 9px}
     .mini h3{font-size:12.5px}
     .mini-bubble{font-size:10.5px}
     .door-name{font-size:19px}
-    .duo-sm .mini-face,.duo-sm .ai{width:37px;height:37px}
+    .lead{font-size:13.5px}
+    .scene{height:252px}
+    .palace{width:222px;height:176px;bottom:44px}
+    .crown{width:52px;height:38px;top:-28px}
+    .steps{width:250px;height:44px}
+    .steps .st1{width:210px;height:14px}
+    .steps .st2{width:244px;height:26px}
+    .duo-lg .face,.duo-lg .ai{width:70px;height:70px}
+    .duo-sm .face,.duo-sm .ai{width:38px;height:38px}
+    .m-palace{width:104px;height:82px}
+    .m-steps{width:120px}
   }
   @media (prefers-reduced-motion:reduce){
-    .rise{opacity:1;transform:none;animation:none}
-    .door{animation:none;--gold-angle:135deg}
-    .sparkles i{animation:none;opacity:.6}
+    .rise,.rise.gold-ring{opacity:1;transform:none;animation:none}
+    .door,.gold-ring,.hero-card,.m-frame{animation:none;--gold-angle:135deg}
+    .sparkles i,.glint{animation:none;opacity:.6}
     *{transition:none!important}
   }
-  @media print{.rise{opacity:1;transform:none;animation:none}.door{animation:none;--gold-angle:135deg}.sparkles i{animation:none}}
+  @media print{.rise{opacity:1;transform:none;animation:none}.door,.gold-ring,.m-frame{animation:none;--gold-angle:135deg}.sparkles i{animation:none}}
 </style>
 </head>
 <body>
+
+<svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F4C64A"/><stop offset="1" stop-color="#B87D12"/>
+    </linearGradient>
+  </defs>
+</svg>
 
 <div class="sparkles" aria-hidden="true">
   <i class="star" style="--x:6%;--y:3%;--s:9px;--t:3.6s;--d:.2s"></i>
@@ -305,74 +465,85 @@
 
   <header>
     <span class="badge rise" style="--i:0"><span aria-hidden="true">👑</span>METAGENIE PALACE</span>
-    <h1 class="rise" style="--i:1"><span class="t1">메타지니</span><span class="t2">금빛 동화 궁전</span></h1>
-    <p class="lead rise" style="--i:2">마음에 드는 문 앞 안내원을 톡! 눌러 들어가 보세요</p>
-    <p class="legend rise" style="--i:2"><span>🧸 오프라인 육총사</span><b aria-hidden="true">×</b><span>✨ 온라인 AI 친구</span><em>방마다 짝꿍 듀오!</em></p>
+
+    <figure class="hero-card gold-ring rise" style="--i:1">
+      <span class="hero-frame">
+        <img src="assets/metagenie-ship-hero.webp" width="780" height="716" alt="별빛 바다 위 메타지니호 — 마법사 로봇 링이가 금빛 지팡이로 별가루를 뿌리고, 탱실이·봉봉이·몽실이·토실이·양돌이·금소가 갑판에서 함께 환호하는 모습" decoding="async" fetchpriority="high">
+      </span>
+    </figure>
+
+    <h1 class="rise" style="--i:2"><span class="t1">메타지니호 <b aria-hidden="true">·</b></span><span class="t2">금빛 동화 궁전</span></h1>
+    <p class="lead rise" style="--i:3">문 앞에 선 짝꿍 듀오를 톡! 눌러 방으로 들어가 보세요</p>
+    <p class="legend rise" style="--i:3"><span>🧸 오프라인 육총사</span><b aria-hidden="true">×</b><span>✨ 온라인 AI 친구</span><em>방마다 짝꿍 듀오!</em></p>
   </header>
 
   <!-- 대표 궁전 문 2개 -->
-  <section class="doors rise" style="--i:3" aria-label="대표 궁전 문">
+  <section class="doors rise" style="--i:4" aria-label="대표 궁전 문">
 
-    <a class="door door-village" href="https://hubrang.github.io/mg/character-village-free/" aria-label="캐릭터 외국어 마을 무료 10회 — 봉봉이와 호이, 문 열고 들어가기">
+    <a class="door door-village gold-ring" href="https://hubrang.github.io/mg/character-village-free/" aria-label="캐릭터 외국어 마을 무료 10회 — 봉봉이와 호이, 문 열고 들어가기">
       <span class="door-inner">
-        <span class="pill pill-sky">무료 10회</span>
-        <span class="guide">
+        <span class="scene" aria-hidden="true">
+          <span class="palace">
+            <span class="crown"><svg viewBox="0 0 64 46" aria-hidden="true"><path d="M8 35 L5 13 L19 23 L32 4 L45 23 L59 13 L56 35 Z" fill="url(#crownGold)" stroke="#9C6A0C" stroke-width="2.4" stroke-linejoin="round"/><rect x="7" y="35" width="50" height="7.5" rx="3.7" fill="#E5AE33" stroke="#9C6A0C" stroke-width="2"/><circle cx="32" cy="4" r="3.4" fill="#FFF2B8" stroke="#9C6A0C" stroke-width="1.6"/><circle cx="5" cy="13" r="2.8" fill="#FFE8A0" stroke="#9C6A0C" stroke-width="1.4"/><circle cx="59" cy="13" r="2.8" fill="#FFE8A0" stroke="#9C6A0C" stroke-width="1.4"/><circle cx="32" cy="29" r="3" fill="#FF6F91"/><circle cx="19" cy="30" r="2.2" fill="#7BC6FF"/><circle cx="45" cy="30" r="2.2" fill="#7BC6FF"/></svg></span>
+            <span class="frame gold-ring">
+              <span class="archway">
+                <span class="hall-in"></span>
+                <span class="leaf leaf-l"><i class="knob"></i></span>
+                <span class="leaf leaf-r"><i class="knob"></i></span>
+                <span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span>
+              </span>
+            </span>
+          </span>
+          <span class="steps"><i class="st1"></i><i class="st2"></i></span>
           <span class="duo duo-lg">
             <span class="duo-p">
-              <span class="face"><img src="assets/bongbong.webp" width="320" height="320" alt="봉봉이 — 오프라인 육총사 안내원" decoding="async"></span>
+              <span class="face"><img src="assets/bongbong.webp" width="320" height="320" alt="오프라인 육총사 봉봉이" decoding="async"></span>
               <span class="duo-n">봉봉이</span>
             </span>
-            <span class="duo-x" aria-hidden="true">×</span>
+            <span class="duo-x">×</span>
             <span class="duo-p">
-              <span class="ai f-hoi"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 호이">
-                <defs><radialGradient id="aiHoi1" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E3F0FF"/><stop offset="1" stop-color="#A9C8FF"/></radialGradient></defs>
-                <circle cx="32" cy="32" r="32" fill="url(#aiHoi1)"/>
-                <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-                <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-                <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-                <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".55"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".55"/>
-                <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M51 6.5l1.6 4.4 4.4 1.6-4.4 1.6L51 18.5l-1.6-4.4L45 12.5l4.4-1.6z" fill="#fff" opacity=".95"/>
-                <path d="M12.5 11l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#fff" opacity=".8"/>
-              </svg></span>
+              <span class="ai f-hoi"><img src="assets/hoi.webp" width="320" height="320" alt="온라인 AI 친구 호이" decoding="async"></span>
               <span class="duo-n ai-n f-hoi">호이</span>
             </span>
           </span>
-          <span class="bubble">“이쪽 문은 캐릭터 외국어 마을이에요! 무료로 10번 먼저 놀아 보세요~”</span>
         </span>
+        <span class="pill pill-sky">무료 10회</span>
+        <span class="bubble">“이쪽 문은 캐릭터 외국어 마을이에요! 무료로 10번 먼저 놀아 보세요~”</span>
         <h2 class="door-name">캐릭터 외국어 마을</h2>
         <p class="door-sub">6개국어 · 한글 발음 · 내 이름 각인</p>
         <span class="btn btn-gold">문 열고 들어가기 →</span>
       </span>
     </a>
 
-    <a class="door door-song" href="https://hubrang.github.io/mg/touch-pop-song/" aria-label="터치 세계 노래 연습장 3곡 무료 — 탱실이와 든든이, 노래방 들어가기">
+    <a class="door door-song gold-ring" href="https://hubrang.github.io/mg/touch-pop-song/" aria-label="터치 세계 노래 연습장 3곡 무료 — 탱실이와 든든이, 노래방 들어가기">
       <span class="door-inner">
-        <span class="pill pill-mint">3곡 무료</span>
-        <span class="guide">
+        <span class="scene" aria-hidden="true">
+          <span class="palace">
+            <span class="crown"><svg viewBox="0 0 64 46" aria-hidden="true"><path d="M8 35 L5 13 L19 23 L32 4 L45 23 L59 13 L56 35 Z" fill="url(#crownGold)" stroke="#9C6A0C" stroke-width="2.4" stroke-linejoin="round"/><rect x="7" y="35" width="50" height="7.5" rx="3.7" fill="#E5AE33" stroke="#9C6A0C" stroke-width="2"/><circle cx="32" cy="4" r="3.4" fill="#FFF2B8" stroke="#9C6A0C" stroke-width="1.6"/><circle cx="5" cy="13" r="2.8" fill="#FFE8A0" stroke="#9C6A0C" stroke-width="1.4"/><circle cx="59" cy="13" r="2.8" fill="#FFE8A0" stroke="#9C6A0C" stroke-width="1.4"/><circle cx="32" cy="29" r="3" fill="#FF6F91"/><circle cx="19" cy="30" r="2.2" fill="#7BC6FF"/><circle cx="45" cy="30" r="2.2" fill="#7BC6FF"/></svg></span>
+            <span class="frame gold-ring">
+              <span class="archway">
+                <span class="hall-in"></span>
+                <span class="leaf leaf-l"><i class="knob"></i></span>
+                <span class="leaf leaf-r"><i class="knob"></i></span>
+                <span class="glint g1"></span><span class="glint g2"></span><span class="glint g3"></span>
+              </span>
+            </span>
+          </span>
+          <span class="steps"><i class="st1"></i><i class="st2"></i></span>
           <span class="duo duo-lg">
             <span class="duo-p">
-              <span class="face"><img src="assets/tangsil.webp" width="320" height="320" alt="탱실이 — 오프라인 육총사 안내원" decoding="async"></span>
+              <span class="face"><img src="assets/tangsil.webp" width="320" height="320" alt="오프라인 육총사 탱실이" decoding="async"></span>
               <span class="duo-n">탱실이</span>
             </span>
-            <span class="duo-x" aria-hidden="true">×</span>
+            <span class="duo-x">×</span>
             <span class="duo-p">
-              <span class="ai f-deun"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 든든이">
-                <defs><radialGradient id="aiDeun2" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E0FAF0"/><stop offset="1" stop-color="#9FE3C8"/></radialGradient></defs>
-                <circle cx="32" cy="32" r="32" fill="url(#aiDeun2)"/>
-                <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-                <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-                <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-                <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/>
-                <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M52.5 18.6c-1.6-2.5-5.4-1.7-5.4 1.4 0 2.1 2.9 4 5.4 5.6 2.5-1.6 5.4-3.5 5.4-5.6 0-3.1-3.8-3.9-5.4-1.4z" fill="#fff" opacity=".95"/>
-                <path d="M13 13l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" fill="#fff" opacity=".8"/>
-              </svg></span>
+              <span class="ai f-deun"><img src="assets/dundun.webp" width="320" height="320" alt="온라인 AI 친구 든든이" decoding="async"></span>
               <span class="duo-n ai-n f-deun">든든이</span>
             </span>
           </span>
-          <span class="bubble">“여기는 터치 세계 노래 연습장 방이에요! 가사 단어를 톡 눌러 보세요~”</span>
         </span>
+        <span class="pill pill-mint">3곡 무료</span>
+        <span class="bubble">“여기는 터치 세계 노래 연습장 방이에요! 가사 단어를 톡 눌러 보세요~”</span>
         <h2 class="door-name">터치 세계 노래 연습장</h2>
         <p class="door-sub">가사 톡! 원어민 발음 · 3개국어 3곡</p>
         <span class="btn btn-navy">노래방 들어가기 →</span>
@@ -381,31 +552,25 @@
 
   </section>
 
-  <!-- 복도 — 6개 미니 아치문 -->
+  <!-- 복도 — 6개 작은 열린 궁전 문 -->
   <section class="sec corridor-sec" aria-label="작은 궁전 문 6곳">
     <div class="sec-head rise" style="--i:5"><h2>작은 궁전 문</h2><span class="cnt">6곳</span></div>
     <div class="corridor">
 
       <a class="mini rise" style="--i:6;--tint:#FFE1E8" href="https://open.kakao.com/o/sZkQLP2i" aria-label="AI·디지털 해결소 — 몽실이와 반짝이, 막힐 땐 여기로!">
-        <span class="duo duo-sm">
-          <span class="duo-p">
-            <span class="mini-face"><img src="assets/mongsil.webp" width="320" height="320" alt="몽실이 — 오프라인 육총사 안내원" decoding="async"></span>
-            <span class="duo-n">몽실이</span>
-          </span>
-          <span class="duo-x" aria-hidden="true">×</span>
-          <span class="duo-p">
-            <span class="ai f-ban"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 반짝이">
-              <defs><radialGradient id="aiBan3" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF6D6"/><stop offset="1" stop-color="#FFDF8E"/></radialGradient></defs>
-              <circle cx="32" cy="32" r="32" fill="url(#aiBan3)"/>
-              <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-              <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-              <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-              <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/>
-              <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M50 5.5l1.8 4.9 4.9 1.8-4.9 1.8L50 18.9l-1.8-4.9L43.3 12.2l4.9-1.8z" fill="#fff" opacity=".95"/>
-              <path d="M56 17l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z" fill="#fff" opacity=".9"/>
-            </svg></span>
-            <span class="duo-n ai-n f-ban">반짝이</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="duo duo-sm">
+            <span class="duo-p">
+              <span class="face"><img src="assets/mongsil.webp" width="320" height="320" alt="오프라인 육총사 몽실이" decoding="async"></span>
+              <span class="duo-n">몽실이</span>
+            </span>
+            <span class="duo-x">×</span>
+            <span class="duo-p">
+              <span class="ai f-ban"><img src="assets/banzzak.webp" width="320" height="320" alt="온라인 AI 친구 반짝이" decoding="async"></span>
+              <span class="duo-n ai-n f-ban">반짝이</span>
+            </span>
           </span>
         </span>
         <span class="mini-bubble">"막힐 땐 여기로!"</span>
@@ -414,25 +579,19 @@
       </a>
 
       <a class="mini rise" style="--i:7;--tint:#FFE3D6" href="https://meek-crisp-0074bb.netlify.app/" aria-label="터치 영어 그림책 — 토실이와 따뜻이, 아이·손주 동화방!">
-        <span class="duo duo-sm">
-          <span class="duo-p">
-            <span class="mini-face"><img src="assets/tosil.webp" width="320" height="320" alt="토실이 — 오프라인 육총사 안내원" decoding="async"></span>
-            <span class="duo-n">토실이</span>
-          </span>
-          <span class="duo-x" aria-hidden="true">×</span>
-          <span class="duo-p">
-            <span class="ai f-tta"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 따뜻이">
-              <defs><radialGradient id="aiTta4" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFEDE6"/><stop offset="1" stop-color="#FFC2B2"/></radialGradient></defs>
-              <circle cx="32" cy="32" r="32" fill="url(#aiTta4)"/>
-              <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-              <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-              <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-              <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/>
-              <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="51" cy="12" r="3.4" fill="#fff" opacity=".95"/>
-              <g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M51 4.8v2.1M51 17.1v2.1M43.8 12h2.1M56.1 12h2.1M45.9 6.9l1.5 1.5M54.6 15.6l1.5 1.5M56.1 6.9l-1.5 1.5M47.4 15.6l-1.5 1.5"/></g>
-            </svg></span>
-            <span class="duo-n ai-n f-tta">따뜻이</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="duo duo-sm">
+            <span class="duo-p">
+              <span class="face"><img src="assets/tosil.webp" width="320" height="320" alt="오프라인 육총사 토실이" decoding="async"></span>
+              <span class="duo-n">토실이</span>
+            </span>
+            <span class="duo-x">×</span>
+            <span class="duo-p">
+              <span class="ai f-tta"><img src="assets/ddatteut.webp" width="320" height="320" alt="온라인 AI 친구 따뜻이" decoding="async"></span>
+              <span class="duo-n ai-n f-tta">따뜻이</span>
+            </span>
           </span>
         </span>
         <span class="mini-bubble">"아이·손주 동화방!"</span>
@@ -441,25 +600,19 @@
       </a>
 
       <a class="mini rise" style="--i:8;--tint:#D6F3E8" href="https://silly-naiad-ef43aa.netlify.app/?lang=en" aria-label="AI 외국어 신세계 — 양돌이와 링이, 세계 여행 말문!">
-        <span class="duo duo-sm">
-          <span class="duo-p">
-            <span class="mini-face"><img src="assets/yangdol.webp" width="320" height="320" alt="양돌이 — 오프라인 육총사 안내원" decoding="async"></span>
-            <span class="duo-n">양돌이</span>
-          </span>
-          <span class="duo-x" aria-hidden="true">×</span>
-          <span class="duo-p">
-            <span class="ai f-ring"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 링이">
-              <defs><radialGradient id="aiRing5" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EFE8FF"/><stop offset="1" stop-color="#CDBDFF"/></radialGradient></defs>
-              <circle cx="32" cy="32" r="32" fill="url(#aiRing5)"/>
-              <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-              <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-              <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-              <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/>
-              <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="51" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/>
-              <circle cx="51" cy="12" r="1.4" fill="#fff"/>
-            </svg></span>
-            <span class="duo-n ai-n f-ring">링이</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="duo duo-sm">
+            <span class="duo-p">
+              <span class="face"><img src="assets/yangdol.webp" width="320" height="320" alt="오프라인 육총사 양돌이" decoding="async"></span>
+              <span class="duo-n">양돌이</span>
+            </span>
+            <span class="duo-x">×</span>
+            <span class="duo-p">
+              <span class="ai f-ring"><img src="assets/ringi.webp" width="320" height="320" alt="온라인 AI 친구 링이" decoding="async"></span>
+              <span class="duo-n ai-n f-ring">링이</span>
+            </span>
           </span>
         </span>
         <span class="mini-bubble">"세계 여행 말문!"</span>
@@ -468,9 +621,13 @@
       </a>
 
       <a class="mini rise" style="--i:9;--tint:#D9EBFF" href="https://hubrang.github.io/mg/character-village/" aria-label="외국어 마을 정식 — 왕관 · 정식 궁전, 정식 멤버 궁전!">
-        <span class="hall h-crown">
-          <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.2 4L12 4.5 16.8 12 21 8l-1.7 10.2H4.7L3 8z"/><rect x="4.7" y="19.3" width="14.6" height="1.9" rx=".95"/></svg></span>
-          <span class="hall-label">왕관 · 정식 궁전</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="hall h-crown">
+            <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.2 4L12 4.5 16.8 12 21 8l-1.7 10.2H4.7L3 8z"/><rect x="4.7" y="19.3" width="14.6" height="1.9" rx=".95"/></svg></span>
+            <span class="hall-label">👑 왕관 · 정식 궁전</span>
+          </span>
         </span>
         <span class="mini-bubble">"정식 멤버 궁전!"</span>
         <h3>외국어 마을 정식</h3>
@@ -478,9 +635,13 @@
       </a>
 
       <a class="mini rise" style="--i:10;--tint:#FFEFC6" href="https://kwellness365.cafe24.com" aria-label="K-웰니스 건강식품 공식몰 — 건강 · 공식관, 건강을 챙기는 방!">
-        <span class="hall h-health">
-          <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.6l1.4-2 2 4 1.3-2h1.7"/></svg></span>
-          <span class="hall-label">건강 · 공식관</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="hall h-health">
+            <span class="hall-emblem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.6l1.4-2 2 4 1.3-2h1.7"/></svg></span>
+            <span class="hall-label">💚 건강 · 공식관</span>
+          </span>
         </span>
         <span class="mini-bubble">"건강을 챙기는 방!"</span>
         <h3>K-웰니스 건강식품</h3>
@@ -488,25 +649,19 @@
       </a>
 
       <a class="mini rise" style="--i:11;--tint:#FFE9BF" href="https://pickle.com/m/tpphf7qxERzPFuqGSDpJcw" aria-label="2027 신년 운세 — 금소와 호호, 새해 복 운세방!">
-        <span class="duo duo-sm">
-          <span class="duo-p">
-            <span class="mini-face"><img src="assets/geumso.webp" width="320" height="320" alt="금소 — 오프라인 육총사 안내원" decoding="async"></span>
-            <span class="duo-n">금소</span>
-          </span>
-          <span class="duo-x" aria-hidden="true">×</span>
-          <span class="duo-p">
-            <span class="ai f-ho"><svg viewBox="0 0 64 64" role="img" aria-label="온라인 AI 친구 호호">
-              <defs><radialGradient id="aiHo6" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFE8F2"/><stop offset="1" stop-color="#FFC0DA"/></radialGradient></defs>
-              <circle cx="32" cy="32" r="32" fill="url(#aiHo6)"/>
-              <circle cx="32" cy="32" r="30.8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-              <circle cx="23" cy="31" r="3.4" fill="#26304F"/><circle cx="41" cy="31" r="3.4" fill="#26304F"/>
-              <circle cx="24.2" cy="29.7" r="1.15" fill="#fff"/><circle cx="42.2" cy="29.7" r="1.15" fill="#fff"/>
-              <ellipse cx="17.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/><ellipse cx="46.5" cy="38" rx="3.8" ry="2.2" fill="#FF9DB8" opacity=".5"/>
-              <path d="M26 37.5c2.8 3.8 9.2 3.8 12 0" fill="none" stroke="#26304F" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M54 6.5a5.6 5.6 0 1 0 3.4 9.4 4.5 4.5 0 0 1-3.4-9.4z" fill="#fff" opacity=".95"/>
-              <path d="M45.5 8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#fff" opacity=".9"/>
-            </svg></span>
-            <span class="duo-n ai-n f-ho">호호</span>
+        <span class="mini-scene" aria-hidden="true">
+          <span class="m-palace"><span class="m-frame"><span class="m-arch"><span class="m-hall"></span><span class="m-leaf m-leaf-l"></span><span class="m-leaf m-leaf-r"></span></span></span></span>
+          <span class="m-steps"></span>
+          <span class="duo duo-sm">
+            <span class="duo-p">
+              <span class="face"><img src="assets/geumso.webp" width="320" height="320" alt="오프라인 육총사 금소" decoding="async"></span>
+              <span class="duo-n">금소</span>
+            </span>
+            <span class="duo-x">×</span>
+            <span class="duo-p">
+              <span class="ai f-ho"><img src="assets/hoho.webp" width="320" height="320" alt="온라인 AI 친구 호호" decoding="async"></span>
+              <span class="duo-n ai-n f-ho">호호</span>
+            </span>
           </span>
         </span>
         <span class="mini-bubble">"새해 복 운세방!"</span>
