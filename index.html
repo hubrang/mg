@@ -251,12 +251,23 @@
   .duo-tag .x{font-size:10px;color:#B98B2A;line-height:1;margin:0 1px}
   .duo-tag .ai-n{color:var(--c,#B07A10)}
   .mini h3{margin:6px 0 0;font-size:14px;font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#22304A;word-break:keep-all}
-  .mini-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin-top:5px}
+  .mini-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin-top:5px;margin-bottom:9px}
   .mini-bubble{display:inline-block;max-width:100%;background:#fff;border:1px solid rgba(226,178,60,.5);
     border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;color:#6A4A0C;letter-spacing:-.02em;white-space:nowrap;
     box-shadow:0 3px 8px -6px rgba(160,120,20,.5)}
   .mini-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;
     color:#8A6A1E;background:rgba(255,236,170,.6);white-space:nowrap;letter-spacing:-.02em}
+  /* 미니 방 카드 — 풀폭 들어가기 버튼 (샴페인 골드 / VIP 네이비) */
+  .mini-cta{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:38px;margin-top:auto;padding:0 6px;
+    border-radius:13px;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+    background:linear-gradient(180deg,#FFFEF8 0%,#FFE9A8 52%,#F2C24F 100%);color:#5A3B00;
+    border:1.5px solid #D9A126;
+    box-shadow:0 8px 16px -10px rgba(150,105,15,.8), inset 0 1px 0 rgba(255,255,255,.95);
+    transition:transform .18s var(--ease), filter .18s var(--ease), box-shadow .18s var(--ease)}
+  .mini-cta.cta-navy{background:linear-gradient(180deg,#1D4076 0%,#12294A 55%,#0A1B34 100%);color:#FFE6A0;border-color:#2B4E7C;
+    box-shadow:0 9px 18px -10px rgba(10,27,52,.85), inset 0 1px 0 rgba(255,255,255,.22)}
+  .mini:active .mini-cta{transform:translateY(1.5px) scale(.985);filter:brightness(1.07);
+    box-shadow:0 3px 8px -6px rgba(150,105,15,.7), inset 0 2px 4px rgba(120,80,10,.2)}
   .mini:active{transform:scale(.955) translateY(2px);filter:brightness(1.06);
     box-shadow:0 6px 14px -10px rgba(170,120,20,.6), 0 0 0 3px rgba(252,211,77,.35), 0 0 18px rgba(255,214,90,.5)}
   .mini:active .mini-scene img{transform:scale(1.035);filter:brightness(1.06)}
@@ -406,6 +417,7 @@
     .mini{padding:5px 5px 9px}
     .mini h3{font-size:12.5px}
     .mini-bubble,.mini-tag{font-size:10px;padding:2px 6px}
+    .mini-cta{min-height:36px;font-size:12px;border-radius:12px}
     .duo-tag{font-size:10px;padding:2px 8px}
     .room-ribbon{font-size:8.5px;left:7px;top:7px;padding:1.5px 6px}
     .door-name{font-size:19px}
@@ -510,6 +522,7 @@
         <span class="duo-tag">몽실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-ban">반짝이</span></span>
         <h3>AI·디지털 해결소</h3>
         <span class="mini-row"><span class="mini-bubble">"막힐 땐 여기로!"</span><span class="mini-tag">30분 1만 원 · 1:1</span></span>
+        <div class="mini-cta">들어가기 →</div>
       </a>
 
       <a class="mini rise" style="--i:7" href="https://meek-crisp-0074bb.netlify.app/" aria-label="터치 영어 그림책 — 토실이와 따뜻이, 아이·손주 동화방!">
@@ -519,6 +532,7 @@
         <span class="duo-tag">토실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-tta">따뜻이</span></span>
         <h3>터치 영어 그림책</h3>
         <span class="mini-row"><span class="mini-bubble">"아이·손주 동화방!"</span><span class="mini-tag">무료 샘플</span></span>
+        <div class="mini-cta">들어가기 →</div>
       </a>
 
       <a class="mini rise" style="--i:8" href="https://silly-naiad-ef43aa.netlify.app/?lang=en" aria-label="AI 외국어 신세계 — 양돌이와 링이, 13개국어 세계 여행 말문!">
@@ -528,6 +542,7 @@
         <span class="duo-tag">양돌이<span class="x" aria-hidden="true">×</span><span class="ai-n f-ring">링이</span></span>
         <h3>AI 외국어 신세계</h3>
         <span class="mini-row"><span class="mini-bubble">"세계 여행 말문!"</span><span class="mini-tag">13개국어</span></span>
+        <div class="mini-cta">들어가기 →</div>
       </a>
 
       <a class="mini rise" style="--i:9" href="https://open.kakao.com/o/sshuM81i" aria-label="외국어 마을 정식 — 봉봉이와 든든이, 정식 신청 · 결제 안내!">
@@ -538,6 +553,7 @@
         <span class="duo-tag">봉봉이<span class="x" aria-hidden="true">×</span><span class="ai-n f-deun">든든이</span></span>
         <h3>외국어 마을 정식</h3>
         <span class="mini-row"><span class="mini-bubble">"정식 신청 · 결제 안내!"</span><span class="mini-tag">월 15,000원~</span></span>
+        <div class="mini-cta cta-navy">신청 · 결제 →</div>
       </a>
 
       <a class="mini rise" style="--i:10" href="https://kwellness365.cafe24.com" aria-label="K-웰니스 건강식품 공식몰 — 탱실이와 따뜻이, 건강 · 공식관!">
@@ -548,6 +564,7 @@
         <span class="duo-tag">탱실이<span class="x" aria-hidden="true">×</span><span class="ai-n f-tta">따뜻이</span></span>
         <h3>K-웰니스 건강식품</h3>
         <span class="mini-row"><span class="mini-bubble">"건강을 챙기는 방!"</span><span class="mini-tag">공식몰</span></span>
+        <div class="mini-cta">들어가기 →</div>
       </a>
 
       <a class="mini rise" style="--i:11" href="https://pickle.com/m/tpphf7qxERzPFuqGSDpJcw" aria-label="2027 신년 운세 — 금소와 호호, 새해 복 운세방!">
@@ -557,6 +574,7 @@
         <span class="duo-tag">금소<span class="x" aria-hidden="true">×</span><span class="ai-n f-ho">호호</span></span>
         <h3>2027 신년 운세</h3>
         <span class="mini-row"><span class="mini-bubble">"새해 복 운세방!"</span><span class="mini-tag">오픈채팅 문의</span></span>
+        <div class="mini-cta">들어가기 →</div>
       </a>
 
     </div>
