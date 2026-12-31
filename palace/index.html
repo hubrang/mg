@@ -265,6 +265,26 @@
     .mini:hover .mini-scene img{transform:scale(1.022)}
   }
 
+  /* ============ 🎬 매직 호이 특별 영화관 ============ */
+  .cinema-sec{margin-top:42px}
+  .cinema{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .cine{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:6px 6px 11px;border-radius:22px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF0 100%);
+    border:1.5px solid rgba(224,178,64,.62);
+    box-shadow:0 12px 24px -16px rgba(170,120,20,.55), 0 2px 8px rgba(120,90,20,.06)}
+  .cine-frame{position:relative;display:block;width:100%;padding:3px;border-radius:18px;
+    background:linear-gradient(135deg,#FFF9E3 0%,#E7B845 18%,#FFF6D6 42%,#D6A02A 64%,#FFEFB8 86%,#E2B140 100%);
+    box-shadow:0 9px 18px -11px rgba(140,95,15,.7), 0 0 0 1px rgba(190,140,30,.32), inset 0 1px 0 rgba(255,255,255,.9)}
+  .cine-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:15px;
+    background:#141022;box-shadow:inset 0 0 0 1px rgba(255,248,214,.45)}
+  .cine h3{margin:8px 0 0;padding:0 3px;font-size:13px;font-weight:800;letter-spacing:-.045em;line-height:1.25;color:#22304A;word-break:keep-all}
+  .cine-meta{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 9px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;color:#8A5A00;
+    background:linear-gradient(180deg,#FFFEF8 0%,#FFF0C2 100%);border:1px solid rgba(214,162,40,.65);
+    box-shadow:0 4px 10px -7px rgba(120,80,10,.6), inset 0 1px 0 #fff}
+  .cine-meta::before{content:"▶";font-size:8px;line-height:1;color:#C8921F}
+
   /* 공식 채널 */
   .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 4px;
@@ -292,7 +312,10 @@
   footer .copy{margin-top:5px;font-size:11px;color:#9A8A66;letter-spacing:.02em}
 
   @media (max-width:350px){
-    .corridor{gap:8px}
+    .corridor,.cinema{gap:8px}
+    .cine{padding:5px 5px 9px}
+    .cine h3{font-size:11.5px}
+    .cine-meta{font-size:9.5px;padding:2px 7px}
     .mini{padding:5px 5px 9px}
     .mini h3{font-size:12.5px}
     .mini-bubble,.mini-tag{font-size:10px;padding:2px 6px}
@@ -448,6 +471,34 @@
         <h3>2027 신년 운세</h3>
         <span class="mini-row"><span class="mini-bubble">"새해 복 운세방!"</span><span class="mini-tag">오픈채팅 문의</span></span>
       </a>
+
+    </div>
+  </section>
+
+  <!-- 🎬 매직 호이 특별 영화관 -->
+  <section class="sec cinema-sec" aria-label="매직 호이 특별 영화관">
+    <div class="sec-head rise" style="--i:12"><h2>🎬 매직 호이 특별 영화관</h2><span class="cnt">2편</span></div>
+    <div class="cinema">
+
+      <article class="cine rise" style="--i:13">
+        <span class="cine-frame">
+          <video controls playsinline preload="none" poster="./assets/magic_hoi_glass_poster.webp" width="540" height="960" aria-label="매직 호이 · 유리 궁전의 밤 — 1분 30초 영상, 눌러서 재생">
+            <source src="./assets/magic_hoi_glass.mp4" type="video/mp4">
+          </video>
+        </span>
+        <h3>매직 호이 · 유리 궁전의 밤</h3>
+        <span class="cine-meta">1분 30초 · 누르면 재생</span>
+      </article>
+
+      <article class="cine rise" style="--i:14">
+        <span class="cine-frame">
+          <video controls playsinline preload="none" poster="./assets/magic_hoi_cherry_poster.webp" width="540" height="960" aria-label="매직 호이 · 캐릭터 외국어 마을 — 1분 30초 영상, 눌러서 재생">
+            <source src="./assets/magic_hoi_cherry.mp4" type="video/mp4">
+          </video>
+        </span>
+        <h3>매직 호이 · 캐릭터 외국어 마을</h3>
+        <span class="cine-meta">1분 30초 · 누르면 재생</span>
+      </article>
 
     </div>
   </section>
