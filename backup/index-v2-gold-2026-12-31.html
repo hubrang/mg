@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F7FB">
+<meta name="format-detection" content="telephone=no">
+<title>메타지니 · 스마트 안내 홈</title>
+<meta name="description" content="메타지니 스마트 안내 홈 — 캐릭터 외국어 마을 무료 10회, 터치 세계 노래 연습장, AI·디지털 해결소, 터치 영어 그림책, AI 외국어 신세계 13개국어, K-웰니스 건강식품 공식몰까지 한 번에 톡.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="메타지니">
+<meta property="og:url" content="https://hubrang.github.io/mg/">
+<meta property="og:title" content="메타지니 · 스마트 안내 홈">
+<meta property="og:description" content="필요한 서비스, 한 번에 톡. 캐릭터 외국어 마을 무료 체험 · 터치 세계 노래 연습장 · 스마트 서비스 6곳.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="메타지니 · 스마트 안내 홈">
+<meta name="twitter:description" content="필요한 서비스, 한 번에 톡. 캐릭터 외국어 마을 무료 체험 · 터치 세계 노래 연습장 · 스마트 서비스 6곳.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 13l4.7 14.3L51 32l-14.3 4.7L32 51l-4.7-14.3L13 32l14.3-4.7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 샴페인 골드 샤이니 테두리 — 회전 각도 (미지원 브라우저는 아래 정적 골드 그라데이션 fallback) */
+  @property --gold-angle{
+    syntax:"<angle>";
+    initial-value:0deg;
+    inherits:false;
+  }
+  :root{
+    --bg:#F5F7FB;
+    --card:#FFFFFF;
+    --ink:#0B1220;
+    --sub:#475569;
+    --mute:#8A94A6;
+    --line:rgba(15,23,42,.06);
+    --line-2:rgba(15,23,42,.10);
+    --blue:#3B82F6;
+    --indigo:#6366F1;
+    --emerald:#10B981;
+    --coral:#FF5A5F;
+    --shadow:0 8px 28px rgba(15,23,42,.05);
+    --r-xl:26px;
+    --r-lg:22px;
+    --r-md:16px;
+    --ease:cubic-bezier(.22,.8,.26,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.5;letter-spacing:-.02em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    background:
+      radial-gradient(560px 300px at 50% -110px, rgba(99,102,241,.16) 0%, rgba(99,102,241,0) 70%),
+      radial-gradient(420px 260px at 108% 6%, rgba(59,130,246,.12) 0%, rgba(59,130,246,0) 70%),
+      var(--bg);
+    padding:env(safe-area-inset-top) 0 calc(26px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:24px 18px 0}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid rgba(99,102,241,.55);outline-offset:3px;border-radius:18px}
+  svg{display:block}
+
+  /* 등장 애니메이션 — 또랑하게 */
+  .reveal{opacity:0;transform:translateY(14px) scale(.985);animation:rise .6s var(--ease) forwards;animation-delay:calc(var(--i,0) * 55ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* 헤더 */
+  header{padding:4px 2px 0}
+  .brand{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,rgba(200,146,31,.55) 0%,rgba(255,251,235,.95) 28%,rgba(252,211,77,.72) 52%,rgba(217,119,6,.5) 78%,rgba(200,146,31,.55) 100%) border-box;box-shadow:0 2px 10px rgba(15,23,42,.04),0 6px 16px -8px rgba(217,119,6,.28);font-size:11px;font-weight:700;letter-spacing:.09em;color:#64748B}
+  .brand .logo{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,#3B82F6,#6366F1);color:#fff;box-shadow:0 3px 8px rgba(79,70,229,.35)}
+  .brand .logo svg{width:12px;height:12px}
+  h1{margin:16px 0 0;font-size:clamp(33px,9.2vw,40px);line-height:1.13;font-weight:800;letter-spacing:-.045em}
+  h1 .grad{background:linear-gradient(120deg,#3B82F6 0%,#6366F1 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .lead{margin:10px 0 0;color:var(--sub);font-size:15.5px;font-weight:500;letter-spacing:-.02em}
+
+  /* 히어로 카드 2개 */
+  .hero{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+  .hero-card{position:relative;display:block;text-decoration:none;border-radius:var(--r-xl);padding:18px;overflow:hidden;border:2.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .hero-card > *{position:relative;z-index:1}
+  .hero-card:active{transform:scale(.975)}
+  @media (hover:hover){.hero-card:hover{transform:translateY(-3px)}}
+  .hero-card.reveal{animation:rise .6s var(--ease) forwards,gold-spin 7s linear infinite;animation-delay:calc(var(--i,0) * 55ms),0s}
+  @keyframes gold-spin{to{--gold-angle:360deg}}
+  .hero-card:focus-visible{outline-color:rgba(217,119,6,.5)}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .hero-tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+  .hero-tile svg{width:27px;height:27px}
+  .hero-title{margin:14px 0 0;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.22}
+  .hero-desc{margin:5px 0 0;font-size:14.5px;font-weight:500;color:var(--sub);letter-spacing:-.015em}
+
+  .hero-primary{
+    background:
+      linear-gradient(135deg,#3B82F6 0%,#5A6CF6 52%,#6366F1 100%) padding-box,
+      linear-gradient(135deg,#C8921F 0%,#F59E0B 22%,#FFFBEB 40%,#FCD34D 58%,#D97706 80%,#C8921F 100%) border-box;
+    color:#fff;
+    box-shadow:0 18px 38px -12px rgba(79,70,229,.55), 0 10px 30px rgba(217,119,6,.16), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .hero-primary::before{content:"";position:absolute;z-index:0;width:230px;height:230px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.38), rgba(255,255,255,0) 68%);pointer-events:none}
+  .hero-primary::after{content:"";position:absolute;z-index:0;width:190px;height:190px;left:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle, rgba(147,197,253,.5), rgba(147,197,253,0) 70%);pointer-events:none}
+  .hero-primary .hero-tile{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .hero-primary .hero-desc{color:rgba(255,255,255,.9)}
+
+  .hero-secondary{
+    border-width:2px;
+    background:
+      radial-gradient(300px 150px at 100% 0%, rgba(16,185,129,.10) 0%, rgba(16,185,129,0) 70%) padding-box,
+      linear-gradient(#FFFFFF,#FFFFFF) padding-box,
+      linear-gradient(135deg,rgba(200,146,31,.88) 0%,rgba(245,158,11,.82) 22%,#FFFBEB 40%,rgba(252,211,77,.94) 58%,rgba(217,119,6,.8) 80%,rgba(200,146,31,.88) 100%) border-box;
+    box-shadow:var(--shadow), 0 10px 30px rgba(217,119,6,.16);
+  }
+  .hero-secondary .hero-tile{background:#0F172A;color:#fff;box-shadow:0 8px 18px -6px rgba(15,23,42,.4)}
+
+  /* 샴페인 골드 샤이니 — conic-gradient 테두리가 7초에 걸쳐 부드럽게 회전 */
+  @supports (background:conic-gradient(#fff,#fff)){
+    .hero-primary{
+      background:
+        linear-gradient(135deg,#3B82F6 0%,#5A6CF6 52%,#6366F1 100%) padding-box,
+        conic-gradient(from var(--gold-angle,0deg),
+          #C8921F 0deg,
+          #F59E0B 42deg,
+          #FFFBEB 78deg,
+          #FCD34D 114deg,
+          #D97706 160deg,
+          #C8921F 205deg,
+          #F59E0B 248deg,
+          #FFFBEB 286deg,
+          #FCD34D 318deg,
+          #D97706 342deg,
+          #C8921F 360deg) border-box;
+    }
+    .hero-secondary{
+      background:
+        radial-gradient(300px 150px at 100% 0%, rgba(16,185,129,.10) 0%, rgba(16,185,129,0) 70%) padding-box,
+        linear-gradient(#FFFFFF,#FFFFFF) padding-box,
+        conic-gradient(from var(--gold-angle,0deg),
+          rgba(200,146,31,.88) 0deg,
+          rgba(245,158,11,.82) 42deg,
+          #FFFBEB 78deg,
+          rgba(252,211,77,.94) 114deg,
+          rgba(217,119,6,.8) 160deg,
+          rgba(200,146,31,.88) 205deg,
+          rgba(245,158,11,.82) 248deg,
+          #FFFBEB 286deg,
+          rgba(252,211,77,.94) 318deg,
+          rgba(217,119,6,.8) 342deg,
+          rgba(200,146,31,.88) 360deg) border-box;
+    }
+  }
+
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1.1}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pill-coral{background:#FFF2F0;color:#DC3D3D;box-shadow:0 4px 10px rgba(15,23,42,.14)}
+  .pill-coral::before{background:#FF5A5F;opacity:1}
+  .pill-green{background:#E4F8EF;color:#0B9367}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:50px;padding:0 16px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .hero-card .btn{margin-top:16px}
+  .btn svg{width:18px;height:18px;flex:0 0 auto;transition:transform .2s var(--ease)}
+  .hero-card:active .btn svg{transform:translateX(3px)}
+  .btn-white{background:#fff;color:#4F46E5;box-shadow:0 10px 22px -8px rgba(15,23,42,.35)}
+  .btn-dark{background:#0F172A;color:#fff;box-shadow:0 12px 24px -10px rgba(15,23,42,.45)}
+
+  /* 섹션 */
+  .sec{margin-top:28px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+  .sec-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em}
+  .sec-head .cnt{font-size:12.5px;font-weight:700;color:#94A3B8}
+
+  /* 스마트 서비스 bento 2열 */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .b-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 15px;box-shadow:var(--shadow);min-height:146px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+  .b-card:active{transform:scale(.965);border-color:rgba(200,146,31,.4)}
+  @media (hover:hover){.b-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.09),0 0 0 1px rgba(252,211,77,.35),0 8px 20px -8px rgba(217,119,6,.22);border-color:rgba(200,146,31,.45)}}
+  .b-card:focus-visible{border-color:rgba(200,146,31,.5);outline-color:rgba(217,119,6,.45);box-shadow:0 0 0 1px rgba(252,211,77,.4),0 8px 20px -8px rgba(217,119,6,.2)}
+  .b-toprow{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin-bottom:14px}
+  .tile{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+  .tile svg{width:22px;height:22px}
+  .arw{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1F5F9;color:#0F172A;transition:transform .2s var(--ease),background .2s}
+  .arw svg{width:13px;height:13px}
+  .b-card:active .arw{transform:translate(2px,-2px);background:#E2E8F0}
+  .b-card h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all}
+  .b-card p{margin:5px 0 0;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+  .t-blue{background:#E8F3FF;color:#1479E8}
+  .t-amber{background:#FFF1E6;color:#E8650F}
+  .t-violet{background:#F1ECFF;color:#7C4DEB}
+  .t-indigo{background:#E9EBFF;color:#4F55E8}
+  .t-emerald{background:#E3F8EE;color:#0C9A6A}
+  .t-rose{background:#FFEDF3;color:#E0447C}
+
+  /* 공식 채널 4버튼 */
+  .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;padding:12px 4px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+  .ch:active{transform:scale(.95)}
+  @media (hover:hover){.ch:hover{transform:translateY(-2px);border-color:var(--line-2)}}
+  .ch svg{width:23px;height:23px}
+  .ch span{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#334155;line-height:1}
+
+  /* 맞춤 제작 문의 CTA */
+  .cta{margin-top:26px}
+  .cta-note{margin:0 0 10px;text-align:center;font-size:13px;font-weight:600;color:#64748B;letter-spacing:-.015em}
+  .kakao{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:0 18px;border-radius:20px;background:#FEE500;color:#191600;text-decoration:none;font-size:16.5px;font-weight:800;letter-spacing:-.025em;box-shadow:0 12px 26px -10px rgba(240,190,0,.55), inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s var(--ease)}
+  .kakao:active{transform:scale(.975)}
+  .kakao svg{width:22px;height:22px}
+  .kakao .k-arrow{width:17px;height:17px;opacity:.8;margin-left:2px}
+
+  /* 푸터 */
+  footer{margin-top:32px;padding:20px 4px 6px;border-top:1px solid var(--line);text-align:center;color:#64748B;font-size:13px;line-height:1.8;letter-spacing:-.01em}
+  footer p{margin:0}
+  footer .f-main{font-size:13px;font-weight:600;color:#475569}
+  footer a{color:#334155;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(15,23,42,.16)}
+  footer .copy{margin-top:8px;font-size:11.5px;color:#7C8799;letter-spacing:.02em}
+
+  @media (max-width:340px){
+    .bento{grid-template-columns:1fr}
+    .hero-title{font-size:20px}
+    .channels{gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;animation:none}
+    .hero-card.reveal{animation:none;--gold-angle:135deg}
+    *{transition:none!important}
+  }
+  @media print{.reveal{opacity:1;transform:none;animation:none}.hero-card.reveal{animation:none;--gold-angle:135deg}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="brand reveal" style="--i:0">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.4 6.6 6.6 2.4-6.6 2.4L12 20.5l-2.4-6.6L3 11.5l6.6-2.4z"/></svg></span>
+      K-WELLNESS × METAGENIE
+    </span>
+    <h1 class="reveal" style="--i:1">메타지니<br><span class="grad">스마트 안내 홈</span></h1>
+    <p class="lead reveal" style="--i:2">필요한 서비스, 한 번에 톡.</p>
+  </header>
+
+  <!-- ① 대표 히어로 -->
+  <section class="hero" aria-label="대표 앱">
+
+    <a class="hero-card hero-primary reveal" style="--i:3" href="https://hubrang.github.io/mg/character-village-free/" aria-label="캐릭터 외국어 마을 무료 10회 체험 열기">
+      <div class="hero-top">
+        <span class="hero-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg>
+        </span>
+        <span class="pill pill-coral">무료 10회</span>
+      </div>
+      <h2 class="hero-title">캐릭터 외국어 마을</h2>
+      <p class="hero-desc">6개국어 · 한글 발음 · 내 이름 각인</p>
+      <span class="btn btn-white">무료 체험
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+      </span>
+    </a>
+
+    <a class="hero-card hero-secondary reveal" style="--i:4" href="https://hubrang.github.io/mg/touch-pop-song/" aria-label="터치 세계 노래 연습장 열기">
+      <div class="hero-top">
+        <span class="hero-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+        </span>
+        <span class="pill pill-green">3곡 무료</span>
+      </div>
+      <h2 class="hero-title">터치 세계 노래 연습장</h2>
+      <p class="hero-desc">가사 톡! 원어민 발음 · 맞춤 제작</p>
+      <span class="btn btn-dark">열어보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+      </span>
+    </a>
+
+  </section>
+
+  <!-- ② 스마트 서비스 bento -->
+  <section class="sec" aria-label="스마트 서비스">
+    <div class="sec-head reveal" style="--i:5"><h2>스마트 서비스</h2><span class="cnt">6곳</span></div>
+    <div class="bento">
+
+      <a class="b-card reveal" style="--i:6" href="https://open.kakao.com/o/sZkQLP2i" aria-label="메타지니 AI·디지털 해결소 열기">
+        <span class="b-toprow">
+          <span class="tile t-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7L11 3.5z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>AI·디지털 해결소</h3>
+        <p>30분 1만 원 · 1:1</p>
+      </a>
+
+      <a class="b-card reveal" style="--i:7" href="https://meek-crisp-0074bb.netlify.app/" aria-label="터치 영어 그림책 열기">
+        <span class="b-toprow">
+          <span class="tile t-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.1 8.3 4.4 5.8 4.4c-.9 0-1.8.1-2.8.3v13.6c1-.2 1.9-.3 2.8-.3 2.5 0 4.6.7 6.2 2 1.6-1.3 3.7-2 6.2-2 .9 0 1.8.1 2.8.3V4.7c-1-.2-1.9-.3-2.8-.3-2.5 0-4.6.7-6.2 2.1z"/><path d="M12 6.5V20"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>터치 영어 그림책</h3>
+        <p>무료 샘플</p>
+      </a>
+
+      <a class="b-card reveal" style="--i:8" href="https://silly-naiad-ef43aa.netlify.app/?lang=en" aria-label="AI 외국어 신세계 13개국어 열기">
+        <span class="b-toprow">
+          <span class="tile t-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>AI 외국어 신세계</h3>
+        <p>13개국어</p>
+      </a>
+
+      <a class="b-card reveal" style="--i:9" href="https://open.kakao.com/o/sshuM81i" aria-label="캐릭터 외국어 마을 정식 신청 · 결제 안내 열기">
+        <span class="b-toprow">
+          <span class="tile t-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8l4.3 4L12 5l4.2 7 4.3-4-1.6 10.5H5.1L3.5 8z"/><path d="M5.1 18.5h13.8"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>외국어 마을 정식</h3>
+        <p>신청 · 월 15,000원~</p>
+      </a>
+
+      <a class="b-card reveal" style="--i:10" href="https://kwellness365.cafe24.com" aria-label="K-웰니스 건강식품 공식몰 열기">
+        <span class="b-toprow">
+          <span class="tile t-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><path d="M4 12.2h4l1.6-2.6 2.5 5.4 1.6-2.8H20"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>K-웰니스 건강식품</h3>
+        <p>공식몰</p>
+      </a>
+
+      <a class="b-card reveal" style="--i:11" href="https://pickle.com/m/tpphf7qxERzPFuqGSDpJcw" aria-label="2027 신년 운세 안내 열기">
+        <span class="b-toprow">
+          <span class="tile t-rose" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.8 6.8 0 0 0 10 10z"/><path d="M17.8 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span>
+        <h3>2027 신년 운세</h3>
+        <p>오픈채팅 문의</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ③ 공식 채널 -->
+  <section class="sec" aria-label="공식 채널">
+    <div class="sec-head reveal" style="--i:12"><h2>공식 채널</h2></div>
+    <div class="channels">
+      <a class="ch reveal" style="--i:12" href="https://www.youtube.com/@%EB%A9%94%ED%83%80%EC%A7%80%EB%8B%88" aria-label="유튜브 메타지니 채널 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2l4.8 2.8-4.8 2.8z" fill="currentColor" stroke="none"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a class="ch reveal" style="--i:13" href="https://www.threads.com/@instar7777777" aria-label="스레드 메타지니 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.2v4.6a2.6 2.6 0 0 0 5.2 0v-1a9 9 0 1 0-3.6 7.1"/></svg>
+        <span>Threads</span>
+      </a>
+      <a class="ch reveal" style="--i:14" href="https://www.instagram.com/instar7777777/" aria-label="인스타그램 메타지니 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="ch reveal" style="--i:15" href="https://www.facebook.com/profile.php?id=61598265660776" aria-label="페이스북 메타지니 페이지 열기">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.8.3-1.4 1.5-1.4h1.5V5.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.2v2.9h2.5V21h2.9z"/></svg>
+        <span>Facebook</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ④ 맞춤 제작 문의 CTA -->
+  <section class="cta reveal" style="--i:16" aria-label="맞춤 제작 문의">
+    <p class="cta-note">내 애창곡 맞춤 제작 · 외국어 문의</p>
+    <a class="kakao" href="https://open.kakao.com/o/sEmIiI2i" aria-label="카카오톡 1:1 문의하기 열기">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-4.7 0-8.5 3-8.5 6.8 0 2.3 1.3 4.3 3.3 5.6l-.8 3.1 3.4-1.8c.8.2 1.7.3 2.6.3 4.7 0 8.5-3 8.5-6.8S16.7 4 12 4z"/></svg>
+      카카오톡 1:1 문의하기
+      <svg class="k-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+    </a>
+  </section>
+
+  <!-- ⑤ 푸터 -->
+  <footer class="reveal" style="--i:17">
+    <p class="f-main">대표 최미진 · <a href="tel:+821082508503">010-8250-8503</a> · <a href="mailto:nate1004v@naver.com">nate1004v@naver.com</a></p>
+    <p>울산 남구 중앙로 248번길 13 1층</p>
+    <p class="copy">© K-Wellness · MetaGenie</p>
+  </footer>
+
+</div>
+</body>
+</html>
