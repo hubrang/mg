@@ -285,6 +285,87 @@
     box-shadow:0 4px 10px -7px rgba(120,80,10,.6), inset 0 1px 0 #fff}
   .cine-meta::before{content:"▶";font-size:8px;line-height:1;color:#C8921F}
 
+  /* ============ 🌟 메인 특별 무대 — 황금 오페라 극장 대형 스크린 ============ */
+  .cine.cine-stage{
+    grid-column:1 / -1; position:relative; display:flex; flex-direction:column; align-items:center;
+    padding:0 0 14px; border-radius:28px; overflow:hidden; isolation:isolate;
+    border:3px solid transparent;
+    background:
+      radial-gradient(130% 58% at 50% 0%, #6B1626 0%, #430D19 44%, #1F060E 100%) padding-box,
+      linear-gradient(135deg,#FFF6D0 0%,#E9B93A 16%,#FFF2C0 34%,#C8921F 52%,#FFE9A0 70%,#D9A126 86%,#FFF0B8 100%) border-box;
+    box-shadow:0 30px 52px -26px rgba(70,25,8,.82), 0 0 30px rgba(255,214,90,.32), inset 0 0 0 1px rgba(255,236,170,.22)}
+
+  /* 무대 상단 스포트라이트 빛줄기 */
+  .stage-beams{position:absolute;left:0;right:0;top:0;height:74%;z-index:0;pointer-events:none;
+    background:
+      conic-gradient(from 118deg at 4% -4%, rgba(255,236,170,0) 0deg, rgba(255,236,170,.40) 9deg, rgba(255,236,170,0) 22deg),
+      conic-gradient(from 218deg at 96% -4%, rgba(255,236,170,0) 0deg, rgba(255,236,170,.40) 9deg, rgba(255,236,170,0) 22deg),
+      conic-gradient(from 166deg at 50% -8%, rgba(255,244,200,0) 0deg, rgba(255,244,200,.30) 11deg, rgba(255,244,200,0) 25deg);
+    filter:blur(1.2px); opacity:.95; mix-blend-mode:screen}
+
+  /* 황금빛 아치 상단 발란스 (scallop 커튼 + 중앙 메달리온) */
+  .stage-valance{position:absolute;left:0;right:0;top:0;height:44px;z-index:4;pointer-events:none;
+    background:
+      radial-gradient(24px 30px at 50% 0%, #FFF0B8 0%, #F3C64A 46%, #C8921F 78%, #8F6412 100%) 0 0/48px 34px repeat-x,
+      linear-gradient(180deg,#FFF3C4 0%,#E7B33A 42%,#B57A12 100%) 0 0/100% 14px no-repeat;
+    filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
+  .stage-valance::after{content:"";position:absolute;left:0;right:0;top:30px;height:9px;
+    background:radial-gradient(2.6px 2.6px at 50% 2px, #FFF6D0 0 60%, rgba(255,246,208,0) 66%) 0 0/8px 9px repeat-x;opacity:.95}
+  .stage-valance::before{content:"✦";position:absolute;left:50%;top:1px;transform:translateX(-50%);
+    width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:15px;line-height:1;color:#6B3F05;
+    background:radial-gradient(circle at 35% 30%, #FFFBE6 0%, #FFE27C 38%, #D9A126 74%, #8F6412 100%);
+    box-shadow:0 0 0 2px rgba(255,246,214,.92), 0 0 0 4px rgba(143,100,18,.7), 0 4px 8px rgba(0,0,0,.55)}
+
+  /* 양옆 버건디 벨벳 커튼 드레이프 (주름 음영 + 골드 타이백) */
+  .stage-drape{position:absolute;top:30px;bottom:42px;width:34px;z-index:3;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(255,226,150,.44) 0%, rgba(255,226,150,.08) 15%, rgba(0,0,0,0) 34%, rgba(0,0,0,.38) 100%),
+      repeating-linear-gradient(90deg,#33070F 0,#7A1525 7px,#C22B40 12px,#8E1B2E 17px,#33070F 24px);
+    filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+  .stage-drape-l{left:0;clip-path:polygon(0 0,100% 0,100% 10%,70% 34%,58% 52%,72% 74%,96% 100%,0 100%)}
+  .stage-drape-r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%,28% 74%,42% 52%,30% 34%,0 10%)}
+  .stage-drape::after{content:"";position:absolute;top:47%;height:9px;width:44%;border-radius:4px;
+    background:linear-gradient(180deg,#FFF6D0 0%,#E9B93A 45%,#8F6412 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.7)}
+  .stage-drape-l::after{left:27%;transform:rotate(-13deg)}
+  .stage-drape-r::after{right:27%;transform:rotate(13deg)}
+
+  /* 24K 샴페인 골드 베젤 대형 스크린 */
+  .stage-screen{position:relative;z-index:2;display:block;width:calc(100% - 72px);margin:40px auto 0;padding:7px;border-radius:20px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,0) 32%),
+      conic-gradient(from 215deg at 50% 50%, #FFF6D0 0deg, #D9A126 55deg, #FFF2C0 110deg, #C8921F 170deg, #FFEFB8 240deg, #E9B93A 300deg, #FFF6D0 360deg);
+    box-shadow:0 0 0 1.5px rgba(255,246,214,.88), 0 0 0 4px rgba(110,64,10,.85), 0 0 0 5.5px rgba(255,226,140,.45),
+      0 20px 30px -14px rgba(0,0,0,.88), 0 0 36px rgba(255,214,90,.42)}
+  .stage-screen video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:13px;background:#141022;
+    box-shadow:inset 0 0 0 1px rgba(255,248,214,.5), 0 0 0 2px rgba(50,22,4,.92)}
+
+  /* 황금빛 반사 광택의 무대 바닥 */
+  .stage-floor{position:relative;z-index:2;display:block;width:calc(100% - 50px);height:36px;margin:-4px auto 0;
+    background:
+      radial-gradient(58% 130% at 50% -4%, rgba(255,240,186,.92) 0%, rgba(255,220,120,.4) 40%, rgba(255,220,120,0) 72%),
+      repeating-linear-gradient(90deg, rgba(70,35,6,.22) 0 1px, transparent 1px 34px),
+      linear-gradient(180deg,#F6D98F 0%,#DEB055 34%,#A36C22 68%,#5A310C 100%);
+    clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);
+    border-radius:0 0 16px 16px;
+    box-shadow:0 12px 18px -8px rgba(0,0,0,.85), inset 0 2px 0 rgba(255,246,214,.7)}
+  .stage-floor::after{content:"";position:absolute;left:8%;right:8%;top:2px;height:6px;border-radius:50%;
+    background:radial-gradient(50% 100% at 50% 100%, rgba(255,246,208,.85) 0%, rgba(255,246,208,0) 75%);opacity:.8}
+
+  /* 금빛 명패 */
+  .cine.cine-stage .stage-plaque{position:relative;z-index:2;align-self:center;max-width:calc(100% - 28px);margin:12px auto 0;padding:8px 16px;border-radius:14px;
+    font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.32;color:#FFEFB8;text-align:center;word-break:keep-all;
+    border:2px solid transparent;
+    background:
+      linear-gradient(180deg,#4A101D 0%,#250810 100%) padding-box,
+      linear-gradient(180deg,#FFF6D0 0%,#E2AE32 42%,#8F6412 100%) border-box;
+    box-shadow:0 10px 18px -10px rgba(0,0,0,.9), 0 0 20px rgba(255,214,90,.28), inset 0 1px 0 rgba(255,255,255,.16);
+    text-shadow:0 1px 0 rgba(0,0,0,.65), 0 0 12px rgba(255,214,90,.55)}
+  .cine.cine-stage .stage-plaque .pl-1{display:block;font-size:15px;letter-spacing:-.02em;color:#FFF6D0}
+  .cine.cine-stage .stage-plaque .pl-2{display:block;margin-top:1px;font-size:13px;letter-spacing:-.02em;color:#FFE28A}
+  .cine.cine-stage .cine-meta{margin-top:9px}
+
   /* 공식 채널 */
   .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   .ch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 4px;
@@ -313,6 +394,12 @@
 
   @media (max-width:350px){
     .corridor,.cinema{gap:8px}
+    .stage-screen{width:calc(100% - 62px);margin-top:36px;padding:6px}
+    .cine.cine-stage .stage-plaque{font-size:12.5px;padding:7px 10px;margin:10px auto 0;max-width:calc(100% - 22px)}
+    .cine.cine-stage .stage-plaque .pl-1{font-size:13.5px}
+    .cine.cine-stage .stage-plaque .pl-2{font-size:12px}
+    .stage-drape{width:29px}
+    .stage-valance{height:40px}
     .cine{padding:5px 5px 9px}
     .cine h3{font-size:11.5px}
     .cine-meta{font-size:9.5px;padding:2px 7px}
@@ -477,10 +564,26 @@
 
   <!-- 🎬 매직 호이 특별 영화관 -->
   <section class="sec cinema-sec" aria-label="매직 호이 특별 영화관">
-    <div class="sec-head rise" style="--i:12"><h2>🎬 매직 호이 특별 영화관</h2><span class="cnt">2편</span></div>
+    <div class="sec-head rise" style="--i:12"><h2>🎬 매직 호이 특별 영화관</h2><span class="cnt">3편</span></div>
     <div class="cinema">
 
-      <article class="cine rise" style="--i:13">
+      <!-- 🌟 메인 특별 무대 — 황금 오페라 극장 대형 스크린 -->
+      <article class="cine cine-stage rise" style="--i:13">
+        <span class="stage-beams" aria-hidden="true"></span>
+        <span class="stage-valance" aria-hidden="true"></span>
+        <span class="stage-drape stage-drape-l" aria-hidden="true"></span>
+        <span class="stage-drape stage-drape-r" aria-hidden="true"></span>
+        <span class="stage-screen">
+          <video controls playsinline preload="none" poster="./assets/magic_hoi_stage_poster.webp" width="720" height="1280" aria-label="호이 특별 무대 · 든든 호이 호이 호이 (Full MV) — 58초 영상, 눌러서 재생">
+            <source src="./assets/magic_hoi_stage.mp4" type="video/mp4">
+          </video>
+        </span>
+        <span class="stage-floor" aria-hidden="true"></span>
+        <h3 class="stage-plaque"><span class="pl-1">🎤 호이 특별 무대 ·</span> <span class="pl-2">든든 호이 호이 호이 (Full MV)</span></h3>
+        <span class="cine-meta">58초 · 풀뮤비 · 누르면 재생</span>
+      </article>
+
+      <article class="cine rise" style="--i:14">
         <span class="cine-frame">
           <video controls playsinline preload="none" poster="./assets/magic_hoi_glass_poster.webp" width="540" height="960" aria-label="매직 호이 · 유리 궁전의 밤 — 1분 30초 영상, 눌러서 재생">
             <source src="./assets/magic_hoi_glass.mp4" type="video/mp4">
@@ -490,7 +593,7 @@
         <span class="cine-meta">1분 30초 · 누르면 재생</span>
       </article>
 
-      <article class="cine rise" style="--i:14">
+      <article class="cine rise" style="--i:15">
         <span class="cine-frame">
           <video controls playsinline preload="none" poster="./assets/magic_hoi_cherry_poster.webp" width="540" height="960" aria-label="매직 호이 · 캐릭터 외국어 마을 — 1분 30초 영상, 눌러서 재생">
             <source src="./assets/magic_hoi_cherry.mp4" type="video/mp4">
