@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F9FF">
+<meta name="format-detection" content="telephone=no">
+<title>메타지니 AI · 디지털 해결소 — 울산 · 전국 비대면 가능</title>
+<meta name="description" content="메타지니 AI · 디지털 해결소 — 어려운 스마트폰 · AI · 각종 서류, 혼자 끙끙대지 마시고 맡겨 주세요! 스마트폰 사용·설정 해결 10,000원, 내 애창곡 AI 터치 노래·영어 앱 20,000원, 가게 전단지·메뉴판·가족 AI 화보 20,000원, 1:1·소그룹 맞춤 스마트폰/AI 과외, 각종 서류·엑셀 표·문서 정리. 첫 이용 5,000원 할인 · 카톡에 [메타지니5000] 입력. 울산 남구 중앙로248번길 13, 1층.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="메타지니">
+<meta property="og:url" content="https://hubrang.github.io/mg/help/">
+<meta property="og:title" content="메타지니 AI · 디지털 해결소">
+<meta property="og:description" content="어려운 스마트폰 · AI · 각종 서류, 혼자 끙끙대지 마시고 맡겨 주세요! 첫 이용 5,000원 할인 · 카톡에 [메타지니5000] 입력.">
+<meta property="og:image" content="https://hubrang.github.io/mg/help/assets/help_hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="메타지니 AI · 디지털 해결소">
+<meta name="twitter:description" content="어려운 스마트폰 · AI · 각종 서류, 혼자 끙끙대지 마시고 맡겨 주세요!">
+<meta name="twitter:image" content="https://hubrang.github.io/mg/help/assets/help_hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE9A0'/%3E%3Cstop offset='1' stop-color='%23E2A21C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2312346B'/%3E%3Cpath d='M12 44l4-22 12 10 4-16 4 16 12-10 4 22z' fill='url(%23g)' stroke='%23B57A12' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='14' y='45' width='36' height='5' rx='2.5' fill='%23F3B92E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --sapphire:#12346B;
+    --navy:#0E2753;
+    --royal:#1C4E9E;
+    --gold:#C8921F;
+    --gold-2:#F3B92E;
+    --gold-3:#FFF4C2;
+    --gold-4:#E0A11A;
+    --ink:#1B2A4A;
+    --sub:#46577A;
+    --line:#D3DFF3;
+    --ease:cubic-bezier(.22,.8,.26,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    position:relative;margin:0;min-height:100vh;color:var(--ink);overflow-x:hidden;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.5;letter-spacing:-.02em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    background:
+      radial-gradient(560px 320px at 50% -90px, rgba(255,227,140,.55) 0%, rgba(255,227,140,0) 70%),
+      radial-gradient(420px 300px at 106% 6%, rgba(178,214,255,.55) 0%, rgba(178,214,255,0) 70%),
+      radial-gradient(420px 300px at -8% 46%, rgba(255,240,196,.6) 0%, rgba(255,240,196,0) 70%),
+      linear-gradient(180deg,#F6F9FF 0%,#FFFDF7 58%,#F6F9FF 100%);
+    background-attachment:fixed;
+    padding:calc(14px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));
+  }
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 16px}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid rgba(200,146,31,.75);outline-offset:3px;border-radius:18px}
+  img{display:block;max-width:100%}
+
+  .rise{opacity:0;transform:translateY(12px);animation:rise .55s var(--ease) forwards;animation-delay:calc(var(--i,0) * 65ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;animation:none}}
+
+  /* 상단 돌아가기 */
+  .topbar{display:flex;justify-content:flex-start;margin-bottom:14px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    padding:9px 17px;border-radius:999px;background:#FFFFFF;color:var(--sapphire);
+    font-size:15px;font-weight:800;letter-spacing:-.02em;
+    border:1.5px solid rgba(200,146,31,.65);
+    box-shadow:0 4px 14px rgba(18,52,107,.10), inset 0 1px 0 #FFF9E3;
+    transition:transform .15s var(--ease), box-shadow .2s;
+  }
+  .back:active{transform:scale(.97);box-shadow:0 2px 8px rgba(18,52,107,.12)}
+
+  /* 히어로 */
+  .hero{text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:7px 16px;border-radius:999px;background:#FFFFFF;color:var(--sapphire);
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    border:1.5px solid rgba(200,146,31,.7);
+    box-shadow:0 4px 14px rgba(18,52,107,.09);
+  }
+  .badge .pin{font-size:14px;line-height:1}
+  h1{
+    margin:12px 0 0;color:var(--sapphire);font-weight:900;letter-spacing:-.035em;line-height:1.16;
+    font-size:clamp(28px,8.4vw,36px);
+    text-shadow:0 1px 0 #FFFFFF,0 6px 18px rgba(18,52,107,.10);
+  }
+  h1 .nw{white-space:nowrap}
+  h1 .mid{color:#D9472B}
+  .lead{
+    margin:12px auto 0;max-width:360px;
+    display:inline-block;text-align:center;
+    padding:11px 18px;border-radius:16px;
+    background:linear-gradient(135deg,#1B4A96 0%,#12346B 100%);
+    color:#FFFFFF;font-weight:800;font-size:16.5px;line-height:1.42;letter-spacing:-.02em;
+    border:1.5px solid rgba(243,185,46,.85);
+    box-shadow:0 8px 20px rgba(18,52,107,.22);
+    word-break:keep-all;
+  }
+  .hero-frame{
+    margin:16px 0 0;padding:5px;border-radius:26px;
+    background:linear-gradient(135deg,#C8921F 0%,#F7D46A 28%,#FFF4C2 50%,#F3B92E 74%,#D9961A 100%);
+    box-shadow:0 12px 28px rgba(18,52,107,.16),0 2px 6px rgba(200,146,31,.35);
+  }
+  .hero-frame img{width:100%;height:auto;border-radius:21px;display:block}
+
+  /* 섹션 헤더 */
+  .sec-head{display:flex;align-items:center;gap:10px;margin:26px 2px 12px}
+  .sec-rib{flex:0 0 5px;width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,#F3B92E,#D9472B)}
+  .sec-head h2{margin:0;font-size:21px;font-weight:900;color:var(--sapphire);letter-spacing:-.03em}
+  .sec-room{
+    margin-left:auto;width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 30%;
+    border:2.5px solid #E9BF57;box-shadow:0 4px 12px rgba(18,52,107,.16);background:#fff;
+  }
+
+  /* 메뉴 카드 */
+  .cards{display:flex;flex-direction:column;gap:11px}
+  .card{
+    position:relative;background:#FFFFFF;border:1.5px solid var(--line);border-radius:20px;
+    padding:15px 15px 14px;
+    box-shadow:0 6px 16px rgba(18,52,107,.07), inset 0 1px 0 #FFFFFF;
+  }
+  .card.hot{
+    background:linear-gradient(180deg,#FFFCF2 0%,#FFF8E3 100%);
+    border:2px solid #E6B54A;
+    box-shadow:0 8px 20px rgba(200,146,31,.18), inset 0 1px 0 #FFFFFF;
+  }
+  .top{display:flex;align-items:flex-start;gap:12px}
+  .ic{
+    flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    font-size:24px;line-height:1;background:#EAF2FF;border:1px solid #D3E1F8;
+  }
+  .ic.mint{background:#E4F7F0;border-color:#C6EBDF}
+  .ic.gold{background:#FFF3D1;border-color:#F0D68C}
+  .ic.peach{background:#FFEDE3;border-color:#F7D2BD}
+  .ic.lav{background:#EFEAFF;border-color:#D9CFF7}
+  .ttl{flex:1;min-width:0}
+  .ttl h3{margin:2px 0 0;font-size:18.5px;font-weight:900;color:var(--sapphire);letter-spacing:-.03em;line-height:1.28;word-break:keep-all}
+  .hot-tag{
+    display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;
+    padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#F26A2E 0%,#E2431F 100%);
+    color:#FFFFFF;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 3px 8px rgba(226,67,31,.28);
+  }
+  .desc{margin:5px 0 0;font-size:14.5px;color:var(--sub);font-weight:600;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+  .prow{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;margin:11px 0 0 58px}
+  .price{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:3px 13px 4px;border-radius:13px;
+    background:linear-gradient(180deg,#FFF9DF 0%,#FFEEB0 100%);
+    border:1.5px solid #E5B84E;color:#0F3068;
+    font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.25;
+    box-shadow:0 2px 6px rgba(200,146,31,.18), inset 0 1px 0 #FFFFFF;
+  }
+  .price.sm{font-size:18.5px;padding:4px 12px 5px}
+  .price.ask{font-size:19px;color:#8A3F12;background:linear-gradient(180deg,#FFF3E2 0%,#FFE3C2 100%);border-color:#E9A867}
+  .dot{color:var(--gold);font-weight:900;font-size:18px;line-height:1;margin-right:2px}
+  .cg{white-space:nowrap}
+  .sub{
+    display:inline-flex;align-items:center;
+    padding:3px 10px 4px;border-radius:10px;
+    background:#FFF6F2;border:1.5px solid #F0B3A6;color:#A2301F;
+    font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+  }
+
+  /* 안내 박스 */
+  .note{
+    margin:14px 0 0;padding:12px 14px;border-radius:16px;text-align:center;
+    background:#F3F7FF;border:1.5px solid #C9D9F4;color:#22406F;
+    font-size:14.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;word-break:keep-all;
+  }
+  .note strong{color:#B3261A;font-weight:900}
+  .note .note-sub{display:block;margin-top:2px;font-size:12.8px;font-weight:600;color:#5A6E92}
+
+  /* 할인 배너 */
+  .coupon{
+    margin:14px 0 0;display:block;text-align:center;
+    padding:15px 14px;border-radius:18px;
+    background:linear-gradient(180deg,#FFE86A 0%,#FFD22E 100%);
+    border:2px solid #E0A100;color:#132A55;
+    box-shadow:0 8px 20px rgba(224,161,0,.28), inset 0 1px 0 rgba(255,255,255,.7);
+    font-size:17px;font-weight:900;letter-spacing:-.025em;line-height:1.45;word-break:keep-all;
+    text-wrap:balance;
+  }
+  .coupon .gift{font-size:20px;line-height:1;vertical-align:-2px;margin-right:2px}
+  .coupon .cw{white-space:nowrap}
+  .coupon b{color:#B3261A;font-weight:900}
+  .coupon .code{
+    display:inline-block;padding:1px 7px 2px;border-radius:7px;
+    background:#132A55;color:#FFE25A;font-weight:900;letter-spacing:-.01em;
+  }
+
+  /* 문의 버튼 */
+  .contact{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:64px;padding:15px 14px;border-radius:22px;text-decoration:none;
+    font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.25;text-align:center;word-break:keep-all;
+    transition:transform .15s var(--ease), box-shadow .2s, filter .2s;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn .em{font-size:21px;line-height:1}
+  .btn-kakao{
+    background:linear-gradient(180deg,#FFEC3D 0%,#FEE500 100%);color:#2B1B00;
+    border:2px solid #E3C700;
+    box-shadow:0 10px 22px rgba(224,190,0,.34), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .btn-phone{
+    background:linear-gradient(135deg,#1F55A8 0%,#0F2E66 100%);color:#FFFFFF;
+    border:2px solid #E9C15A;
+    box-shadow:0 10px 22px rgba(16,47,105,.32), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn-phone .num{color:#FFE27A;font-weight:900;letter-spacing:-.01em}
+
+  /* 하단 정보 */
+  footer{margin-top:22px;text-align:center}
+  .addr{margin:0;font-size:16px;font-weight:800;color:var(--sapphire);line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+  .addr .addr-sub{font-size:14px;font-weight:700;color:#3C5280}
+  .biz{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+  .promise{
+    margin:13px 0 0;padding:13px 15px;border-radius:16px;text-align:left;
+    background:#EEF4FF;border:1.5px solid #C7D8F3;color:#1F3C6E;
+    font-size:13.8px;font-weight:700;line-height:1.6;letter-spacing:-.02em;word-break:keep-all;
+  }
+  .copy{margin:14px 0 0;font-size:12px;color:#7E8DAA;letter-spacing:0}
+
+  @media (min-width:420px){
+    .price{font-size:27px}
+    .ttl h3{font-size:19px}
+  }
+  @media (max-width:340px){
+    .prow{margin-left:0}
+    .btn{font-size:17px}
+    .coupon{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topbar" aria-label="돌아가기">
+    <a class="back" href="https://hubrang.github.io/mg/palace/" aria-label="메타지니호 궁전으로 돌아가기">← 궁전으로 돌아가기</a>
+  </nav>
+
+  <header class="hero">
+    <span class="badge rise" style="--i:0"><span class="pin" aria-hidden="true">📍</span> 울산 · 전국 비대면 가능</span>
+    <h1 class="rise" style="--i:1"><span class="nw">메타지니 AI <span class="mid">·</span></span> <span class="nw">디지털 해결소</span></h1>
+    <p class="lead rise" style="--i:2">어려운 스마트폰 · AI · 각종 서류,<br>혼자 끙끙대지 마시고 맡겨 주세요!</p>
+    <figure class="hero-frame rise" style="--i:3">
+      <img src="assets/help_hero.webp" width="720" height="611" alt="따뜻한 크리스마스 거실에서 할머니가 스마트폰을 보며 환하게 웃고 있고, 구름이·파란 물방울 친구·두 로봇과 포근한 인형 친구들이 곁을 지키는 그림" fetchpriority="high" decoding="async">
+    </figure>
+  </header>
+
+  <main>
+    <!-- 메뉴 5종 -->
+    <section aria-label="이런 도움을 드려요">
+      <div class="sec-head rise" style="--i:4">
+        <span class="sec-rib" aria-hidden="true"></span>
+        <h2>이런 도움을 드려요</h2>
+        <img class="sec-room" src="../palace/assets/room_tech_scene.webp" width="54" height="54" alt="AI·디지털 해결소의 몽실이와 반짝이 방" loading="lazy" decoding="async">
+      </div>
+
+      <div class="cards">
+
+        <article class="card rise" style="--i:5">
+          <div class="top">
+            <span class="ic" aria-hidden="true">📱</span>
+            <div class="ttl">
+              <h3>스마트폰 사용·설정 해결</h3>
+              <p class="desc">글씨 키우기 · 카톡 · 사진/용량 정리 · 스미싱 차단 등 폰 사용·설정 무엇이든!</p>
+            </div>
+          </div>
+          <div class="prow">
+            <span class="price">10,000원</span>
+            <span class="sub">기본 30분 10,000원 · 추가 30분당 10,000원</span>
+          </div>
+        </article>
+
+        <article class="card rise" style="--i:6">
+          <div class="top">
+            <span class="ic mint" aria-hidden="true">🎵</span>
+            <div class="ttl">
+              <h3>내 애창곡 AI 터치 노래·영어 앱</h3>
+              <p class="desc">외국어 가사 발음·해석·단어·A4 노래책까지 맞춤 제작</p>
+            </div>
+          </div>
+          <div class="prow">
+            <span class="price">20,000원</span>
+          </div>
+        </article>
+
+        <article class="card hot rise" style="--i:7">
+          <div class="top">
+            <span class="ic gold" aria-hidden="true">🖼️</span>
+            <div class="ttl">
+              <span class="hot-tag">🔥 사장님 인기</span>
+              <h3>가게 전단지·메뉴판·가족 AI 화보</h3>
+              <p class="desc">홍보 이미지 · 홍보 문구 · 부모님/가족 화보·영상</p>
+            </div>
+          </div>
+          <div class="prow">
+            <span class="price">20,000원</span>
+          </div>
+        </article>
+
+        <article class="card rise" style="--i:8">
+          <div class="top">
+            <span class="ic peach" aria-hidden="true">👩‍🏫</span>
+            <div class="ttl">
+              <h3>1:1 · 소그룹 맞춤 스마트폰/AI 과외</h3>
+              <p class="desc">90분 눈높이 실습</p>
+            </div>
+          </div>
+          <div class="prow">
+            <span class="price sm cg">1:1 70,000원</span><span class="cg"><span class="dot" aria-hidden="true">·</span> <span class="price sm">소그룹 1인당 30,000원</span></span>
+          </div>
+        </article>
+
+        <article class="card rise" style="--i:9">
+          <div class="top">
+            <span class="ic lav" aria-hidden="true">📊</span>
+            <div class="ttl">
+              <h3>각종 서류 · 엑셀 표 · 문서 정리</h3>
+              <p class="desc">영수증·명부·거래내역 엑셀화 · 보고서·안내문 깔끔 제작</p>
+            </div>
+          </div>
+          <div class="prow">
+            <span class="price ask">상담 후 견적</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="note rise" style="--i:10">※ 맞춤 제작 · 장시간 · 고난이도 작업은 <strong>별도 견적</strong> 진행<span class="note-sub">(홍보물 다량 제작 · 특수 작업 · 사업 자료 정리 등은 상담 후 견적 안내)</span></p>
+    </section>
+
+    <!-- 할인 배너 -->
+    <div class="coupon rise" style="--i:11" role="note" aria-label="첫 이용 할인">
+      <span class="gift" aria-hidden="true">🎁</span>
+      <span class="cw">첫 이용 <b>5,000원 할인</b> ·</span> <span class="cw">카톡에 <span class="code">[메타지니5000]</span> 입력</span>
+    </div>
+
+    <!-- 원터치 문의 -->
+    <section class="contact" aria-label="문의하기">
+      <a class="btn btn-kakao rise" style="--i:12" href="https://open.kakao.com/o/sZkQLP2i" aria-label="카카오톡 1:1 오픈채팅 상담하기">
+        <span class="em" aria-hidden="true">💬</span><span>카카오톡 1:1 오픈채팅 상담하기</span>
+      </a>
+      <a class="btn btn-phone rise" style="--i:13" href="tel:01082508503" aria-label="전화·문자 문의 010-8250-8503">
+        <span class="em" aria-hidden="true">📞</span><span>전화·문자 문의 <span class="num">010-8250-8503</span></span>
+      </a>
+    </section>
+
+    <!-- 하단 정보 & 안전 약속 -->
+    <footer class="rise" style="--i:14">
+      <p class="addr">📍 울산 남구 중앙로248번길 13, 1층 <span class="addr-sub">(신정시장 맞은편 기업은행 길 따라 100m)</span></p>
+      <p class="biz">케이(K)웰니스 · 사업자등록번호 818-06-03360</p>
+      <p class="promise">※ 은행·관공서 등 개인 비밀번호를 대신 받아 로그인하지 않으며, 화면을 함께 보며 안전하게 도와드립니다.</p>
+      <p class="copy">© K-Wellness · MetaGenie</p>
+    </footer>
+  </main>
+
+</div>
+</body>
+</html>
