@@ -19,6 +19,10 @@
 .album img[src*="royal"]{object-position:50% 47%}
 #scene img{width:auto;max-width:min(94vw,840px)}
 html[lang="en"] h1{font-size:clamp(28px,4.3vw,68px)} @media(max-width:900px){html[lang="en"] h1{font-size:clamp(27px,7.6vw,57px)}} #demo{padding:38px 0;border-bottom:1px solid #bbc4cd}#demo h3{font-size:30px;margin:4px 0}#demo button{background:#102039;color:white;border-radius:6px;padding:11px 18px;font-weight:bold;margin:12px 6px 0 0}.bar{display:flex;margin:12px 0 0}#demo .bar button{background:none;color:#465367;border-radius:0;padding:10px 0;flex:1;margin:0;font-size:15px}#demo .bar .chosen{color:#795115;border-bottom:3px solid #bd8d39}#sheet{background:white;border:1px solid #dedbd0;border-radius:8px;padding:clamp(16px,3vw,36px);overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}#demo label{display:block;font-weight:bold;margin-bottom:12px}#demo input:not([type=checkbox]),#demo select{display:block;width:100%;padding:10px;border:1px solid #bac2cc;border-radius:5px;font:400 16px Arial;margin-top:4px;background:white;color:#102039}#visual>*{width:100%;height:300px;object-fit:contain;background:#08172d;border-radius:6px}.pair>*{min-width:0}#sheet strong{font-size:23px;color:#875d1e}@media(max-width:730px){.pair{grid-template-columns:100%;gap:5px}#visual>*{height:185px}}@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;top:0;left:0}#sheet button{display:none}} 
+#demo label.cash{display:flex;align-items:center;gap:9px;border-top:1px solid #d6dbe2;margin:16px 0 0;padding-top:15px;font-weight:600;font-size:16px;cursor:pointer}
+#demo input[type=checkbox]{width:19px;height:19px;margin:0;flex:none;accent-color:#102039;cursor:pointer}
+@media(max-width:730px){#demo label.cash{margin-top:12px;padding-top:12px}}
+
 #videos{margin-top:34px}
 #videos h4{font-size:clamp(19px,2.4vw,24px);letter-spacing:-.04em;margin:0;color:#102039;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 #videos h4 em{font-style:normal;font-weight:600;font-size:13px;color:#85601d;letter-spacing:.6px;border:1px solid #c9a256;border-radius:20px;padding:1px 10px}
@@ -103,7 +107,7 @@ const show=i=>{step=i;draw();demo.scrollIntoView()}
 let bar=$('#demo .bar')
 ;[t('참가 신청','Entry'),t('접수 조회','Status'),t('관리자 체험','Admin demo')].forEach((n,i)=>{button(n,()=>show(i),bar);bar.lastChild.classList.toggle('chosen',step===i)})
 if(!step){
-sheet.innerHTML='<div class="pair"><div><label>'+t('출품 분야','Category')+'<select id="category"></select></label><label>'+t('작품명','Title')+'<input maxlength="80" id="work"></label><label>'+t('내 기기에서 미리보기 (선택)','Preview a local file (optional)')+'<input type="file" accept="image/*,video/*" id="pick"></label><label><input type="checkbox" id="cash"> '+t('현금영수증 신청','Request a cash receipt')+'</label></div><div id="visual"></div></div>'
+sheet.innerHTML='<div class="pair"><div><label>'+t('출품 분야','Category')+'<select id="category"></select></label><label>'+t('작품명','Title')+'<input maxlength="80" id="work"></label><label>'+t('내 기기에서 미리보기 (선택)','Preview a local file (optional)')+'<input type="file" accept="image/*,video/*" id="pick"></label></div><div><div id="visual"></div><label class="cash"><input type="checkbox" id="cash"> '+t('현금영수증 신청','Request a cash receipt')+'</label></div></div>'
 data.slice(0,9).forEach((r,i)=>$('#category').add(new Option(r[mode],i)))
 $('#category').selectedIndex=cat;$('#category').onchange=e=>cat=e.target.selectedIndex
 $('#work').value=work;$('#work').oninput=e=>work=e.target.value
